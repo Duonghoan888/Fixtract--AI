@@ -26,3 +26,47 @@ button:disabled{opacity:.65;cursor:wait}
 .role-footnote{font-size:12px;line-height:1.55;color:#777;margin:20px 2px 0}.role-coming-soon{padding:18px 8px 4px}.role-coming-soon h3{font-size:20px;margin:0 0 8px}.role-coming-soon p{font-size:14px;line-height:1.6;color:#666;margin:0 0 18px}
 .topbar-actions{display:flex;align-items:center;gap:8px}.role-switch{font-size:12px;padding:9px 11px}
 @media(min-width:600px){.role-panel{padding:34px 28px}.role-card{padding:20px}}
+
+
+/* FixTrack AI role screen – layout repair v0.3.2 */
+.role-screen {
+  display:grid !important; place-items:center !important;
+  width:100%; min-height:100vh; min-height:100dvh;
+  padding:28px 16px !important; background:#f3f7fa !important;
+}
+.role-panel {
+  display:block; width:100% !important; max-width:560px !important;
+  margin:0 auto; padding:28px 22px !important;
+  border:1px solid #e2e9ee !important; border-radius:22px !important;
+  background:#fff !important; box-shadow:0 12px 34px rgba(16,43,63,.09) !important;
+  text-align:center !important;
+}
+.role-panel > h1 { margin:0 !important; font-size:clamp(30px,8vw,38px) !important; line-height:1.15 !important; color:#172b3a !important; }
+.role-subtitle { margin:8px 0 26px !important; font-size:15px !important; line-height:1.5 !important; color:#71808b !important; }
+.role-panel > h2 { margin:0 0 18px !important; font-size:clamp(19px,5vw,22px) !important; line-height:1.4 !important; color:#172b3a !important; text-align:left !important; }
+.role-choices { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:12px !important; width:100%; }
+.role-choices .role-card {
+  appearance:none; -webkit-appearance:none; display:flex !important;
+  flex-direction:row !important; align-items:center !important; justify-content:flex-start !important;
+  gap:14px !important; width:100% !important; min-width:0; min-height:82px;
+  margin:0 !important; padding:15px 16px !important;
+  border:1px solid #dce5eb !important; border-radius:15px !important;
+  background:#fff !important; color:#172b3a !important;
+  box-shadow:0 3px 12px rgba(16,43,63,.045) !important;
+  text-align:left !important; white-space:normal !important; cursor:pointer;
+}
+.role-choices .role-card:active { background:#f0faf6 !important; border-color:#42b995 !important; }
+.role-choices .role-icon {
+  display:grid !important; place-items:center !important; flex:0 0 42px !important;
+  width:42px !important; height:42px !important; margin:0 !important;
+  border-radius:12px; background:#edf5f8; font-size:25px !important; line-height:1 !important;
+}
+.role-choices .role-card > span:last-child { display:block !important; flex:1 1 auto !important; min-width:0; }
+.role-choices .role-card strong { display:block !important; margin:0 0 5px !important; font-size:16px !important; line-height:1.35 !important; font-weight:750 !important; color:#172b3a !important; }
+.role-choices .role-card small { display:block !important; font-size:13px !important; line-height:1.45 !important; color:#687985 !important; overflow-wrap:anywhere; }
+.role-footnote { margin:20px 0 0 !important; font-size:12px !important; line-height:1.55 !important; color:#71808b !important; text-align:left !important; }
+.role-coming-soon { padding:18px 4px 4px !important; }
+@media(max-width:380px) {
+  .role-panel { padding:24px 16px !important; }
+  .role-choices .role-card { padding:13px 12px !important; gap:11px !important; }
+}

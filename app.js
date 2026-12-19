@@ -1,4 +1,5 @@
 const DB_KEY = 'fixtrack_ai_v1';
+const AI_ENDPOINT_KEY = 'fixtrack_ai_endpoint_v1';
 const defaultData = { tickets: [], notes: [], cases: [] };
 let data = loadData();
 let deferredInstallPrompt = null;
@@ -99,6 +100,48 @@ document.getElementById('diagnosisForm').addEventListener('submit',e=>{
  result.querySelectorAll('[data-diagnostic-step]').forEach(input=>input.addEventListener('change',()=>{const index=Number(input.dataset.diagnosticStep);if(input.checked&&!latestDiagnosis.checks.includes(index))latestDiagnosis.checks.push(index);else latestDiagnosis.checks=latestDiagnosis.checks.filter(x=>x!==index);}));
  document.getElementById('saveCase').addEventListener('click',()=>{if(!latestDiagnosis)return;data.cases.unshift({id:Date.now(),date:new Date().toLocaleString('vi-VN'),...latestDiagnosis});saveData();toast('Đã lưu ca chẩn đoán và tiến độ kiểm tra.');});
  result.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+
+// Kết nối AI qua máy chủ trung gian; tuyệt đối không đặt API key trong trình duyệt.
+const aiEndpointInput=document.getElementById('aiEndpoint');
+const aiConnectionStatus=document.getElementById('aiConnectionStatus');
+const aiResult=document.getElementById('aiResult');
+function getAiEndpoint(){return (localStorage.getItem(AI_ENDPOINT_KEY)||'').trim().replace(/\/$/,'');}
+function updateAiStatus(message,ok=false){aiConnectionStatus.textContent=message;aiConnectionStatus.className=ok?'status-ready':'status-pending';}
+if(aiEndpointInput){aiEndpointInput.value=getAiEndpoint();updateAiStatus(getAiEndpoint()?'Đã lưu địa chỉ':'Chưa cấu hình');}
+document.getElementById('saveAiEndpoint').addEventListener('click',()=>{
+ const value=aiEndpointInput.value.trim().replace(/\/$/,'');
+ if(value && !/^https:\/\//i.test(value)){toast('Địa chỉ máy chủ phải bắt đầu bằng https://');return;}
+ localStorage.setItem(AI_ENDPOINT_KEY,value);updateAiStatus(value?'Đã lưu địa chỉ':'Chưa cấu hình');toast(value?'Đã lưu địa chỉ máy chủ AI.':'Đã xóa địa chỉ máy chủ.');
+});
+async function imageAsDataUrl(file){
+ if(!file)return null;
+ if(!file.type.startsWith('image/'))throw new Error('Tệp ảnh không hợp lệ.');
+ const source=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
+ const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=source;});
+ const scale=Math.min(1,1600/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+ return canvas.toDataURL('image/jpeg',0.82);
+}
+document.getElementById('aiDiagnoseBtn').addEventListener('click',async()=>{
+ const endpoint=getAiEndpoint();if(!endpoint){toast('Vào Cài đặt để nhập địa chỉ máy chủ AI trước.');showView('settings');return;}
+ const get=id=>document.getElementById(id).value.trim();
+ const payload={device:get('deviceType'),brand:get('brand'),model:get('model'),errorCode:get('errorCode'),symptoms:get('symptoms'),measurements:get('measurements')};
+ if(!payload.symptoms){toast('Vui lòng nhập triệu chứng trước.');return;}
+ const button=document.getElementById('aiDiagnoseBtn');button.disabled=true;button.textContent='Đang gửi dữ liệu đến AI…';aiResult.hidden=false;aiResult.innerHTML='<p>Đang phân tích triệu chứng và số đo. Vui lòng chờ…</p>';
+ try{
+  const file=diagnosisImage.files[0];if(file && file.size>12*1024*1024)throw new Error('Ảnh gốc lớn hơn 12 MB. Vui lòng chọn ảnh nhỏ hơn.');
+  payload.image=await imageAsDataUrl(file);
+  const response=await fetch(endpoint+'/diagnose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Máy chủ AI trả về lỗi '+response.status);
+  if(!result.analysis)throw new Error('Máy chủ không trả về nội dung phân tích.');
+  const text=result.analysis;
+  aiResult.innerHTML='<span class="result-tag">PHÂN TÍCH TỪ AI TRỰC TUYẾN</span><h3>Kết quả hỗ trợ kỹ thuật</h3><div class="ai-answer"></div><p class="safety-note"><b>Lưu ý:</b> Đây là gợi ý hỗ trợ, không thay thế sơ đồ service manual và phép đo xác nhận. Không cấp điện hoặc đo mạch điện áp cao nếu chưa đủ điều kiện an toàn.</p><button class="secondary-button" id="saveAiNote" type="button">Lưu kết quả vào Kho kiến thức</button>';
+  const answer=aiResult.querySelector('.ai-answer');answer.textContent=text;
+  document.getElementById('saveAiNote').addEventListener('click',()=>{data.notes.unshift({id:Date.now(),date:new Date().toLocaleDateString('vi-VN'),title:'AI hỗ trợ: '+(payload.brand+' '+payload.model).trim()+' – '+payload.device,device:payload.device,brand:payload.brand,content:'Triệu chứng: '+payload.symptoms+'\nMã lỗi: '+payload.errorCode+'\nSố đo: '+payload.measurements+'\n\nPhân tích AI:\n'+text});saveData();toast('Đã lưu kết quả AI vào Kho kiến thức.');});
+  updateAiStatus('Kết nối thành công',true);aiResult.scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(error){aiResult.innerHTML='<span class="result-tag">CHƯA HOÀN TẤT</span><p>'+escapeHtml(error.message||'Không thể kết nối máy chủ AI.')+'</p><p class="helper">Kiểm tra URL Worker, kết nối Internet và cấu hình máy chủ. Checklist cơ bản vẫn dùng được bình thường.</p>';updateAiStatus('Lỗi kết nối');}
+ finally{button.disabled=false;button.textContent='✦ Phân tích bằng AI trực tuyến';}
 });
 
 document.getElementById('calcCurrent').addEventListener('click',()=>{const v=Number(document.getElementById('ohmVoltage').value),r=Number(document.getElementById('ohmResistance').value);document.getElementById('currentResult').textContent=Number.isFinite(v)&&Number.isFinite(r)&&r>0?'Dòng điện: '+(v/r*1000).toFixed(3)+' mA':'Vui lòng nhập điện áp và điện trở hợp lệ.';});

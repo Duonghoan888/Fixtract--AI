@@ -2,3 +2,9 @@
 
 /* Guided diagnosis v0.2 */
 .diagnosis-block{margin:16px 0}.diagnosis-block h4{font-size:14px;margin:0 0 9px;color:#17394c}.hypothesis{border:1px solid #e2ebe8;background:#f8fcfa;border-radius:12px;padding:12px;margin:8px 0}.hypothesis>b{font-size:13px}.hypothesis p{margin:6px 0 0}.diagnostic-steps{padding-left:22px}.diagnostic-steps li{padding:5px 0}.step-check{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;color:#405361}.step-check input{width:17px;height:17px;flex:0 0 auto;margin:1px 0 0;accent-color:#159875}.safety-note{background:#fff7e9;border:1px solid #f1e1c1;border-radius:11px;padding:12px;color:#76531c!important}
+
+/* AI connector v0.3 */
+.ai-result{white-space:normal}
+.ai-answer{white-space:pre-wrap;line-height:1.7;color:var(--ink,#263746);overflow-wrap:anywhere}
+.status-ready{color:#16845f}
+button:disabled{opacity:.65;cursor:wait}

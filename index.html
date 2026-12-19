@@ -52,9 +52,11 @@
           <label class="upload-box">＋　Thêm ảnh tem máy hoặc bo mạch<input id="diagnosisImage" type="file" accept="image/*" capture="environment"></label>
           <img id="imagePreview" class="image-preview" alt="Ảnh đã chọn" hidden>
           <button class="primary-button" type="submit">Phân tích hướng kiểm tra</button>
-          <p class="helper">Bản hiện tại tạo checklist kiểm tra ban đầu, chưa gọi mô hình AI trực tuyến.</p>
+          <button class="secondary-button" type="button" id="aiDiagnoseBtn">✦ Phân tích bằng AI trực tuyến</button>
+          <p class="helper" id="aiHint">AI trực tuyến cần cấu hình địa chỉ máy chủ trong mục Cài đặt. Nếu chưa cấu hình, checklist cơ bản vẫn hoạt động.</p>
         </form>
         <div id="diagnosisResult" class="result-panel" hidden aria-live="polite"></div>
+        <div id="aiResult" class="result-panel ai-result" hidden aria-live="polite"></div>
         <div class="section-heading"><h2>Ca chẩn đoán đã lưu</h2><span class="muted" id="caseTotal">0 ca</span></div>
         <div id="caseList" class="list-stack"></div>
       </section>
@@ -104,11 +106,18 @@
       <section class="view" id="settingsView">
         <div class="page-heading"><span class="eyebrow">THIẾT LẬP</span><h1>Dữ liệu & cài đặt</h1><p>Quản lý dữ liệu được lưu trên thiết bị này.</p></div>
         <div class="panel form-stack">
+          <h3>Kết nối AI trực tuyến</h3>
+          <p class="muted">Nhập URL Worker đã triển khai. Khóa API được lưu ở máy chủ, không nhập khóa API vào đây.</p>
+          <label>Địa chỉ máy chủ AI<input id="aiEndpoint" type="url" inputmode="url" placeholder="https://fixtrack-ai-api.ten-tai-khoan.workers.dev"></label>
+          <button class="secondary-button" id="saveAiEndpoint" type="button">Lưu địa chỉ máy chủ</button>
+          <div class="settings-row"><span>Trạng thái kết nối</span><b id="aiConnectionStatus" class="status-pending">Chưa cấu hình</b></div>
+          <p class="helper">Không chia sẻ URL máy chủ nếu bạn muốn giới hạn người dùng. Bản mẫu chưa có đăng nhập hoặc hạn mức sử dụng.</p>
+          <div class="divider"></div>
           <h3>Sao lưu dữ liệu</h3><p class="muted">Xuất phiếu sửa chữa và ghi chú kỹ thuật thành tệp JSON để lưu an toàn.</p>
           <button class="primary-button" id="exportData">⇩　Xuất bản sao lưu</button>
           <label class="upload-box">＋　Khôi phục từ tệp sao lưu<input type="file" id="importData" accept="application/json,.json"></label>
           <div class="divider"></div>
-          <h3>Thông tin ứng dụng</h3><div class="settings-row"><span>Phiên bản</span><b>0.2.0 Prototype</b></div><div class="settings-row"><span>Lưu trữ</span><b>Trên thiết bị</b></div><div class="settings-row"><span>AI trực tuyến</span><b class="status-pending">Chưa kết nối API</b></div>
+          <h3>Thông tin ứng dụng</h3><div class="settings-row"><span>Phiên bản</span><b>0.3.0 AI Connector</b></div><div class="settings-row"><span>Lưu trữ</span><b>Trên thiết bị</b></div><div class="settings-row"><span>AI trực tuyến</span><b class="status-pending">Chờ cấu hình máy chủ</b></div>
           <p class="helper">Không nhập khóa API bí mật trực tiếp vào ứng dụng chạy trên trình duyệt. Khi triển khai AI thật, khóa phải được bảo vệ ở máy chủ.</p>
         </div>
       </section>

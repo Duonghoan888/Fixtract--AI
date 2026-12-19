@@ -1,0 +1,13 @@
+{
+  "name": "FixTrack AI – Trợ lý kỹ thuật",
+  "short_name": "FixTrack AI",
+  "description": "Trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#102b3f",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

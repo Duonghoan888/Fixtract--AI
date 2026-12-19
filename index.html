@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102b3f">
+  <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>FixTrack AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="FixTrack AI trang chủ">
+        <span class="brand-mark">F</span><span><strong>FixTrack <em>AI</em></strong><small>TRỢ LÝ KỸ THUẬT</small></span>
+      </a>
+      <button class="icon-button" id="installBtn" hidden title="Cài ứng dụng">⇩</button>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="homeView">
+        <div class="hero">
+          <div class="eyebrow">WORK SMARTER · REPAIR BETTER</div>
+          <h1>Xin chào, người thợ!<br><span>Hôm nay bạn sửa gì?</span></h1>
+          <p>Tra cứu kỹ thuật, ghi nhận số đo và quản lý công việc trong một ứng dụng.</p>
+          <button class="primary-button" data-go="diagnose">✦　Bắt đầu chẩn đoán</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Phiếu đang lưu</span><strong id="activeCount">0</strong><small>Trên thiết bị này</small></article>
+          <article class="stat-card"><span>Hồ sơ kỹ thuật</span><strong id="caseCount">0</strong><small>Ca sửa chữa đã lưu</small></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">CÔNG CỤ</span><h2>Truy cập nhanh</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="diagnose"><span class="quick-icon mint">⌕</span><b>AI chẩn đoán</b><small>Triệu chứng & số đo</small></button>
+          <button class="quick-card" data-go="tickets"><span class="quick-icon blue">▤</span><b>Phiếu sửa chữa</b><small>Khách hàng & thiết bị</small></button>
+          <button class="quick-card" data-go="knowledge"><span class="quick-icon amber">▧</span><b>Kho kỹ thuật</b><small>Ghi chú & tra cứu</small></button>
+          <button class="quick-card" data-go="tools"><span class="quick-icon violet">⌁</span><b>Công cụ đo</b><small>Điện, điện trở, công suất</small></button>
+        </div>
+        <div class="notice"><span>ⓘ</span><div><b>Bản khởi đầu FixTrack AI</b><p>Dữ liệu được lưu trên thiết bị. Chức năng AI trực tuyến sẽ được kết nối ở bước triển khai máy chủ.</p></div></div>
+      </section>
+
+      <section class="view" id="diagnoseView">
+        <div class="page-heading"><span class="eyebrow">TRỢ LÝ KỸ THUẬT</span><h1>Chẩn đoán sự cố</h1><p>Mô tả đúng hiện tượng và nhập số đo thực tế để xây dựng hướng kiểm tra.</p></div>
+        <form id="diagnosisForm" class="panel form-stack">
+          <label>Loại thiết bị<select id="deviceType" required><option value="Máy giặt">Máy giặt</option><option value="Tủ lạnh">Tủ lạnh</option><option value="Điều hòa">Điều hòa</option><option value="Máy sấy">Máy sấy</option><option value="Bếp từ">Bếp từ</option><option value="Bo mạch điện tử">Bo mạch điện tử</option><option value="Thiết bị khác">Thiết bị khác</option></select></label>
+          <div class="two-col"><label>Hãng<input id="brand" placeholder="Ví dụ: Toshiba, LG"></label><label>Model<input id="model" placeholder="Mã model thiết bị"></label></div>
+          <label>Mã lỗi (nếu có)<input id="errorCode" placeholder="Ví dụ: E7-1, DR, E1"></label>
+          <label>Triệu chứng<textarea id="symptoms" rows="3" required placeholder="Mô tả thiết bị đang gặp vấn đề gì..."></textarea></label>
+          <label>Số đo và kết quả kiểm tra<textarea id="measurements" rows="3" placeholder="Ví dụ: cảm biến 8,2 kΩ ở khoảng 30°C; nguồn 12 V..."></textarea></label>
+          <label class="upload-box">＋　Thêm ảnh tem máy hoặc bo mạch<input id="diagnosisImage" type="file" accept="image/*" capture="environment"></label>
+          <img id="imagePreview" class="image-preview" alt="Ảnh đã chọn" hidden>
+          <button class="primary-button" type="submit">Phân tích hướng kiểm tra</button>
+          <p class="helper">Bản hiện tại tạo checklist kiểm tra ban đầu, chưa gọi mô hình AI trực tuyến.</p>
+        </form>
+        <div id="diagnosisResult" class="result-panel" hidden aria-live="polite"></div>
+      </section>
+
+      <section class="view" id="ticketsView">
+        <div class="page-heading"><span class="eyebrow">QUẢN LÝ CÔNG VIỆC</span><h1>Phiếu sửa chữa</h1><p>Lưu thông tin khách hàng, thiết bị, tình trạng và chi phí.</p></div>
+        <form id="ticketForm" class="panel form-stack">
+          <h3>Tạo phiếu mới</h3>
+          <div class="two-col"><label>Tên khách hàng<input id="customerName" required placeholder="Tên khách hàng"></label><label>Số điện thoại<input id="customerPhone" inputmode="tel" placeholder="Số điện thoại"></label></div>
+          <label>Địa chỉ<input id="customerAddress" placeholder="Địa chỉ khách hàng"></label>
+          <div class="two-col"><label>Thiết bị<input id="ticketDevice" required placeholder="Máy giặt, tủ lạnh..."></label><label>Model<input id="ticketModel" placeholder="Mã model"></label></div>
+          <label>Tình trạng / yêu cầu<textarea id="ticketIssue" rows="2" required placeholder="Mô tả lỗi khách báo"></textarea></label>
+          <div class="two-col"><label>Tiền công (đ)<input id="laborCost" type="number" min="0" value="0"></label><label>Tiền linh kiện (đ)<input id="partCost" type="number" min="0" value="0"></label></div>
+          <button class="primary-button" type="submit">＋ Lưu phiếu sửa chữa</button>
+        </form>
+        <div class="section-heading"><h2>Phiếu đã lưu</h2><span class="muted" id="ticketTotal">0 phiếu</span></div>
+        <div id="ticketList" class="list-stack"></div>
+      </section>
+
+      <section class="view" id="knowledgeView">
+        <div class="page-heading"><span class="eyebrow">SỔ TAY NGƯỜI THỢ</span><h1>Kho kiến thức</h1><p>Lưu kinh nghiệm sửa chữa đã kiểm chứng của chính bạn.</p></div>
+        <form id="knowledgeForm" class="panel form-stack">
+          <h3>Thêm ghi chú kỹ thuật</h3>
+          <label>Tiêu đề<input id="noteTitle" required placeholder="Ví dụ: Kiểm tra cảm biến tủ lạnh LG"></label>
+          <div class="two-col"><label>Thiết bị<select id="noteDevice"><option>Máy giặt</option><option>Tủ lạnh</option><option>Điều hòa</option><option>Máy sấy</option><option>Điện tử</option><option>Khác</option></select></label><label>Hãng<input id="noteBrand" placeholder="Hãng / model"></label></div>
+          <label>Nội dung<textarea id="noteContent" rows="4" required placeholder="Triệu chứng, phép đo, nguyên nhân đã xác nhận, cách xử lý..."></textarea></label>
+          <button class="primary-button" type="submit">Lưu vào kho kỹ thuật</button>
+        </form>
+        <div class="section-heading"><h2>Ghi chú của bạn</h2></div>
+        <div id="knowledgeList" class="list-stack"></div>
+      </section>
+
+      <section class="view" id="toolsView">
+        <div class="page-heading"><span class="eyebrow">CÔNG CỤ CƠ BẢN</span><h1>Công cụ kỹ thuật</h1><p>Các phép tính nhanh phục vụ công việc đo kiểm.</p></div>
+        <div class="panel form-stack">
+          <h3>Định luật Ohm</h3>
+          <div class="two-col"><label>Điện áp (V)<input id="ohmVoltage" type="number" step="any" placeholder="12"></label><label>Điện trở (Ω)<input id="ohmResistance" type="number" step="any" placeholder="1000"></label></div>
+          <button class="secondary-button" id="calcCurrent">Tính dòng điện</button><div class="calc-result" id="currentResult">Dòng điện: —</div>
+          <div class="divider"></div>
+          <h3>Tính công suất DC</h3>
+          <div class="two-col"><label>Điện áp (V)<input id="powerVoltage" type="number" step="any" placeholder="12"></label><label>Dòng điện (A)<input id="powerCurrent" type="number" step="any" placeholder="2"></label></div>
+          <button class="secondary-button" id="calcPower">Tính công suất</button><div class="calc-result" id="powerResult">Công suất: —</div>
+        </div>
+        <div class="notice warning"><span>⚠</span><div><b>Lưu ý an toàn</b><p>Các phép tính chỉ hỗ trợ tham khảo. Luôn cô lập nguồn, xả tụ đúng quy trình và sử dụng thiết bị bảo hộ phù hợp trước khi đo kiểm.</p></div></div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="page-heading"><span class="eyebrow">THIẾT LẬP</span><h1>Dữ liệu & cài đặt</h1><p>Quản lý dữ liệu được lưu trên thiết bị này.</p></div>
+        <div class="panel form-stack">
+          <h3>Sao lưu dữ liệu</h3><p class="muted">Xuất phiếu sửa chữa và ghi chú kỹ thuật thành tệp JSON để lưu an toàn.</p>
+          <button class="primary-button" id="exportData">⇩　Xuất bản sao lưu</button>
+          <label class="upload-box">＋　Khôi phục từ tệp sao lưu<input type="file" id="importData" accept="application/json,.json"></label>
+          <div class="divider"></div>
+          <h3>Thông tin ứng dụng</h3><div class="settings-row"><span>Phiên bản</span><b>0.2.0 Prototype</b></div><div class="settings-row"><span>Lưu trữ</span><b>Trên thiết bị</b></div><div class="settings-row"><span>AI trực tuyến</span><b class="status-pending">Chưa kết nối API</b></div>
+          <p class="helper">Không nhập khóa API bí mật trực tiếp vào ứng dụng chạy trên trình duyệt. Khi triển khai AI thật, khóa phải được bảo vệ ở máy chủ.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Điều hướng chính">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>Trang chủ</small></button>
+      <button class="nav-item" data-view="diagnose"><span>✦</span><small>Chẩn đoán</small></button>
+      <button class="nav-item" data-view="tickets"><span>▤</span><small>Phiếu sửa</small></button>
+      <button class="nav-item" data-view="knowledge"><span>▧</span><small>Kiến thức</small></button>
+      <button class="nav-item" data-view="settings"><span>⚙</span><small>Cài đặt</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

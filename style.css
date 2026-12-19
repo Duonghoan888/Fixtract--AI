@@ -23,7 +23,7 @@ button:disabled{opacity:.65;cursor:wait}
 .role-card:active{background:#f5faf8;border-color:#56a88d}.role-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;font-size:27px;font-weight:700}
 .citizen-icon{color:#438ac5}.technician-icon{color:#23865f}.center-icon{color:#8053ad}
 .role-card strong{display:block;font-size:18px;line-height:1.35;margin:1px 0 7px}.role-card small{display:block;font-size:14px;line-height:1.55;color:#777;font-weight:400}
-.role-footnote{font-size:12px;line-height:1.55;color:#777;margin:20px 2px 0}.role-coming-soon{padding:18px 8px 4px}.role-coming-soon h3{font-size:20px;margin:0 0 8px}.role-coming-soon p{font-size:14px;line-height:1.6;color:#666;margin:0 0 18px}
+.role-coming-soon{padding:18px 8px 4px}.role-coming-soon h3{font-size:20px;margin:0 0 8px}.role-coming-soon p{font-size:14px;line-height:1.6;color:#666;margin:0 0 18px}
 .topbar-actions{display:flex;align-items:center;gap:8px}.role-switch{font-size:12px;padding:9px 11px}
 @media(min-width:600px){.role-panel{padding:34px 28px}.role-card{padding:20px}}
 
@@ -64,9 +64,12 @@ button:disabled{opacity:.65;cursor:wait}
 .role-choices .role-card > span:last-child { display:block !important; flex:1 1 auto !important; min-width:0; }
 .role-choices .role-card strong { display:block !important; margin:0 0 5px !important; font-size:16px !important; line-height:1.35 !important; font-weight:750 !important; color:#172b3a !important; }
 .role-choices .role-card small { display:block !important; font-size:13px !important; line-height:1.45 !important; color:#687985 !important; overflow-wrap:anywhere; }
-.role-footnote { margin:20px 0 0 !important; font-size:12px !important; line-height:1.55 !important; color:#71808b !important; text-align:left !important; }
 .role-coming-soon { padding:18px 4px 4px !important; }
 @media(max-width:380px) {
   .role-panel { padding:24px 16px !important; }
   .role-choices .role-card { padding:13px 12px !important; gap:11px !important; }
 }
+
+
+/* v0.3.3: hidden must override role-screen display rules */
+[hidden], .role-screen[hidden], .app-shell[hidden] { display: none !important; }

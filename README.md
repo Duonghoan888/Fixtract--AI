@@ -1,13 +1,11 @@
-# FixTrack AI – Prototype 0.3.1 (Role Entry)
+# FixTrack AI – 0.3.3 (Role Screen Separation)
 
-## Cập nhật 0.3.1
-- Thêm màn hình chọn vai trò xuất hiện mỗi lần mở ứng dụng.
-- Có ba lựa chọn: Người dân, Thợ kỹ thuật, Trung tâm bảo hành.
-- Vai trò Thợ kỹ thuật mở ứng dụng FixTrack-AI hiện tại.
-- Có nút Đổi vai trò trong ứng dụng.
-- Vai trò Người dân và Trung tâm bảo hành hiện mới có màn hình thông báo đang phát triển; chưa triển khai nghiệp vụ.
-- Giữ nguyên khóa lưu dữ liệu `fixtrack_ai_v1` và khóa cấu hình máy chủ AI `fixtrack_ai_endpoint_v1`.
-- Không thay đổi dữ liệu phiếu sửa chữa, ghi chú kỹ thuật hoặc ca chẩn đoán.
+## Cập nhật 0.3.3
+- Tách màn hình chọn vai trò khỏi giao diện làm việc; hai màn hình không còn hiển thị nối tiếp.
+- Sửa CSS để thuộc tính `hidden` luôn được ưu tiên, tránh màn hình chọn vai trò vẫn hiện khi vào Trang chủ.
+- Bỏ chú thích về chức năng đang phát triển khỏi màn hình chọn vai trò.
+- Giữ ba lựa chọn Người dân, Thợ kỹ thuật, Trung tâm bảo hành và nút Đổi vai trò.
+- Giữ nguyên dữ liệu `fixtrack_ai_v1`, cấu hình AI và các chức năng hiện có.
 
 ## Triển khai giao diện
 1. Giữ lại bản sao lưu mã nguồn và xuất JSON dữ liệu hiện tại trước khi cập nhật.

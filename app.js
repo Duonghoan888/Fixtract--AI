@@ -4,6 +4,22 @@ const defaultData = { tickets: [], notes: [], cases: [] };
 let data = loadData();
 let deferredInstallPrompt = null;
 
+// Luôn hiện màn hình chọn vai trò khi mở app; không thay đổi dữ liệu nghiệp vụ.
+const roleScreen=document.getElementById('roleScreen');
+const appShell=document.getElementById('appShell');
+const roleChoices=document.getElementById('roleChoices');
+const roleComingSoon=document.getElementById('roleComingSoon');
+function returnToRoleSelection(){appShell.hidden=true;roleScreen.hidden=false;roleChoices.hidden=false;roleComingSoon.hidden=true;document.getElementById('rolePrompt').textContent='Bạn sử dụng FixTrack với vai trò nào?';window.scrollTo({top:0,behavior:'auto'});}
+document.querySelectorAll('[data-role]').forEach(button=>button.addEventListener('click',()=>{
+ const role=button.dataset.role;
+ if(role==='technician'){roleScreen.hidden=true;appShell.hidden=false;showView('home');return;}
+ document.getElementById('rolePrompt').textContent='Bạn đã chọn:';
+ document.getElementById('roleComingTitle').textContent=role==='citizen'?'Vai trò người dân':'Vai trò trung tâm bảo hành';
+ roleChoices.hidden=true;roleComingSoon.hidden=false;
+}));
+document.getElementById('backToRoles').addEventListener('click',()=>{document.getElementById('rolePrompt').textContent='Bạn sử dụng FixTrack với vai trò nào?';roleChoices.hidden=false;roleComingSoon.hidden=true;});
+document.getElementById('switchRoleBtn').addEventListener('click',returnToRoleSelection);
+
 function loadData(){ try { return {...defaultData,...JSON.parse(localStorage.getItem(DB_KEY)||'{}')}; } catch { return structuredClone(defaultData); } }
 function saveData(){ localStorage.setItem(DB_KEY, JSON.stringify(data)); renderAll(); }
 function toast(message){ const el=document.getElementById('toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),2600); }

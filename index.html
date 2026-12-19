@@ -11,12 +11,28 @@
   <title>FixTrack AI</title>
 </head>
 <body>
-  <div class="app-shell">
+  <section id="roleScreen" class="role-screen" aria-label="Chọn vai trò sử dụng FixTrack AI">
+    <div class="role-panel">
+      <div class="role-logo" aria-hidden="true">🔧</div>
+      <h1>FixTrack <span>AI</span></h1>
+      <p class="role-subtitle">Nền tảng sửa chữa thông minh</p>
+      <h2 id="rolePrompt">Bạn sử dụng FixTrack với vai trò nào?</h2>
+      <div id="roleChoices" class="role-choices">
+        <button class="role-card" type="button" data-role="citizen"><span class="role-icon citizen-icon">⌂</span><span><strong>Tôi là người dân</strong><small>Tìm thợ sửa chữa, đặt lịch và theo dõi dịch vụ.</small></span></button>
+        <button class="role-card" type="button" data-role="technician"><span class="role-icon technician-icon">🔧</span><span><strong>Tôi là thợ kỹ thuật</strong><small>Quản lý công việc và sử dụng AI hỗ trợ sửa chữa.</small></span></button>
+        <button class="role-card" type="button" data-role="center"><span class="role-icon center-icon">▥</span><span><strong>Tôi là trung tâm bảo hành</strong><small>Quản lý đội ngũ, khách hàng và bảo hành.</small></span></button>
+      </div>
+      <div id="roleComingSoon" class="role-coming-soon" hidden><h3 id="roleComingTitle"></h3><p>Nhóm chức năng này sẽ được phát triển trong các bước tiếp theo. FixTrack-AI hiện vẫn ưu tiên hoàn thiện công cụ dành cho thợ kỹ thuật.</p><button type="button" class="secondary-button" id="backToRoles">← Quay lại chọn vai trò</button></div>
+      <p class="role-footnote">Bạn có thể đổi vai trò bất cứ lúc nào. Các chức năng đang phát triển sẽ được thông báo rõ ràng.</p>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
     <header class="topbar">
       <a class="brand" href="#home" aria-label="FixTrack AI trang chủ">
         <span class="brand-mark">F</span><span><strong>FixTrack <em>AI</em></strong><small>TRỢ LÝ KỸ THUẬT</small></span>
       </a>
-      <button class="icon-button" id="installBtn" hidden title="Cài ứng dụng">⇩</button>
+      <div class="topbar-actions"><button class="icon-button role-switch" id="switchRoleBtn" type="button">Đổi vai trò</button><button class="icon-button" id="installBtn" hidden title="Cài ứng dụng">⇩</button></div>
     </header>
 
     <main id="mainContent">

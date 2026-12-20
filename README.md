@@ -46,3 +46,10 @@
 - Bỏ thuộc tính ép mở camera ở hai ô ảnh; Android sẽ hiển thị trình chọn ảnh để người dùng chọn Camera hoặc Thư viện (tùy trình duyệt/thiết bị).
 - Gọi hộp thoại in trực tiếp trong thao tác bấm Xuất PDF, tránh trì hoãn làm mất quyền mở hộp thoại trên Android.
 - Cập nhật phiên bản CSS/JS và cache service worker để tránh tải lại mã cũ.
+
+
+## v0.3.8 – Tìm kiếm phiếu ngay tại trang chủ
+- Thêm ô tìm kiếm phiếu sửa chữa trên màn hình chính.
+- Tìm theo mã phiếu, tên khách hàng, số điện thoại, địa chỉ, thiết bị, hãng, model, serial, trạng thái và nội dung tình trạng.
+- Chạm vào kết quả để mở đúng phiếu trong danh sách Phiếu sửa chữa.
+- Giữ nguyên dữ liệu lưu trên thiết bị và các chức năng hiện có.

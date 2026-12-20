@@ -93,3 +93,17 @@ button:disabled{opacity:.65;cursor:wait}
   body.printing-ticket #ticketPrintArea .print-total{text-align:right;font-size:16px;line-height:1.8;margin-top:16px}
   body.printing-ticket #ticketPrintArea .print-date{text-align:right;margin-top:30px;font-size:11px;color:#657680}
 }
+
+
+/* Trang chủ: tìm kiếm phiếu sửa chữa */
+.home-ticket-search{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:4px 0 22px;box-shadow:var(--shadow)}
+.search-heading h2{font-size:18px;margin:4px 0 12px}
+.home-search-control{display:flex;align-items:center;gap:9px;border:1px solid #dce4e9;background:#fbfcfd;border-radius:11px;padding:0 12px}
+.home-search-control>span{font-size:23px;color:#159875}
+.home-search-control input{width:100%;min-width:0;border:0;outline:0;background:transparent;padding:13px 0;font:inherit;font-size:13px;color:var(--text)}
+.home-search-results{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.home-search-result{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.home-result-main{display:flex;flex-direction:column;gap:3px;min-width:0}.home-result-main b{font-size:13px}.home-result-main small{font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.home-result-status{font-size:10px;color:#16866b;text-align:right;flex-shrink:0;max-width:100px}
+.home-search-empty{font-size:12px;color:var(--muted);padding:10px 2px}
+.search-highlight{outline:2px solid #43b998;outline-offset:2px}

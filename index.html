@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.3.7">
+  <link rel="stylesheet" href="style.css?v=0.3.8">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -46,6 +46,11 @@
           <article class="stat-card"><span>Phiếu đang lưu</span><strong id="activeCount">0</strong><small>Trên thiết bị này</small></article>
           <article class="stat-card"><span>Hồ sơ kỹ thuật</span><strong id="caseCount">0</strong><small>Ca sửa chữa đã lưu</small></article>
         </div>
+        <section class="home-ticket-search" aria-label="Tìm kiếm phiếu sửa chữa">
+          <div class="search-heading"><span class="eyebrow">TRA CỨU CÔNG VIỆC</span><h2>Tìm kiếm phiếu</h2></div>
+          <div class="home-search-control"><span aria-hidden="true">⌕</span><input id="homeTicketSearch" type="search" placeholder="Tên khách, số điện thoại, mã phiếu, thiết bị..." autocomplete="off" aria-label="Tìm kiếm phiếu sửa chữa"></div>
+          <div id="homeTicketSearchResults" class="home-search-results" aria-live="polite"><p class="helper">Tìm nhanh phiếu sửa chữa đã lưu trên thiết bị.</p></div>
+        </section>
         <div class="section-heading"><div><span class="eyebrow">CÔNG CỤ</span><h2>Truy cập nhanh</h2></div></div>
         <div class="quick-grid">
           <button class="quick-card" data-go="diagnose"><span class="quick-icon mint">⌕</span><b>AI chẩn đoán</b><small>Triệu chứng & số đo</small></button>
@@ -158,6 +163,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.3.7"></script>
+  <script src="app.js?v=0.3.8"></script>
 </body>
 </html>

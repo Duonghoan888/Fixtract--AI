@@ -26,3 +26,11 @@
 - Dữ liệu hiện vẫn lưu cục bộ trên thiết bị; chưa có đăng nhập hoặc đồng bộ nhiều người dùng.
 - AI trực tuyến tiếp tục dùng URL Worker đã lưu trên thiết bị. Không đưa API key vào mã nguồn trình duyệt.
 - Hai vai trò Người dân và Trung tâm bảo hành chưa có nghiệp vụ thực tế; sẽ được phát triển theo từng giai đoạn.
+
+## Cập nhật v0.3.5
+- Bỏ hoàn toàn mục chữ ký khách hàng.
+- Chọn thiết bị và hãng sản xuất từ danh sách có sẵn; có lựa chọn nhập mục Khác.
+- Bổ sung ghi chú riêng cho từng phiếu sửa chữa.
+- Thêm nút chia sẻ nội dung phiếu qua bảng chia sẻ Android (chọn Zalo); nếu trình duyệt không hỗ trợ, có thể sao chép nội dung để dán vào Zalo.
+- Thêm chức năng xuất phiếu PDF qua hộp thoại in của trình duyệt (chọn Lưu dưới dạng PDF).
+- Giữ nguyên khóa dữ liệu `fixtrack_ai_v1` và dữ liệu phiếu cũ.

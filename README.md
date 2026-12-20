@@ -1,4 +1,11 @@
-# FixTrack AI – 0.3.3 (Role Screen Separation)
+# FixTrack AI – 0.3.4 (Expanded Repair Tickets)
+
+## Cập nhật 0.3.4
+- Mở rộng phiếu sửa chữa với hãng, serial, ngày tiếp nhận/hẹn trả và tình trạng bảo hành.
+- Bổ sung ảnh thiết bị trước sửa, kết quả kiểm tra, phương án sửa chữa và linh kiện thay thế.
+- Bổ sung trạng thái phiếu, phương thức thanh toán và chữ ký khách hàng trên màn hình cảm ứng.
+- Các trường bổ sung được lưu cùng phiếu trong dữ liệu cục bộ và tệp sao lưu JSON.
+- Giữ nguyên khóa dữ liệu `fixtrack_ai_v1` để tương thích phiếu cũ và dữ liệu hiện có.
 
 ## Cập nhật 0.3.3
 - Tách màn hình chọn vai trò khỏi giao diện làm việc; hai màn hình không còn hiển thị nối tiếp.

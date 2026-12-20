@@ -73,3 +73,7 @@ button:disabled{opacity:.65;cursor:wait}
 
 /* v0.3.3: hidden must override role-screen display rules */
 [hidden], .role-screen[hidden], .app-shell[hidden] { display: none !important; }
+
+
+/* v0.3.4 – Phiếu sửa chữa mở rộng */
+.signature-wrap{display:flex;flex-direction:column;gap:7px}.signature-pad{display:block;width:100%;height:150px;border:1px dashed #9dbbb4;border-radius:11px;background:#fff;touch-action:none}.signature-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.form-stack input[type="file"]{padding:9px;background:#f5fbf8}.ticket-photo-thumb{max-width:100%;max-height:130px;object-fit:contain;border-radius:9px;margin-top:6px}.ticket-detail{font-size:12px;color:#657680;line-height:1.5;margin:5px 0;white-space:pre-wrap}.ticket-status{display:inline-block;border-radius:20px;padding:4px 8px;background:#eaf5f2;color:#176c5c;font-size:10px;font-weight:750}

@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.3.3">
+  <link rel="stylesheet" href="style.css?v=0.3.4">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -82,9 +82,19 @@
           <h3>Tạo phiếu mới</h3>
           <div class="two-col"><label>Tên khách hàng<input id="customerName" required placeholder="Tên khách hàng"></label><label>Số điện thoại<input id="customerPhone" inputmode="tel" placeholder="Số điện thoại"></label></div>
           <label>Địa chỉ<input id="customerAddress" placeholder="Địa chỉ khách hàng"></label>
-          <div class="two-col"><label>Thiết bị<input id="ticketDevice" required placeholder="Máy giặt, tủ lạnh..."></label><label>Model<input id="ticketModel" placeholder="Mã model"></label></div>
+          <div class="two-col"><label>Thiết bị<input id="ticketDevice" required placeholder="Máy giặt, tủ lạnh..."></label><label>Hãng sản xuất<input id="ticketBrand" placeholder="LG, Toshiba, Samsung..."></label></div>
+          <div class="two-col"><label>Model<input id="ticketModel" placeholder="Mã model"></label><label>Số serial<input id="ticketSerial" placeholder="Số serial trên tem máy"></label></div>
+          <div class="two-col"><label>Ngày tiếp nhận<input id="receivedDate" type="date" required></label><label>Ngày hẹn trả<input id="dueDate" type="date"></label></div>
+          <label>Tình trạng bảo hành<select id="warrantyStatus"><option value="Chưa xác định">Chưa xác định</option><option value="Còn bảo hành">Còn bảo hành</option><option value="Hết bảo hành">Hết bảo hành</option><option value="Không áp dụng">Không áp dụng</option></select></label>
           <label>Tình trạng / yêu cầu<textarea id="ticketIssue" rows="2" required placeholder="Mô tả lỗi khách báo"></textarea></label>
+          <label>Ảnh thiết bị trước khi sửa (có thể chụp bằng điện thoại)<input id="ticketPhoto" type="file" accept="image/*" capture="environment"></label>
+          <img id="ticketPhotoPreview" class="image-preview" alt="Ảnh thiết bị trước khi sửa" hidden>
+          <label>Kết quả kiểm tra<textarea id="inspectionResult" rows="3" placeholder="Ghi số đo, mã lỗi và kết quả kiểm tra thực tế..."></textarea></label>
+          <label>Phương án sửa chữa<textarea id="repairPlan" rows="3" placeholder="Ghi rõ hướng xử lý và công việc dự kiến..."></textarea></label>
+          <label>Linh kiện đã thay thế<textarea id="replacedParts" rows="2" placeholder="Tên linh kiện, mã linh kiện, số lượng..."></textarea></label>
           <div class="two-col"><label>Tiền công (đ)<input id="laborCost" type="number" min="0" value="0"></label><label>Tiền linh kiện (đ)<input id="partCost" type="number" min="0" value="0"></label></div>
+          <div class="two-col"><label>Trạng thái phiếu<select id="ticketStatus"><option>Mới tiếp nhận</option><option>Đang kiểm tra</option><option>Đang sửa chữa</option><option>Chờ linh kiện</option><option>Hoàn thành</option><option>Đã bàn giao</option></select></label><label>Phương thức thanh toán<select id="paymentMethod"><option value="Chưa thanh toán">Chưa thanh toán</option><option value="Tiền mặt">Tiền mặt</option><option value="Chuyển khoản">Chuyển khoản</option><option value="Thẻ">Thẻ</option><option value="Khác">Khác</option></select></label></div>
+          <div class="signature-wrap"><label for="signaturePad">Chữ ký khách hàng</label><canvas id="signaturePad" class="signature-pad" aria-label="Vùng ký tên bằng tay hoặc ngón tay"></canvas><div class="signature-actions"><span class="helper">Ký trực tiếp trên màn hình</span><button class="small-button" type="button" id="clearSignature">Xóa chữ ký</button></div></div>
           <button class="primary-button" type="submit">＋ Lưu phiếu sửa chữa</button>
         </form>
         <div class="section-heading"><h2>Phiếu đã lưu</h2><span class="muted" id="ticketTotal">0 phiếu</span></div>
@@ -147,6 +157,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=0.3.4"></script>
 </body>
 </html>

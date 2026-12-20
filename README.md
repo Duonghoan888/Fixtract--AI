@@ -34,3 +34,15 @@
 - Thêm nút chia sẻ nội dung phiếu qua bảng chia sẻ Android (chọn Zalo); nếu trình duyệt không hỗ trợ, có thể sao chép nội dung để dán vào Zalo.
 - Thêm chức năng xuất phiếu PDF qua hộp thoại in của trình duyệt (chọn Lưu dưới dạng PDF).
 - Giữ nguyên khóa dữ liệu `fixtrack_ai_v1` và dữ liệu phiếu cũ.
+
+
+## Cập nhật v0.3.6
+- Nhãn ảnh đổi thành Chụp ảnh; dùng camera sau qua `capture="environment"` cho ảnh phiếu và ảnh chẩn đoán.
+- Sửa xuất PDF: không mở cửa sổ/tab mới (tránh bị PWA hoặc trình duyệt chặn). Phiếu được đưa vào chế độ in ngay trong cửa sổ hiện tại; chọn “Lưu dưới dạng PDF” trong hộp thoại in Android.
+- Tăng phiên bản cache để tải mã mới.
+
+
+## v0.3.7 – Sửa PDF và chọn ảnh
+- Bỏ thuộc tính ép mở camera ở hai ô ảnh; Android sẽ hiển thị trình chọn ảnh để người dùng chọn Camera hoặc Thư viện (tùy trình duyệt/thiết bị).
+- Gọi hộp thoại in trực tiếp trong thao tác bấm Xuất PDF, tránh trì hoãn làm mất quyền mở hộp thoại trên Android.
+- Cập nhật phiên bản CSS/JS và cache service worker để tránh tải lại mã cũ.

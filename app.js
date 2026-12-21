@@ -30,12 +30,13 @@ function showTicketTab(tab){const saved=tab==='saved';document.getElementById('t
 document.querySelectorAll('[data-ticket-tab]').forEach(b=>b.addEventListener('click',()=>showTicketTab(b.dataset.ticketTab)));
 function showKnowledgeTab(tab){const saved=tab==='saved';document.getElementById('knowledgeCreatePane').hidden=saved;document.getElementById('knowledgeSavedPane').hidden=!saved;document.querySelectorAll('[data-knowledge-tab]').forEach(b=>{const active=b.dataset.knowledgeTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-knowledge-tab]').forEach(b=>b.addEventListener('click',()=>showKnowledgeTab(b.dataset.knowledgeTab)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go,b.dataset.scrollTarget||null);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');if(b.dataset.knowledgeDestination==='saved')showKnowledgeTab('saved');}));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.view);if(b.dataset.view==='tickets')showTicketTab('create');if(b.dataset.view==='knowledge')showKnowledgeTab('create');}));
 
 function renderAll(){
  document.getElementById('activeCount').textContent=data.tickets.filter(t=>t.status!=='Hoàn thành').length;
  document.getElementById('caseCount').textContent=data.cases.length;
+ document.getElementById('knowledgeHomeCount').textContent=data.notes.length;
  document.getElementById('ticketTotal').textContent=data.tickets.length+' phiếu';
  document.getElementById('ticketTabCount').textContent=data.tickets.length;
  document.getElementById('knowledgeTabCount').textContent=data.notes.length;

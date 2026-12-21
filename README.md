@@ -88,3 +88,9 @@
 - Danh sách hồ sơ, ảnh và video đã lưu chỉ hiển thị trong tab Kho hồ sơ đã lưu.
 - Giữ nguyên khóa lưu trữ `fixtrack_ai_v1` và cấu trúc `data.notes` để bảo toàn dữ liệu hồ sơ hiện có.
 - Tăng phiên bản cache service worker để nhận bản cập nhật mới.
+
+
+## v0.4.4 – Bổ sung lối tắt kho hồ sơ trên trang chủ
+- Thêm ô Hồ sơ chẩn đoán, hiển thị số ca chẩn đoán đã lưu và mở danh sách ca đã lưu.
+- Thêm ô Hồ sơ kiến thức, hiển thị số ghi chú kỹ thuật đã lưu và mở Kho hồ sơ đã lưu.
+- Giữ nguyên dữ liệu localStorage và các chức năng hiện có.

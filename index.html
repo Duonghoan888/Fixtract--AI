@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.4.0">
+  <link rel="stylesheet" href="style.css?v=0.4.1">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -115,7 +115,7 @@
           <div class="two-col"><label>Thiết bị<select id="noteDevice"><option>Máy giặt</option><option>Tủ lạnh</option><option>Điều hòa</option><option>Máy sấy</option><option>Bếp từ</option><option>Máy nước nóng</option><option>Máy lọc nước</option><option>Quạt điện</option><option>Lò vi sóng</option><option>Máy rửa chén</option><option>Máy hút bụi</option><option>Bo mạch điện tử</option><option>Camera</option><option>Thiết bị điện</option><option value="Khác">Khác</option></select></label><label>Hãng<select id="noteBrand"><option value="">-- Chọn hãng --</option><option>LG</option><option>Samsung</option><option>Toshiba</option><option>Panasonic</option><option>Electrolux</option><option>Daikin</option><option>Aqua</option><option>Sharp</option><option>Hitachi</option><option>Mitsubishi</option><option>Casper</option><option>Midea</option><option>Funiki</option><option>Bosch</option><option>Whirlpool</option><option>Sunhouse</option><option>Kangaroo</option><option>Karofi</option><option>Imou</option><option>Xiaomi</option><option>Khác</option></select></label></div>
           <div class="two-col"><label>Model / mã thiết bị<input id="noteModel" placeholder="Ví dụ: AW-K905DV"></label><label>Hãng khác (nếu có)<input id="noteBrandOther" placeholder="Nhập tên hãng"></label></div><label id="noteDeviceOtherWrap" hidden>Thiết bị khác<input id="noteDeviceOther" placeholder="Nhập tên thiết bị"></label>
           <label>Nội dung<textarea id="noteContent" rows="4" required placeholder="Triệu chứng, phép đo, nguyên nhân đã xác nhận, cách xử lý..."></textarea></label>
-          <div class="media-attach-panel"><h4>Hình ảnh và video kỹ thuật</h4><p class="helper">Có thể chọn ảnh/video có sẵn hoặc mở camera để chụp/quay tại chỗ.</p><div class="two-col"><label class="upload-box">▧　Chọn ảnh từ thư viện<input id="noteImageGallery" type="file" accept="image/*" multiple></label><label class="upload-box">📷　Chụp ảnh<input id="noteImageCamera" type="file" accept="image/*" capture="environment" multiple></label></div><div class="two-col"><label class="upload-box">▶　Chọn video từ thư viện<input id="noteVideoGallery" type="file" accept="video/*"></label><label class="upload-box">🎥　Quay video<input id="noteVideoCamera" type="file" accept="video/*" capture="environment"></label></div><p id="noteMediaSelection" class="helper">Chưa chọn tệp đính kèm.</p></div>
+          <div class="media-attach-panel" id="noteMediaPanel"><h4>ĐÍNH KÈM TƯ LIỆU KỸ THUẬT</h4><p class="helper">Có thể chọn ảnh/video có sẵn hoặc mở camera để chụp/quay tại chỗ.</p><div class="two-col"><label class="upload-box">▧　CHỌN ẢNH THƯ VIỆN<input id="noteImageGallery" type="file" accept="image/*" multiple></label><label class="upload-box">📷　CHỤP ẢNH<input id="noteImageCamera" type="file" accept="image/*" capture="environment" multiple></label></div><div class="two-col"><label class="upload-box">▶　CHỌN VIDEO THƯ VIỆN<input id="noteVideoGallery" type="file" accept="video/*"></label><label class="upload-box">🎥　QUAY VIDEO<input id="noteVideoCamera" type="file" accept="video/*" capture="environment"></label></div><p id="noteMediaSelection" class="helper">Chưa chọn tệp đính kèm.</p></div>
           <button class="primary-button" type="submit">Lưu vào kho kỹ thuật</button>
         </form>
         <div class="section-heading"><h2>Ghi chú của bạn</h2></div>
@@ -165,6 +165,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.4.0"></script>
+  <script src="app.js?v=0.4.1"></script>
 </body>
 </html>

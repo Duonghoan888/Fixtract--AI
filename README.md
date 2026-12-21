@@ -68,3 +68,9 @@
 - Ảnh/video đính kèm được lưu trong IndexedDB; ghi chú vẫn lưu cùng dữ liệu ứng dụng hiện tại.
 - Bổ sung danh sách thiết bị và hãng sản xuất phổ biến, trường model/mã thiết bị và lựa chọn hãng khác.
 - Giữ nguyên dữ liệu phiếu sửa chữa, ca chẩn đoán và ghi chú cũ.
+
+
+## v0.4.1 – Buộc cập nhật giao diện Kho kiến thức
+- Tăng phiên bản CSS/JS và cache Service Worker để tránh tải lại giao diện cũ.
+- Bổ sung tiêu đề và nhãn rõ ràng cho bốn thao tác: chọn ảnh thư viện, chụp ảnh, chọn video thư viện, quay video.
+- Giữ nguyên cấu trúc dữ liệu và chức năng lưu ghi chú của v0.4.0.

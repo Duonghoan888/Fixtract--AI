@@ -107,3 +107,6 @@ button:disabled{opacity:.65;cursor:wait}
 .home-result-status{font-size:10px;color:#16866b;text-align:right;flex-shrink:0;max-width:100px}
 .home-search-empty{font-size:12px;color:var(--muted);padding:10px 2px}
 .search-highlight{outline:2px solid #43b998;outline-offset:2px}
+
+/* v0.3.9: thống kê trang chủ có thể chạm để mở danh sách tương ứng */
+.stat-card-button{display:block;width:100%;font:inherit;text-align:left;color:var(--text);cursor:pointer;appearance:none;-webkit-appearance:none;transition:transform .15s ease,border-color .15s ease}.stat-card-button:active{transform:scale(.985)}.stat-card-button:focus-visible{outline:3px solid #42c6a080;outline-offset:2px}.stat-card-button small{margin-top:3px}

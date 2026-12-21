@@ -25,8 +25,8 @@ function saveData(){ localStorage.setItem(DB_KEY, JSON.stringify(data)); renderA
 function toast(message){ const el=document.getElementById('toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),2600); }
 function money(value){ return new Intl.NumberFormat('vi-VN').format(Number(value)||0)+'đ'; }
 function escapeHtml(value=''){ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function showView(name){ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name+'View')); document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name)); window.scrollTo({top:0,behavior:'smooth'}); }
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+function showView(name,scrollTarget){ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name+'View')); document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name)); window.scrollTo({top:0,behavior:'smooth'}); if(scrollTarget){setTimeout(()=>{const target=document.getElementById(scrollTarget);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});},180);} }
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go,b.dataset.scrollTarget||'')));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 
 function renderAll(){

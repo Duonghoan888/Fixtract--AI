@@ -53,3 +53,10 @@
 - Tìm theo mã phiếu, tên khách hàng, số điện thoại, địa chỉ, thiết bị, hãng, model, serial, trạng thái và nội dung tình trạng.
 - Chạm vào kết quả để mở đúng phiếu trong danh sách Phiếu sửa chữa.
 - Giữ nguyên dữ liệu lưu trên thiết bị và các chức năng hiện có.
+
+
+## v0.3.9
+- Hai ô thống kê trên trang chủ đã trở thành nút truy cập nhanh.
+- Chạm “Phiếu đang lưu” mở danh sách phiếu sửa chữa đã lưu.
+- Chạm “Hồ sơ kỹ thuật” mở danh sách ca chẩn đoán/hồ sơ kỹ thuật đã lưu.
+- Giữ nguyên cấu trúc dữ liệu localStorage và các chức năng hiện có.

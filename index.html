@@ -43,8 +43,8 @@
           <button class="primary-button" data-go="diagnose">✦　Bắt đầu chẩn đoán</button>
         </div>
         <div class="stats-grid">
-          <button class="stat-card stat-card-button" type="button" data-go="ticketArchive" aria-label="Mở kho phiếu sửa chữa đã lưu"><span>Phiếu đang lưu</span><strong id="activeCount">0</strong><small>Chạm để mở kho phiếu</small></button>
-          <button class="stat-card stat-card-button" type="button" data-go="knowledgeArchive" aria-label="Mở kho hồ sơ kỹ thuật đã lưu"><span>Hồ sơ kỹ thuật</span><strong id="caseCount">0</strong><small>Chạm để mở kho hồ sơ</small></button>
+          <button class="stat-card stat-card-button" type="button" data-go="tickets" data-scroll-target="ticketList" aria-label="Mở danh sách phiếu sửa chữa đã lưu"><span>Phiếu đang lưu</span><strong id="activeCount">0</strong><small>Chạm để xem phiếu đã lưu</small></button>
+          <button class="stat-card stat-card-button" type="button" data-go="diagnose" data-scroll-target="caseList" aria-label="Mở danh sách hồ sơ kỹ thuật đã lưu"><span>Hồ sơ kỹ thuật</span><strong id="caseCount">0</strong><small>Chạm để xem hồ sơ đã lưu</small></button>
         </div>
         <section class="home-ticket-search" aria-label="Tìm kiếm phiếu sửa chữa">
           <div class="search-heading"><span class="eyebrow">TRA CỨU CÔNG VIỆC</span><h2>Tìm kiếm phiếu</h2></div>
@@ -103,16 +103,7 @@
           <div class="two-col"><label>Trạng thái phiếu<select id="ticketStatus"><option>Mới tiếp nhận</option><option>Đang kiểm tra</option><option>Đang sửa chữa</option><option>Chờ linh kiện</option><option>Hoàn thành</option><option>Đã bàn giao</option></select></label><label>Phương thức thanh toán<select id="paymentMethod"><option value="Chưa thanh toán">Chưa thanh toán</option><option value="Tiền mặt">Tiền mặt</option><option value="Chuyển khoản">Chuyển khoản</option><option value="Thẻ">Thẻ</option><option value="Khác">Khác</option></select></label></div>
           <button class="primary-button" type="submit">＋ Lưu phiếu sửa chữa</button>
         </form>
-        <button class="secondary-button archive-link" type="button" data-go="ticketArchive">▤　Xem phiếu sửa chữa đã lưu</button>
-      </section>
-
-      <section class="view" id="ticketArchiveView">
-        <div class="page-heading"><span class="eyebrow">QUẢN LÝ CÔNG VIỆC</span><h1>Kho phiếu sửa chữa</h1><p>Tập trung toàn bộ phiếu đã lưu trên thiết bị.</p></div>
-        <button class="secondary-button archive-link" type="button" data-go="tickets">＋　Tạo phiếu sửa chữa mới</button>
-        <div class="archive-toolbar">
-          <div class="section-heading"><h2>Phiếu đã lưu</h2><span class="muted" id="ticketTotal">0 phiếu</span></div>
-          <input id="ticketArchiveSearch" type="search" placeholder="Tìm tên khách, số điện thoại, mã phiếu, thiết bị..." autocomplete="off" aria-label="Tìm trong kho phiếu sửa chữa">
-        </div>
+        <div class="section-heading"><h2>Phiếu đã lưu</h2><span class="muted" id="ticketTotal">0 phiếu</span></div>
         <div id="ticketList" class="list-stack"></div>
       </section>
 
@@ -121,20 +112,13 @@
         <form id="knowledgeForm" class="panel form-stack">
           <h3>Thêm ghi chú kỹ thuật</h3>
           <label>Tiêu đề<input id="noteTitle" required placeholder="Ví dụ: Kiểm tra cảm biến tủ lạnh LG"></label>
-          <div class="two-col"><label>Thiết bị<select id="noteDevice"><option>Máy giặt</option><option>Tủ lạnh</option><option>Điều hòa</option><option>Máy sấy</option><option>Điện tử</option><option>Khác</option></select></label><label>Hãng<input id="noteBrand" placeholder="Hãng / model"></label></div>
+          <div class="two-col"><label>Thiết bị<select id="noteDevice"><option>Máy giặt</option><option>Tủ lạnh</option><option>Điều hòa</option><option>Máy sấy</option><option>Bếp từ</option><option>Máy nước nóng</option><option>Máy lọc nước</option><option>Quạt điện</option><option>Lò vi sóng</option><option>Máy rửa chén</option><option>Máy hút bụi</option><option>Bo mạch điện tử</option><option>Camera</option><option>Thiết bị điện</option><option value="Khác">Khác</option></select></label><label>Hãng<select id="noteBrand"><option value="">-- Chọn hãng --</option><option>LG</option><option>Samsung</option><option>Toshiba</option><option>Panasonic</option><option>Electrolux</option><option>Daikin</option><option>Aqua</option><option>Sharp</option><option>Hitachi</option><option>Mitsubishi</option><option>Casper</option><option>Midea</option><option>Funiki</option><option>Bosch</option><option>Whirlpool</option><option>Sunhouse</option><option>Kangaroo</option><option>Karofi</option><option>Imou</option><option>Xiaomi</option><option>Khác</option></select></label></div>
+          <div class="two-col"><label>Model / mã thiết bị<input id="noteModel" placeholder="Ví dụ: AW-K905DV"></label><label>Hãng khác (nếu có)<input id="noteBrandOther" placeholder="Nhập tên hãng"></label></div><label id="noteDeviceOtherWrap" hidden>Thiết bị khác<input id="noteDeviceOther" placeholder="Nhập tên thiết bị"></label>
           <label>Nội dung<textarea id="noteContent" rows="4" required placeholder="Triệu chứng, phép đo, nguyên nhân đã xác nhận, cách xử lý..."></textarea></label>
+          <div class="media-attach-panel"><h4>Hình ảnh và video kỹ thuật</h4><p class="helper">Có thể chọn ảnh/video có sẵn hoặc mở camera để chụp/quay tại chỗ.</p><div class="two-col"><label class="upload-box">▧　Chọn ảnh từ thư viện<input id="noteImageGallery" type="file" accept="image/*" multiple></label><label class="upload-box">📷　Chụp ảnh<input id="noteImageCamera" type="file" accept="image/*" capture="environment" multiple></label></div><div class="two-col"><label class="upload-box">▶　Chọn video từ thư viện<input id="noteVideoGallery" type="file" accept="video/*"></label><label class="upload-box">🎥　Quay video<input id="noteVideoCamera" type="file" accept="video/*" capture="environment"></label></div><p id="noteMediaSelection" class="helper">Chưa chọn tệp đính kèm.</p></div>
           <button class="primary-button" type="submit">Lưu vào kho kỹ thuật</button>
         </form>
-        <button class="secondary-button archive-link" type="button" data-go="knowledgeArchive">▧　Xem hồ sơ kỹ thuật đã lưu</button>
-      </section>
-
-      <section class="view" id="knowledgeArchiveView">
-        <div class="page-heading"><span class="eyebrow">SỔ TAY NGƯỜI THỢ</span><h1>Hồ sơ kỹ thuật đã lưu</h1><p>Nơi tập trung các ghi chú và kinh nghiệm sửa chữa đã kiểm chứng.</p></div>
-        <button class="secondary-button archive-link" type="button" data-go="knowledge">＋　Thêm hồ sơ kỹ thuật</button>
-        <div class="archive-toolbar">
-          <div class="section-heading"><h2>Hồ sơ của bạn</h2><span class="muted" id="knowledgeTotal">0 hồ sơ</span></div>
-          <input id="knowledgeArchiveSearch" type="search" placeholder="Tìm tiêu đề, thiết bị, hãng hoặc nội dung..." autocomplete="off" aria-label="Tìm trong hồ sơ kỹ thuật">
-        </div>
+        <div class="section-heading"><h2>Ghi chú của bạn</h2></div>
         <div id="knowledgeList" class="list-stack"></div>
       </section>
 
@@ -166,7 +150,7 @@
           <button class="primary-button" id="exportData">⇩　Xuất bản sao lưu</button>
           <label class="upload-box">＋　Khôi phục từ tệp sao lưu<input type="file" id="importData" accept="application/json,.json"></label>
           <div class="divider"></div>
-          <h3>Thông tin ứng dụng</h3><div class="settings-row"><span>Phiên bản</span><b>0.4.0 – Tách kho lưu trữ</b></div><div class="settings-row"><span>Lưu trữ</span><b>Trên thiết bị</b></div><div class="settings-row"><span>AI trực tuyến</span><b class="status-pending">Chờ cấu hình máy chủ</b></div>
+          <h3>Thông tin ứng dụng</h3><div class="settings-row"><span>Phiên bản</span><b>0.3.0 AI Connector</b></div><div class="settings-row"><span>Lưu trữ</span><b>Trên thiết bị</b></div><div class="settings-row"><span>AI trực tuyến</span><b class="status-pending">Chờ cấu hình máy chủ</b></div>
           <p class="helper">Không nhập khóa API bí mật trực tiếp vào ứng dụng chạy trên trình duyệt. Khi triển khai AI thật, khóa phải được bảo vệ ở máy chủ.</p>
         </div>
       </section>

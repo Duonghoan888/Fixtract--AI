@@ -114,6 +114,8 @@
 
       <section class="view" id="knowledgeView">
         <div class="page-heading"><span class="eyebrow">SỔ TAY NGƯỜI THỢ</span><h1>Kho kiến thức</h1><p>Lưu kinh nghiệm sửa chữa đã kiểm chứng của chính bạn.</p></div>
+        <div class="ticket-tabs" role="tablist" aria-label="Quản lý hồ sơ kỹ thuật"><button type="button" class="ticket-tab active" data-knowledge-tab="create" role="tab" aria-selected="true">＋ Tạo hồ sơ</button><button type="button" class="ticket-tab" data-knowledge-tab="saved" role="tab" aria-selected="false">▤ Kho hồ sơ đã lưu <span id="knowledgeTabCount">0</span></button></div>
+        <div id="knowledgeCreatePane" class="ticket-pane">
         <form id="knowledgeForm" class="panel form-stack">
           <h3>Thêm ghi chú kỹ thuật</h3>
           <label>Tiêu đề<input id="noteTitle" required placeholder="Ví dụ: Kiểm tra cảm biến tủ lạnh LG"></label>
@@ -121,10 +123,13 @@
           <div class="two-col"><label>Model / mã thiết bị<input id="noteModel" placeholder="Ví dụ: AW-K905DV"></label><label>Hãng khác (nếu có)<input id="noteBrandOther" placeholder="Nhập tên hãng"></label></div><label id="noteDeviceOtherWrap" hidden>Thiết bị khác<input id="noteDeviceOther" placeholder="Nhập tên thiết bị"></label>
           <label>Nội dung<textarea id="noteContent" rows="4" required placeholder="Triệu chứng, phép đo, nguyên nhân đã xác nhận, cách xử lý..."></textarea></label>
           <div class="media-attach-panel" id="noteMediaPanel"><h4>ĐÍNH KÈM TƯ LIỆU KỸ THUẬT</h4><p class="helper">Có thể chọn ảnh/video có sẵn hoặc mở camera để chụp/quay tại chỗ.</p><div class="two-col"><label class="upload-box">▧　CHỌN ẢNH THƯ VIỆN<input id="noteImageGallery" type="file" accept="image/*" multiple></label><label class="upload-box">📷　CHỤP ẢNH<input id="noteImageCamera" type="file" accept="image/*" capture="environment" multiple></label></div><div class="two-col"><label class="upload-box">▶　CHỌN VIDEO THƯ VIỆN<input id="noteVideoGallery" type="file" accept="video/*"></label><label class="upload-box">🎥　QUAY VIDEO<input id="noteVideoCamera" type="file" accept="video/*" capture="environment"></label></div><p id="noteMediaSelection" class="helper">Chưa chọn tệp đính kèm.</p></div>
-          <button class="primary-button" type="submit">Lưu vào kho kỹ thuật</button>
+          <button class="primary-button" type="submit">Lưu hồ sơ kỹ thuật</button>
         </form>
-        <div class="section-heading"><h2>Ghi chú của bạn</h2></div>
-        <div id="knowledgeList" class="list-stack"></div>
+        </div>
+        <div id="knowledgeSavedPane" class="ticket-pane" hidden>
+          <div class="section-heading"><h2>Kho hồ sơ kỹ thuật đã lưu</h2><span class="muted" id="knowledgeTotal">0 hồ sơ</span></div>
+          <div id="knowledgeList" class="list-stack"></div>
+        </div>
       </section>
 
       <section class="view" id="toolsView">

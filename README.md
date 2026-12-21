@@ -81,3 +81,10 @@
 - Thêm nút chuyển giữa “Tạo phiếu” và “Kho phiếu đã lưu”, kèm số lượng phiếu.
 - Thẻ thống kê và tìm kiếm từ trang chủ mở thẳng Kho phiếu đã lưu.
 - Giữ nguyên dữ liệu phiếu trong localStorage và các thao tác PDF/chia sẻ/trạng thái/xóa.
+
+
+## v0.4.3 – Tách kho hồ sơ kỹ thuật riêng
+- Tách Kho kiến thức thành hai tab: Tạo hồ sơ và Kho hồ sơ đã lưu, tương tự Phiếu sửa chữa.
+- Danh sách hồ sơ, ảnh và video đã lưu chỉ hiển thị trong tab Kho hồ sơ đã lưu.
+- Giữ nguyên khóa lưu trữ `fixtrack_ai_v1` và cấu trúc `data.notes` để bảo toàn dữ liệu hồ sơ hiện có.
+- Tăng phiên bản cache service worker để nhận bản cập nhật mới.

@@ -74,3 +74,10 @@
 - Tăng phiên bản CSS/JS và cache Service Worker để tránh tải lại giao diện cũ.
 - Bổ sung tiêu đề và nhãn rõ ràng cho bốn thao tác: chọn ảnh thư viện, chụp ảnh, chọn video thư viện, quay video.
 - Giữ nguyên cấu trúc dữ liệu và chức năng lưu ghi chú của v0.4.0.
+
+
+## v0.4.2 – Tách Kho phiếu đã lưu
+- Tách biểu mẫu tạo phiếu và danh sách phiếu đã lưu thành hai mục riêng trong màn hình Phiếu sửa chữa.
+- Thêm nút chuyển giữa “Tạo phiếu” và “Kho phiếu đã lưu”, kèm số lượng phiếu.
+- Thẻ thống kê và tìm kiếm từ trang chủ mở thẳng Kho phiếu đã lưu.
+- Giữ nguyên dữ liệu phiếu trong localStorage và các thao tác PDF/chia sẻ/trạng thái/xóa.

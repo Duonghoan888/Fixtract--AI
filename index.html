@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.4.1">
+  <link rel="stylesheet" href="style.css?v=0.4.2">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -43,7 +43,7 @@
           <button class="primary-button" data-go="diagnose">✦　Bắt đầu chẩn đoán</button>
         </div>
         <div class="stats-grid">
-          <button class="stat-card stat-card-button" type="button" data-go="tickets" data-scroll-target="ticketList" aria-label="Mở danh sách phiếu sửa chữa đã lưu"><span>Phiếu đang lưu</span><strong id="activeCount">0</strong><small>Chạm để xem phiếu đã lưu</small></button>
+          <button class="stat-card stat-card-button" type="button" data-go="tickets" data-ticket-destination="saved" aria-label="Mở danh sách phiếu sửa chữa đã lưu"><span>Phiếu đang lưu</span><strong id="activeCount">0</strong><small>Chạm để xem phiếu đã lưu</small></button>
           <button class="stat-card stat-card-button" type="button" data-go="diagnose" data-scroll-target="caseList" aria-label="Mở danh sách hồ sơ kỹ thuật đã lưu"><span>Hồ sơ kỹ thuật</span><strong id="caseCount">0</strong><small>Chạm để xem hồ sơ đã lưu</small></button>
         </div>
         <section class="home-ticket-search" aria-label="Tìm kiếm phiếu sửa chữa">
@@ -83,6 +83,8 @@
 
       <section class="view" id="ticketsView">
         <div class="page-heading"><span class="eyebrow">QUẢN LÝ CÔNG VIỆC</span><h1>Phiếu sửa chữa</h1><p>Lưu thông tin khách hàng, thiết bị, tình trạng, chi phí và xuất phiếu PDF.</p></div>
+        <div class="ticket-tabs" role="tablist" aria-label="Quản lý phiếu sửa chữa"><button type="button" class="ticket-tab active" data-ticket-tab="create" role="tab" aria-selected="true">＋ Tạo phiếu</button><button type="button" class="ticket-tab" data-ticket-tab="saved" role="tab" aria-selected="false">▤ Kho phiếu đã lưu <span id="ticketTabCount">0</span></button></div>
+        <div id="ticketCreatePane" class="ticket-pane">
         <form id="ticketForm" class="panel form-stack">
           <h3>Tạo phiếu mới</h3>
           <div class="two-col"><label>Tên khách hàng<input id="customerName" required placeholder="Tên khách hàng"></label><label>Số điện thoại<input id="customerPhone" inputmode="tel" placeholder="Số điện thoại"></label></div>
@@ -103,8 +105,11 @@
           <div class="two-col"><label>Trạng thái phiếu<select id="ticketStatus"><option>Mới tiếp nhận</option><option>Đang kiểm tra</option><option>Đang sửa chữa</option><option>Chờ linh kiện</option><option>Hoàn thành</option><option>Đã bàn giao</option></select></label><label>Phương thức thanh toán<select id="paymentMethod"><option value="Chưa thanh toán">Chưa thanh toán</option><option value="Tiền mặt">Tiền mặt</option><option value="Chuyển khoản">Chuyển khoản</option><option value="Thẻ">Thẻ</option><option value="Khác">Khác</option></select></label></div>
           <button class="primary-button" type="submit">＋ Lưu phiếu sửa chữa</button>
         </form>
-        <div class="section-heading"><h2>Phiếu đã lưu</h2><span class="muted" id="ticketTotal">0 phiếu</span></div>
-        <div id="ticketList" class="list-stack"></div>
+        </div>
+        <div id="ticketSavedPane" class="ticket-pane" hidden>
+          <div class="section-heading"><h2>Kho phiếu đã lưu</h2><span class="muted" id="ticketTotal">0 phiếu</span></div>
+          <div id="ticketList" class="list-stack"></div>
+        </div>
       </section>
 
       <section class="view" id="knowledgeView">
@@ -165,6 +170,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.4.1"></script>
+  <script src="app.js?v=0.4.2"></script>
 </body>
 </html>

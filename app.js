@@ -26,13 +26,16 @@ function toast(message){ const el=document.getElementById('toast'); el.textConte
 function money(value){ return new Intl.NumberFormat('vi-VN').format(Number(value)||0)+'đ'; }
 function escapeHtml(value=''){ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function showView(name,scrollTarget){ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name+'View')); document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name)); window.scrollTo({top:0,behavior:'smooth'}); if(scrollTarget){setTimeout(()=>{const target=document.getElementById(scrollTarget);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});},180);} }
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go,b.dataset.scrollTarget||'')));
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function showTicketTab(tab){const saved=tab==='saved';document.getElementById('ticketCreatePane').hidden=saved;document.getElementById('ticketSavedPane').hidden=!saved;document.querySelectorAll('[data-ticket-tab]').forEach(b=>{const active=b.dataset.ticketTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-ticket-tab]').forEach(b=>b.addEventListener('click',()=>showTicketTab(b.dataset.ticketTab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');}));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.view);if(b.dataset.view==='tickets')showTicketTab('create');}));
 
 function renderAll(){
  document.getElementById('activeCount').textContent=data.tickets.filter(t=>t.status!=='Hoàn thành').length;
  document.getElementById('caseCount').textContent=data.cases.length;
  document.getElementById('ticketTotal').textContent=data.tickets.length+' phiếu';
+ document.getElementById('ticketTabCount').textContent=data.tickets.length;
  const ticketList=document.getElementById('ticketList');
  ticketList.innerHTML=data.tickets.length?data.tickets.map(t=>`<article class="list-card" data-ticket-card="${t.id}"><div class="list-meta">${escapeHtml(t.receivedDate||t.date||'')} ${t.dueDate?' · Hẹn trả: '+escapeHtml(t.dueDate):''}</div><div class="ticket-status">${escapeHtml(t.status||'Mới tiếp nhận')}</div><h3>${escapeHtml(t.device)} ${t.brand?'· '+escapeHtml(t.brand):''} ${t.model?'· '+escapeHtml(t.model):''}</h3><p><b>${escapeHtml(t.customer)}</b> ${t.phone?'· '+escapeHtml(t.phone):''}</p>${t.address?`<p>${escapeHtml(t.address)}</p>`:''}<p>${escapeHtml(t.issue)}</p>${t.serial?`<p class="ticket-detail"><b>Serial:</b> ${escapeHtml(t.serial)}</p>`:''}${t.warrantyStatus?`<p class="ticket-detail"><b>Bảo hành:</b> ${escapeHtml(t.warrantyStatus)}</p>`:''}${t.inspectionResult?`<p class="ticket-detail"><b>Kết quả kiểm tra:</b> ${escapeHtml(t.inspectionResult)}</p>`:''}${t.repairPlan?`<p class="ticket-detail"><b>Phương án sửa:</b> ${escapeHtml(t.repairPlan)}</p>`:''}${t.replacedParts?`<p class="ticket-detail"><b>Linh kiện thay:</b> ${escapeHtml(t.replacedParts)}</p>`:''}${t.notes?`<p class="ticket-detail"><b>Ghi chú:</b> ${escapeHtml(t.notes)}</p>`:''}${t.photo?`<img class="ticket-photo-thumb" src="${t.photo}" alt="Ảnh thiết bị">`:''}<p>Chi phí: <b>${money((t.labor||0)+(t.parts||0))}</b> · Thanh toán: ${escapeHtml(t.paymentMethod||'Chưa thanh toán')}</p><div class="list-actions"><button class="small-button" data-pdf-ticket="${t.id}">Xuất PDF</button><button class="small-button" data-share-ticket="${t.id}">Chia sẻ qua Zalo</button><button class="small-button" data-status="${t.id}">Đổi trạng thái</button><button class="small-button danger" data-delete-ticket="${t.id}">Xóa</button></div></article>`).join(''):'<div class="list-card"><p>Chưa có phiếu sửa chữa. Hãy tạo phiếu đầu tiên.</p></div>';
  const knowledgeList=document.getElementById('knowledgeList');
@@ -64,7 +67,7 @@ const homeTicketSearch=document.getElementById('homeTicketSearch');
 homeTicketSearch.addEventListener('input',renderHomeTicketSearch);
 document.getElementById('homeTicketSearchResults').addEventListener('click',e=>{
  const result=e.target.closest('[data-home-ticket]');if(!result)return;
- showView('tickets');
+ showView('tickets');showTicketTab('saved');
  const card=document.querySelector(`[data-ticket-card="${CSS.escape(result.dataset.homeTicket)}"]`);
  if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.classList.add('search-highlight');setTimeout(()=>card.classList.remove('search-highlight'),1800);}
 });

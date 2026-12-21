@@ -31,16 +31,27 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 
 function renderAll(){
  document.getElementById('activeCount').textContent=data.tickets.filter(t=>t.status!=='Hoàn thành').length;
- document.getElementById('caseCount').textContent=data.cases.length;
+ document.getElementById('caseCount').textContent=data.notes.length;
  document.getElementById('ticketTotal').textContent=data.tickets.length+' phiếu';
  const ticketList=document.getElementById('ticketList');
  ticketList.innerHTML=data.tickets.length?data.tickets.map(t=>`<article class="list-card" data-ticket-card="${t.id}"><div class="list-meta">${escapeHtml(t.receivedDate||t.date||'')} ${t.dueDate?' · Hẹn trả: '+escapeHtml(t.dueDate):''}</div><div class="ticket-status">${escapeHtml(t.status||'Mới tiếp nhận')}</div><h3>${escapeHtml(t.device)} ${t.brand?'· '+escapeHtml(t.brand):''} ${t.model?'· '+escapeHtml(t.model):''}</h3><p><b>${escapeHtml(t.customer)}</b> ${t.phone?'· '+escapeHtml(t.phone):''}</p>${t.address?`<p>${escapeHtml(t.address)}</p>`:''}<p>${escapeHtml(t.issue)}</p>${t.serial?`<p class="ticket-detail"><b>Serial:</b> ${escapeHtml(t.serial)}</p>`:''}${t.warrantyStatus?`<p class="ticket-detail"><b>Bảo hành:</b> ${escapeHtml(t.warrantyStatus)}</p>`:''}${t.inspectionResult?`<p class="ticket-detail"><b>Kết quả kiểm tra:</b> ${escapeHtml(t.inspectionResult)}</p>`:''}${t.repairPlan?`<p class="ticket-detail"><b>Phương án sửa:</b> ${escapeHtml(t.repairPlan)}</p>`:''}${t.replacedParts?`<p class="ticket-detail"><b>Linh kiện thay:</b> ${escapeHtml(t.replacedParts)}</p>`:''}${t.notes?`<p class="ticket-detail"><b>Ghi chú:</b> ${escapeHtml(t.notes)}</p>`:''}${t.photo?`<img class="ticket-photo-thumb" src="${t.photo}" alt="Ảnh thiết bị">`:''}<p>Chi phí: <b>${money((t.labor||0)+(t.parts||0))}</b> · Thanh toán: ${escapeHtml(t.paymentMethod||'Chưa thanh toán')}</p><div class="list-actions"><button class="small-button" data-pdf-ticket="${t.id}">Xuất PDF</button><button class="small-button" data-share-ticket="${t.id}">Chia sẻ qua Zalo</button><button class="small-button" data-status="${t.id}">Đổi trạng thái</button><button class="small-button danger" data-delete-ticket="${t.id}">Xóa</button></div></article>`).join(''):'<div class="list-card"><p>Chưa có phiếu sửa chữa. Hãy tạo phiếu đầu tiên.</p></div>';
  const knowledgeList=document.getElementById('knowledgeList');
- knowledgeList.innerHTML=data.notes.length?data.notes.map(n=>`<article class="list-card"><div class="list-meta">${escapeHtml(n.device)} · ${escapeHtml(n.brand||'Chưa ghi hãng')} · ${escapeHtml(n.date)}</div><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.content)}</p><div class="list-actions"><button class="small-button danger" data-delete-note="${n.id}">Xóa ghi chú</button></div></article>`).join(''):'<div class="list-card"><p>Kho kiến thức đang trống. Hãy lưu lại một ca sửa chữa đã xác nhận.</p></div>';
+ knowledgeList.innerHTML=data.notes.length?data.notes.map(n=>`<article class="list-card" data-knowledge-card="${n.id}"><div class="list-meta">${escapeHtml(n.device)} · ${escapeHtml(n.brand||'Chưa ghi hãng')} · ${escapeHtml(n.date)}</div><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.content)}</p><div class="list-actions"><button class="small-button danger" data-delete-note="${n.id}">Xóa ghi chú</button></div></article>`).join(''):'<div class="list-card"><p>Kho kỹ thuật đang trống. Hãy thêm hồ sơ đầu tiên.</p></div>';
+  const knowledgeTotal=document.getElementById('knowledgeTotal');if(knowledgeTotal)knowledgeTotal.textContent=data.notes.length+' hồ sơ';
  const caseList=document.getElementById('caseList');
  document.getElementById('caseTotal').textContent=data.cases.length+' ca';
  caseList.innerHTML=data.cases.length?data.cases.map(c=>`<article class="list-card"><div class="list-meta">${escapeHtml(c.date||'')} · ${escapeHtml(c.device||'')}</div><h3>${escapeHtml((c.brand||'')+' '+(c.model||''))}</h3><p><b>Triệu chứng:</b> ${escapeHtml(c.symptoms||'')}</p>${c.code?`<p><b>Mã lỗi:</b> ${escapeHtml(c.code)}</p>`:''}${c.measurements?`<p><b>Số đo:</b> ${escapeHtml(c.measurements)}</p>`:''}<p><b>Nhóm nguyên nhân:</b> ${escapeHtml((c.plan?.hypotheses||[]).map(h=>h.name).join('; '))}</p><p><b>Tiến độ checklist:</b> ${(c.checks||[]).length}/${(c.plan?.steps||[]).length} bước đã đánh dấu</p><div class="list-actions"><button class="small-button danger" data-delete-case="${c.id}">Xóa ca</button></div></article>`).join(''):'<div class="list-card"><p>Chưa có ca chẩn đoán nào được lưu. Sau khi phân tích, nhấn “Lưu ca chẩn đoán”.</p></div>';  renderHomeTicketSearch();
+  applyArchiveFilters();
 }
+
+function applyArchiveFilters(){
+ const ticketQuery=(document.getElementById('ticketArchiveSearch')?.value||'').trim().toLocaleLowerCase('vi-VN');
+ document.querySelectorAll('[data-ticket-card]').forEach(card=>{card.hidden=!!ticketQuery&&!card.textContent.toLocaleLowerCase('vi-VN').includes(ticketQuery);});
+ const noteQuery=(document.getElementById('knowledgeArchiveSearch')?.value||'').trim().toLocaleLowerCase('vi-VN');
+ document.querySelectorAll('[data-knowledge-card]').forEach(card=>{card.hidden=!!noteQuery&&!card.textContent.toLocaleLowerCase('vi-VN').includes(noteQuery);});
+}
+document.getElementById('ticketArchiveSearch')?.addEventListener('input',applyArchiveFilters);
+document.getElementById('knowledgeArchiveSearch')?.addEventListener('input',applyArchiveFilters);
 
 const ticketPhotoInput=document.getElementById('ticketPhoto');
 ticketPhotoInput.addEventListener('change',async()=>{const file=ticketPhotoInput.files[0],preview=document.getElementById('ticketPhotoPreview');if(!file){preview.hidden=true;return;}if(file.size>12*1024*1024){ticketPhotoInput.value='';preview.hidden=true;toast('Ảnh phải nhỏ hơn 12 MB.');return;}try{preview.src=await imageAsDataUrl(file);preview.hidden=false;}catch{preview.hidden=true;toast('Không đọc được ảnh đã chọn.');}});

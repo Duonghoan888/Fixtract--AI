@@ -60,3 +60,11 @@
 - Chạm “Phiếu đang lưu” mở danh sách phiếu sửa chữa đã lưu.
 - Chạm “Hồ sơ kỹ thuật” mở danh sách ca chẩn đoán/hồ sơ kỹ thuật đã lưu.
 - Giữ nguyên cấu trúc dữ liệu localStorage và các chức năng hiện có.
+
+## v0.4.0 – Tách kho lưu trữ
+- Tách danh sách phiếu đã lưu khỏi màn hình tạo phiếu sửa chữa.
+- Tách danh sách hồ sơ/ghi chú kỹ thuật khỏi màn hình thêm ghi chú.
+- Hai ô thống kê trên Trang chủ mở trực tiếp đúng kho lưu trữ tương ứng.
+- Bổ sung ô tìm kiếm riêng trong kho phiếu và kho hồ sơ kỹ thuật.
+- Giữ nguyên khóa localStorage `fixtrack_ai_v1`, cấu trúc dữ liệu cũ, chức năng PDF, chia sẻ Zalo và dữ liệu đã lưu.
+- Các ca chẩn đoán vẫn được quản lý riêng trong màn hình Chẩn đoán.

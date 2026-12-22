@@ -115,3 +115,9 @@
 - Nút Chia sẻ qua Zalo màu xanh dương, chữ trắng.
 - Nút Cập nhật phiếu màu vàng, chữ đậm dễ đọc.
 - Tăng phiên bản hiển thị và cache Service Worker lên 0.4.7 để buộc tải giao diện mới.
+
+
+## v0.4.8 – Sửa màu nút và buộc tải tài nguyên mới
+- Áp dụng màu đỏ cho Xuất PDF, xanh cho Chia sẻ qua Zalo, vàng cho Cập nhật phiếu.
+- Tăng độ ưu tiên CSS để không bị quy tắc nút cũ ghi đè.
+- Tăng query version của style.css/app.js và cache Service Worker lên 0.4.8.

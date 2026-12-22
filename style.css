@@ -124,3 +124,23 @@ button:disabled{opacity:.65;cursor:wait}
 .list-actions button[data-edit-ticket]{background:#ffcc00;border-color:#edbd00;color:#172b3a;font-weight:800}
 .list-actions button[data-pdf-ticket]:active,.list-actions button[data-share-ticket]:active,.list-actions button[data-edit-ticket]:active{filter:brightness(.93);transform:translateY(1px)}
 .list-actions button[data-pdf-ticket]:focus-visible,.list-actions button[data-share-ticket]:focus-visible,.list-actions button[data-edit-ticket]:focus-visible{outline:3px solid #172b3a55;outline-offset:2px}
+
+
+/* v0.4.8 – Force color-coded ticket actions on mobile and desktop */
+#ticketsView .list-stack .list-card .list-actions button[data-pdf-ticket]{
+  background-color:#e5242a!important;border-color:#e5242a!important;color:#fff!important;font-weight:800!important;
+}
+#ticketsView .list-stack .list-card .list-actions button[data-share-ticket]{
+  background-color:#1684e8!important;border-color:#1684e8!important;color:#fff!important;font-weight:800!important;
+}
+#ticketsView .list-stack .list-card .list-actions button[data-edit-ticket]{
+  background-color:#ffcc00!important;border-color:#edbd00!important;color:#172b3a!important;font-weight:850!important;
+}
+#ticketsView .list-stack .list-card .list-actions button[data-delete-ticket]{
+  background-color:#fff!important;border-color:#e4eaee!important;color:#c62828!important;
+}
+#ticketsView .list-stack .list-card .list-actions button[data-pdf-ticket],
+#ticketsView .list-stack .list-card .list-actions button[data-share-ticket],
+#ticketsView .list-stack .list-card .list-actions button[data-edit-ticket]{
+  min-height:42px;box-shadow:0 2px 7px rgba(16,43,63,.10);
+}

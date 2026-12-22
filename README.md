@@ -101,3 +101,10 @@
 - Đưa danh sách ca đã lưu vào tab riêng; thêm bộ đếm hồ sơ.
 - Ô Hồ sơ chẩn đoán trên trang chủ mở trực tiếp Kho hồ sơ đã lưu.
 - Giữ nguyên cấu trúc lưu trữ `cases` và dữ liệu hiện có.
+
+
+## v0.4.6 – Cập nhật phiếu và đồng bộ phiên bản
+- Thay nút Đổi trạng thái trong Kho phiếu đã lưu bằng nút Cập nhật phiếu; mở lại biểu mẫu với dữ liệu hiện tại để chỉnh sửa và lưu đè phiếu cũ.
+- Đồng bộ số phiên bản hiển thị trong Cài đặt thành 0.4.6.
+- Tăng cache Service Worker lên 0.4.6, buộc kiểm tra worker mới và tự nhận worker mới sau khi cài đặt để tránh tiếp tục dùng giao diện cũ.
+- Giữ nguyên khóa lưu trữ `fixtrack_ai_v1` để bảo toàn dữ liệu trên thiết bị.

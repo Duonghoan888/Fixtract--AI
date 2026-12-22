@@ -109,7 +109,7 @@
           <label>Ghi chú<textarea id="ticketNotes" rows="3" placeholder="Ghi chú thêm về tình trạng máy, lưu ý khi bàn giao, bảo hành sửa chữa..."></textarea></label>
           <div class="two-col"><label>Tiền công (đ)<input id="laborCost" type="number" min="0" value="0"></label><label>Tiền linh kiện (đ)<input id="partCost" type="number" min="0" value="0"></label></div>
           <div class="two-col"><label>Trạng thái phiếu<select id="ticketStatus"><option>Mới tiếp nhận</option><option>Đang kiểm tra</option><option>Đang sửa chữa</option><option>Chờ linh kiện</option><option>Hoàn thành</option><option>Đã bàn giao</option></select></label><label>Phương thức thanh toán<select id="paymentMethod"><option value="Chưa thanh toán">Chưa thanh toán</option><option value="Tiền mặt">Tiền mặt</option><option value="Chuyển khoản">Chuyển khoản</option><option value="Thẻ">Thẻ</option><option value="Khác">Khác</option></select></label></div>
-          <button class="primary-button" type="submit">＋ Lưu phiếu sửa chữa</button>
+          <div class="two-col"><button class="primary-button" type="submit">＋ Lưu phiếu sửa chữa</button><button class="secondary-button" id="cancelTicketEdit" type="button" hidden>Hủy chỉnh sửa</button></div>
         </form>
         </div>
         <div id="ticketSavedPane" class="ticket-pane" hidden>

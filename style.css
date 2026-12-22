@@ -144,3 +144,28 @@ button:disabled{opacity:.65;cursor:wait}
 #ticketsView .list-stack .list-card .list-actions button[data-edit-ticket]{
   min-height:42px;box-shadow:0 2px 7px rgba(16,43,63,.10);
 }
+
+
+/* v0.4.9 – Danh bạ linh kiện */
+.parts-home-card{background:linear-gradient(135deg,#fbf3ff,#f5eaff)!important;border-color:#d9b4f5!important}
+.parts-home-card strong{color:#7925b8}
+.parts-icon{background:#f0ddff;color:#8526c5}
+.parts-nav-item.active{color:#8526c5}
+.parts-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:0 0 15px}
+.parts-tab{border:1px solid var(--line);background:#fff;color:#536571;border-radius:11px;padding:11px 5px;font-size:11px;font-weight:750;box-shadow:var(--shadow)}
+.parts-tab.active{background:#f5eaff;border-color:#d9b4f5;color:#7925b8}
+.parts-tab span{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:20px;background:#ead8f8;margin-left:3px;font-size:10px}
+.parts-pane[hidden]{display:none!important}
+.parts-search input,.parts-filter-row select{width:100%;border:1px solid #dce4e9;background:#fff;border-radius:11px;padding:12px;font:inherit;font-size:13px;color:var(--text)}
+.parts-filter-row{margin:10px 0}
+.parts-filter-row label{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:#405361}
+.parts-filter-row select{flex:1;min-width:0}
+.part-card h3{font-size:17px;margin:7px 0}
+.part-card-top{display:flex;align-items:center;gap:7px}
+.part-category,.part-own-label,.part-library-label{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800;background:#f0e6fa;color:#7925b8}
+.part-own-label{background:#e2f7ef;color:#16765f}
+.part-library-label{background:#edf3f7;color:#526b7a}
+.part-note{background:#fff8e8;border-left:3px solid #e4b54c;padding:8px 10px;border-radius:6px}
+.parts-form-actions{display:flex;gap:9px;flex-wrap:wrap}
+.parts-form-actions button{flex:1}
+@media(max-width:390px){.parts-tabs{gap:4px}.parts-tab{font-size:10px;padding:10px 3px}.bottom-nav .nav-item{min-width:45px}.bottom-nav .nav-item small{font-size:8px}}

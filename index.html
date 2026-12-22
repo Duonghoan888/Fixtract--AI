@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.4.8">
+  <link rel="stylesheet" href="style.css?v=0.4.9">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -46,6 +46,7 @@
           <button class="stat-card stat-card-button" type="button" data-go="tickets" data-ticket-destination="saved" aria-label="Mở danh sách phiếu sửa chữa đã lưu"><span>Phiếu đang lưu</span><strong id="activeCount">0</strong><small>Chạm để xem phiếu đã lưu</small></button>
           <button class="stat-card stat-card-button" type="button" data-go="diagnose" data-diagnosis-destination="saved" aria-label="Mở kho hồ sơ chẩn đoán đã lưu"><span>Hồ sơ chẩn đoán</span><strong id="caseCount">0</strong><small>Chạm để xem hồ sơ đã lưu</small></button>
           <button class="stat-card stat-card-button" type="button" data-go="knowledge" data-knowledge-destination="saved" aria-label="Mở kho hồ sơ kiến thức đã lưu"><span>Hồ sơ kiến thức</span><strong id="knowledgeHomeCount">0</strong><small>Chạm để xem ghi chú kỹ thuật</small></button>
+          <button class="stat-card stat-card-button parts-home-card" type="button" data-go="parts" aria-label="Mở danh bạ linh kiện"><span>Danh bạ linh kiện</span><strong id="partsHomeCount">12+</strong><small>Tra cứu IC, transistor, cảm biến…</small></button>
         </div>
         <section class="home-ticket-search" aria-label="Tìm kiếm phiếu sửa chữa">
           <div class="search-heading"><span class="eyebrow">TRA CỨU CÔNG VIỆC</span><h2>Tìm kiếm phiếu</h2></div>
@@ -58,6 +59,7 @@
           <button class="quick-card" data-go="tickets"><span class="quick-icon blue">▤</span><b>Phiếu sửa chữa</b><small>Khách hàng & thiết bị</small></button>
           <button class="quick-card" data-go="knowledge"><span class="quick-icon amber">▧</span><b>Kho kỹ thuật</b><small>Ghi chú & tra cứu</small></button>
           <button class="quick-card" data-go="tools"><span class="quick-icon violet">⌁</span><b>Công cụ đo</b><small>Điện, điện trở, công suất</small></button>
+          <button class="quick-card" data-go="parts"><span class="quick-icon parts-icon">▦</span><b>Danh bạ linh kiện</b><small>Thư viện và linh kiện riêng</small></button>
         </div>
         <div class="notice"><span>ⓘ</span><div><b>Bản khởi đầu FixTrack AI</b><p>Dữ liệu được lưu trên thiết bị. Chức năng AI trực tuyến sẽ được kết nối ở bước triển khai máy chủ.</p></div></div>
       </section>
@@ -152,6 +154,44 @@
         <div class="notice warning"><span>⚠</span><div><b>Lưu ý an toàn</b><p>Các phép tính chỉ hỗ trợ tham khảo. Luôn cô lập nguồn, xả tụ đúng quy trình và sử dụng thiết bị bảo hộ phù hợp trước khi đo kiểm.</p></div></div>
       </section>
 
+
+      <section class="view" id="partsView">
+        <div class="page-heading"><span class="eyebrow">TRA CỨU & QUẢN LÝ</span><h1>Danh bạ linh kiện</h1><p>Tra cứu thư viện linh kiện tham khảo và lưu mã linh kiện riêng của bạn.</p></div>
+        <div class="parts-tabs" role="tablist" aria-label="Danh bạ linh kiện">
+          <button type="button" class="parts-tab active" data-parts-tab="library" role="tab" aria-selected="true">▦ Thư viện tham khảo</button>
+          <button type="button" class="parts-tab" data-parts-tab="saved" role="tab" aria-selected="false">★ Linh kiện của tôi <span id="myPartsCount">0</span></button>
+          <button type="button" class="parts-tab" data-parts-tab="add" role="tab" aria-selected="false">＋ Thêm linh kiện</button>
+        </div>
+        <div id="partsLibraryPane" class="parts-pane">
+          <div class="parts-search"><input id="partsLibrarySearch" type="search" placeholder="Tìm mã linh kiện, nhóm hoặc chức năng…" autocomplete="off" aria-label="Tìm trong thư viện linh kiện"></div>
+          <div class="parts-filter-row"><label>Nhóm linh kiện<select id="partsCategoryFilter"><option value="">Tất cả nhóm</option><option>IC nguồn</option><option>IC công suất</option><option>IC điều khiển</option><option>MOSFET / Transistor</option><option>Diode</option><option>Opto / cách ly</option><option>Cảm biến</option><option>Khác</option></select></label></div>
+          <p class="helper">Thư viện khởi đầu gồm các mã thường gặp. Thông số và chân linh kiện phải đối chiếu datasheet đúng hậu tố, package và nhà sản xuất trước khi thay thế.</p>
+          <div id="partsLibraryList" class="list-stack"></div>
+        </div>
+        <div id="partsSavedPane" class="parts-pane" hidden>
+          <div class="parts-search"><input id="partsSavedSearch" type="search" placeholder="Tìm trong linh kiện đã lưu…" autocomplete="off" aria-label="Tìm linh kiện của tôi"></div>
+          <div id="myPartsList" class="list-stack"></div>
+        </div>
+        <div id="partsAddPane" class="parts-pane" hidden>
+          <form id="partForm" class="panel form-stack">
+            <h3 id="partFormTitle">Thêm linh kiện vào danh bạ</h3>
+            <label>Mã linh kiện <input id="partCode" required placeholder="Ví dụ: TNY278GN, SIM6822M"></label>
+            <div class="two-col">
+              <label>Nhóm linh kiện<select id="partCategory"><option>IC nguồn</option><option>IC công suất</option><option>IC điều khiển</option><option>MOSFET / Transistor</option><option>Diode</option><option>Opto / cách ly</option><option>Cảm biến</option><option>Khác</option></select></label>
+              <label>Hãng sản xuất<input id="partManufacturer" placeholder="Ví dụ: ST, Infineon, Sanken"></label>
+            </div>
+            <label>Chức năng / ứng dụng<textarea id="partFunction" rows="2" placeholder="Dùng trong mạch nào, chức năng gì…"></textarea></label>
+            <div class="two-col">
+              <label>Package / số chân<input id="partPackage" placeholder="Ví dụ: DIP-8, SOP-8"></label>
+              <label>Linh kiện tương đương<input id="partEquivalent" placeholder="Chỉ nhập mã đã xác minh"></label>
+            </div>
+            <label>Thông số và sơ đồ chân<textarea id="partSpecs" rows="3" placeholder="Điện áp, dòng, công suất, sơ đồ chân và điều kiện đo…"></textarea></label>
+            <label>Ghi chú / nguồn tài liệu<textarea id="partNotes" rows="2" placeholder="Model bo mạch, link datasheet, nơi mua…"></textarea></label>
+            <div class="parts-form-actions"><button class="primary-button" type="submit" id="savePartBtn">＋ Lưu linh kiện</button><button class="secondary-button" type="button" id="cancelPartEdit" hidden>Hủy chỉnh sửa</button></div>
+          </form>
+        </div>
+      </section>
+
       <section class="view" id="settingsView">
         <div class="page-heading"><span class="eyebrow">THIẾT LẬP</span><h1>Dữ liệu & cài đặt</h1><p>Quản lý dữ liệu được lưu trên thiết bị này.</p></div>
         <div class="panel form-stack">
@@ -177,10 +217,11 @@
       <button class="nav-item" data-view="diagnose"><span>✦</span><small>Chẩn đoán</small></button>
       <button class="nav-item" data-view="tickets"><span>▤</span><small>Phiếu sửa</small></button>
       <button class="nav-item" data-view="knowledge"><span>▧</span><small>Kiến thức</small></button>
+      <button class="nav-item parts-nav-item" data-view="parts"><span>▦</span><small>Linh kiện</small></button>
       <button class="nav-item" data-view="settings"><span>⚙</span><small>Cài đặt</small></button>
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.4.8"></script>
+  <script src="app.js?v=0.4.9"></script>
 </body>
 </html>

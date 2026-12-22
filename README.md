@@ -121,3 +121,11 @@
 - Áp dụng màu đỏ cho Xuất PDF, xanh cho Chia sẻ qua Zalo, vàng cho Cập nhật phiếu.
 - Tăng độ ưu tiên CSS để không bị quy tắc nút cũ ghi đè.
 - Tăng query version của style.css/app.js và cache Service Worker lên 0.4.8.
+
+
+## v0.4.9 – Bổ sung Danh bạ linh kiện
+- Thêm màn hình Danh bạ linh kiện riêng, lối tắt trên trang chủ và mục điều hướng dưới.
+- Có thư viện tham khảo ban đầu gồm 12 mã linh kiện phổ biến, tìm kiếm và lọc theo nhóm.
+- Cho phép tự thêm, sửa, xóa linh kiện; lưu dữ liệu riêng trong localStorage cùng khóa dữ liệu hiện có.
+- Sao lưu/khôi phục tương thích với trường `parts` mới; dữ liệu phiếu, chẩn đoán và kiến thức cũ được giữ nguyên.
+- Tăng phiên bản CSS, JavaScript và Service Worker lên 0.4.9.

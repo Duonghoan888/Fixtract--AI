@@ -1,6 +1,6 @@
 const DB_KEY = 'fixtrack_ai_v1';
 const AI_ENDPOINT_KEY = 'fixtrack_ai_endpoint_v1';
-const defaultData = { tickets: [], notes: [], cases: [] };
+const defaultData = { tickets: [], notes: [], cases: [], parts: [] };
 let data = loadData();
 let deferredInstallPrompt = null;
 let editingTicketId = null;
@@ -34,7 +34,7 @@ document.querySelectorAll('[data-knowledge-tab]').forEach(b=>b.addEventListener(
 function showDiagnosisTab(tab){const saved=tab==='saved';document.getElementById('diagnosisCreatePane').hidden=saved;document.getElementById('diagnosisSavedPane').hidden=!saved;document.querySelectorAll('[data-diagnosis-tab]').forEach(b=>{const active=b.dataset.diagnosisTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-diagnosis-tab]').forEach(b=>b.addEventListener('click',()=>showDiagnosisTab(b.dataset.diagnosisTab)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go,b.dataset.scrollTarget||null);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');if(b.dataset.knowledgeDestination==='saved')showKnowledgeTab('saved');if(b.dataset.diagnosisDestination==='saved')showDiagnosisTab('saved');}));
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.view);if(b.dataset.view==='tickets')showTicketTab('create');if(b.dataset.view==='knowledge')showKnowledgeTab('create');}));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.view);if(b.dataset.view==='tickets')showTicketTab('create');if(b.dataset.view==='knowledge')showKnowledgeTab('create');if(b.dataset.view==='parts')showPartsTab('library');}));
 
 function renderAll(){
  document.getElementById('activeCount').textContent=data.tickets.filter(t=>t.status!=='Hoàn thành').length;
@@ -53,7 +53,68 @@ function renderAll(){
  document.getElementById('caseTotal').textContent=data.cases.length+' hồ sơ';
  document.getElementById('caseTabCount').textContent=data.cases.length;
  caseList.innerHTML=data.cases.length?data.cases.map(c=>`<article class="list-card"><div class="list-meta">${escapeHtml(c.date||'')} · ${escapeHtml(c.device||'')}</div><h3>${escapeHtml((c.brand||'')+' '+(c.model||''))}</h3><p><b>Triệu chứng:</b> ${escapeHtml(c.symptoms||'')}</p>${c.code?`<p><b>Mã lỗi:</b> ${escapeHtml(c.code)}</p>`:''}${c.measurements?`<p><b>Số đo:</b> ${escapeHtml(c.measurements)}</p>`:''}<p><b>Nhóm nguyên nhân:</b> ${escapeHtml((c.plan?.hypotheses||[]).map(h=>h.name).join('; '))}</p><p><b>Tiến độ checklist:</b> ${(c.checks||[]).length}/${(c.plan?.steps||[]).length} bước đã đánh dấu</p><div class="list-actions"><button class="small-button danger" data-delete-case="${c.id}">Xóa ca</button></div></article>`).join(''):'<div class="list-card"><p>Chưa có ca chẩn đoán nào được lưu. Sau khi phân tích, nhấn “Lưu ca chẩn đoán”.</p></div>';  renderHomeTicketSearch();
+  renderParts();
+  renderParts();
 }
+
+
+// Danh bạ linh kiện: thư viện tham khảo + danh sách riêng lưu trên thiết bị.
+const PART_LIBRARY = [
+ {code:'TNY278GN',category:'IC nguồn',manufacturer:'Power Integrations',func:'IC nguồn offline tích hợp MOSFET, thường gặp trong mạch nguồn flyback công suất nhỏ.',pkg:'DIP-8C',note:'Đối chiếu datasheet đúng mã TNY278GN và điều kiện thiết kế trước khi thay.'},
+ {code:'TNY277P',category:'IC nguồn',manufacturer:'Power Integrations',func:'IC nguồn offline tích hợp MOSFET.',pkg:'DIP-8B',note:'Không mặc định thay chéo với TNY278 nếu chưa so sánh giới hạn điện và chân.'},
+ {code:'TNY280',category:'IC nguồn',manufacturer:'Power Integrations',func:'IC nguồn offline tích hợp MOSFET.',pkg:'Tùy hậu tố',note:'Kiểm tra chính xác hậu tố và package trên linh kiện.'},
+ {code:'VIPer12A',category:'IC nguồn',manufacturer:'STMicroelectronics',func:'IC nguồn switching offline tích hợp MOSFET.',pkg:'DIP-8 / SO-8 tùy phiên bản',note:'Kiểm tra datasheet theo đúng package và phiên bản.'},
+ {code:'SIM6822M',category:'IC công suất',manufacturer:'Sanken',func:'IC công suất tích hợp điều khiển và tầng công suất cho ứng dụng động cơ.',pkg:'Đối chiếu datasheet',note:'Cần so sánh sơ đồ chân, điện áp bus và cấu hình động cơ theo bo mạch.'},
+ {code:'ULN2004A',category:'IC điều khiển',manufacturer:'Texas Instruments và hãng khác',func:'Mảng transistor Darlington 7 kênh, dùng điều khiển tải dòng nhỏ.',pkg:'DIP-16 / SO-16',note:'Kiểm tra điện áp tải, dòng từng kênh và sơ đồ chân.'},
+ {code:'LM358',category:'IC điều khiển',manufacturer:'Nhiều nhà sản xuất',func:'Khuếch đại thuật toán kép, dùng trong mạch xử lý tín hiệu tương tự.',pkg:'DIP-8 / SO-8 tùy phiên bản',note:'Kiểm tra dải nguồn và giới hạn common-mode.'},
+ {code:'PC817',category:'Opto / cách ly',manufacturer:'Nhiều nhà sản xuất',func:'Optocoupler transistor để cách ly tín hiệu.',pkg:'DIP-4',note:'CTR khác nhau theo cấp và nhà sản xuất; cần kiểm tra đúng mã.'},
+ {code:'IRFZ44N',category:'MOSFET / Transistor',manufacturer:'Nhiều nhà sản xuất',func:'MOSFET kênh N công suất, thường dùng trong mạch đóng cắt.',pkg:'TO-220',note:'Đối chiếu VDS, RDS(on), điện tích cổng và điều kiện tản nhiệt.'},
+ {code:'2N7000',category:'MOSFET / Transistor',manufacturer:'Nhiều nhà sản xuất',func:'MOSFET kênh N tín hiệu nhỏ.',pkg:'TO-92 tùy nhà sản xuất',note:'Kiểm tra pinout theo datasheet; pinout có thể khác giữa package.'},
+ {code:'1N4007',category:'Diode',manufacturer:'Nhiều nhà sản xuất',func:'Diode chỉnh lưu thông dụng.',pkg:'DO-41',note:'Kiểm tra điện áp ngược, dòng và tốc độ phục hồi theo ứng dụng.'},
+ {code:'BT136',category:'Khác',manufacturer:'Nhiều nhà sản xuất',func:'Triac điều khiển tải xoay chiều.',pkg:'TO-220AB tùy phiên bản',note:'Cần đối chiếu dòng, điện áp, độ nhạy cổng và sơ đồ chân.'}
+];
+let editingPartId=null;
+function partText(p){return [p.code,p.category,p.manufacturer,p.func,p.pkg,p.equivalent,p.specs,p.notes,p.note].filter(Boolean).join(' ');}
+function partCard(p,custom=false){
+ const safe=(v)=>escapeHtml(v||'');
+ return `<article class="list-card part-card"><div class="part-card-top"><span class="part-category">${safe(p.category)}</span>${custom?'<span class="part-own-label">Của tôi</span>':'<span class="part-library-label">Thư viện</span>'}</div><h3>${safe(p.code)}</h3>${p.manufacturer?`<p><b>Hãng:</b> ${safe(p.manufacturer)}</p>`:''}${p.func?`<p>${safe(p.func)}</p>`:''}${p.pkg?`<p><b>Package:</b> ${safe(p.pkg)}</p>`:''}${p.equivalent?`<p><b>Tương đương:</b> ${safe(p.equivalent)}</p>`:''}${p.specs?`<p><b>Thông số / chân:</b> ${safe(p.specs)}</p>`:''}${p.note?`<p class="part-note">${safe(p.note)}</p>`:''}${p.notes?`<p><b>Ghi chú:</b> ${safe(p.notes)}</p>`:''}${custom?`<div class="list-actions"><button type="button" class="small-button" data-edit-part="${p.id}">Sửa</button><button type="button" class="small-button danger" data-delete-part="${p.id}">Xóa</button></div>`:''}</article>`;
+}
+function renderParts(){
+ const q=(document.getElementById('partsLibrarySearch')?.value||'').trim().toLocaleLowerCase('vi-VN');
+ const category=document.getElementById('partsCategoryFilter')?.value||'';
+ const library=PART_LIBRARY.filter(p=>(!category||p.category===category)&&(!q||partText(p).toLocaleLowerCase('vi-VN').includes(q)));
+ document.getElementById('partsLibraryList').innerHTML=library.length?library.map(p=>partCard(p)).join(''):'<div class="list-card"><p>Không tìm thấy linh kiện phù hợp.</p></div>';
+ const sq=(document.getElementById('partsSavedSearch')?.value||'').trim().toLocaleLowerCase('vi-VN');
+ const mine=(data.parts||[]).filter(p=>!sq||partText(p).toLocaleLowerCase('vi-VN').includes(sq));
+ document.getElementById('myPartsCount').textContent=(data.parts||[]).length;
+ document.getElementById('partsHomeCount').textContent=PART_LIBRARY.length+(data.parts||[]).length;
+ document.getElementById('myPartsList').innerHTML=mine.length?mine.map(p=>partCard(p,true)).join(''):'<div class="list-card"><p>Bạn chưa lưu linh kiện riêng. Chọn “Thêm linh kiện” để tạo danh bạ của mình.</p></div>';
+}
+function showPartsTab(tab){
+ const map={library:'partsLibraryPane',saved:'partsSavedPane',add:'partsAddPane'};
+ Object.entries(map).forEach(([key,id])=>document.getElementById(id).hidden=key!==tab);
+ document.querySelectorAll('[data-parts-tab]').forEach(b=>{const active=b.dataset.partsTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
+ if(tab!=='add')renderParts();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-parts-tab]').forEach(b=>b.addEventListener('click',()=>showPartsTab(b.dataset.partsTab)));
+document.getElementById('partsLibrarySearch').addEventListener('input',renderParts);
+document.getElementById('partsCategoryFilter').addEventListener('change',renderParts);
+document.getElementById('partsSavedSearch').addEventListener('input',renderParts);
+document.getElementById('partForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const p={id:editingPartId||Date.now(),code:document.getElementById('partCode').value.trim(),category:document.getElementById('partCategory').value,manufacturer:document.getElementById('partManufacturer').value.trim(),func:document.getElementById('partFunction').value.trim(),pkg:document.getElementById('partPackage').value.trim(),equivalent:document.getElementById('partEquivalent').value.trim(),specs:document.getElementById('partSpecs').value.trim(),notes:document.getElementById('partNotes').value.trim()};
+ if(!p.code){toast('Vui lòng nhập mã linh kiện.');return;}
+ if(editingPartId){data.parts=(data.parts||[]).map(x=>x.id===editingPartId?p:x);}else{data.parts=data.parts||[];data.parts.unshift(p);}
+ saveData();resetPartForm();showPartsTab('saved');toast(editingPartId?'Đã cập nhật linh kiện.':'Đã lưu linh kiện.');
+});
+function resetPartForm(){editingPartId=null;document.getElementById('partForm').reset();document.getElementById('partFormTitle').textContent='Thêm linh kiện vào danh bạ';document.getElementById('savePartBtn').textContent='＋ Lưu linh kiện';document.getElementById('cancelPartEdit').hidden=true;}
+function editPart(id){const p=(data.parts||[]).find(x=>String(x.id)===String(id));if(!p)return;editingPartId=p.id;showView('parts');showPartsTab('add');document.getElementById('partFormTitle').textContent='Cập nhật linh kiện';document.getElementById('savePartBtn').textContent='✓ Lưu cập nhật';document.getElementById('cancelPartEdit').hidden=false;for(const [id,key] of [['partCode','code'],['partCategory','category'],['partManufacturer','manufacturer'],['partFunction','func'],['partPackage','pkg'],['partEquivalent','equivalent'],['partSpecs','specs'],['partNotes','notes']])document.getElementById(id).value=p[key]||'';}
+document.getElementById('cancelPartEdit').addEventListener('click',()=>{resetPartForm();showPartsTab('saved');});
+document.getElementById('myPartsList').addEventListener('click',e=>{
+ const edit=e.target.closest('[data-edit-part]');if(edit){editPart(edit.dataset.editPart);return;}
+ const del=e.target.closest('[data-delete-part]');if(del&&confirm('Xóa linh kiện này khỏi danh bạ của bạn?')){data.parts=(data.parts||[]).filter(p=>String(p.id)!==String(del.dataset.deletePart));saveData();toast('Đã xóa linh kiện.');}
+});
 
 const ticketPhotoInput=document.getElementById('ticketPhoto');
 ticketPhotoInput.addEventListener('change',async()=>{const file=ticketPhotoInput.files[0],preview=document.getElementById('ticketPhotoPreview');if(!file){preview.hidden=true;return;}if(file.size>12*1024*1024){ticketPhotoInput.value='';preview.hidden=true;toast('Ảnh phải nhỏ hơn 12 MB.');return;}try{preview.src=await imageAsDataUrl(file);preview.hidden=false;}catch{preview.hidden=true;toast('Không đọc được ảnh đã chọn.');}});
@@ -263,8 +324,8 @@ document.getElementById('calcCurrent').addEventListener('click',()=>{const v=Num
 document.getElementById('calcPower').addEventListener('click',()=>{const v=Number(document.getElementById('powerVoltage').value),i=Number(document.getElementById('powerCurrent').value);document.getElementById('powerResult').textContent=Number.isFinite(v)&&Number.isFinite(i)?'Công suất: '+(v*i).toFixed(2)+' W':'Vui lòng nhập điện áp và dòng điện.';});
 
 document.getElementById('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='FixTrackAI_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Đã tạo tệp sao lưu.');});
-document.getElementById('importData').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.tickets)||!Array.isArray(parsed.notes)||!Array.isArray(parsed.cases))throw new Error('invalid');if(confirm('Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị. Bạn đã sao lưu dữ liệu cũ chưa?')){data={tickets:parsed.tickets,notes:parsed.notes,cases:parsed.cases};saveData();toast('Đã khôi phục dữ liệu.');}}catch{toast('Tệp sao lưu không hợp lệ.');}e.target.value='';});
+document.getElementById('importData').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.tickets)||!Array.isArray(parsed.notes)||!Array.isArray(parsed.cases))throw new Error('invalid');if(confirm('Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị. Bạn đã sao lưu dữ liệu cũ chưa?')){data={tickets:parsed.tickets,notes:parsed.notes,cases:parsed.cases,parts:Array.isArray(parsed.parts)?parsed.parts:[]};saveData();toast('Đã khôi phục dữ liệu.');}}catch{toast('Tệp sao lưu không hợp lệ.');}e.target.value='';});
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const btn=document.getElementById('installBtn');btn.hidden=false;btn.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;btn.hidden=true;},{once:true});});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.4.8',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.4.9',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 renderAll();

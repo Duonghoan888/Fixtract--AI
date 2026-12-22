@@ -44,7 +44,7 @@
         </div>
         <div class="stats-grid">
           <button class="stat-card stat-card-button" type="button" data-go="tickets" data-ticket-destination="saved" aria-label="Mở danh sách phiếu sửa chữa đã lưu"><span>Phiếu đang lưu</span><strong id="activeCount">0</strong><small>Chạm để xem phiếu đã lưu</small></button>
-          <button class="stat-card stat-card-button" type="button" data-go="diagnose" data-scroll-target="caseList" aria-label="Mở kho hồ sơ chẩn đoán đã lưu"><span>Hồ sơ chẩn đoán</span><strong id="caseCount">0</strong><small>Chạm để xem hồ sơ đã lưu</small></button>
+          <button class="stat-card stat-card-button" type="button" data-go="diagnose" data-diagnosis-destination="saved" aria-label="Mở kho hồ sơ chẩn đoán đã lưu"><span>Hồ sơ chẩn đoán</span><strong id="caseCount">0</strong><small>Chạm để xem hồ sơ đã lưu</small></button>
           <button class="stat-card stat-card-button" type="button" data-go="knowledge" data-knowledge-destination="saved" aria-label="Mở kho hồ sơ kiến thức đã lưu"><span>Hồ sơ kiến thức</span><strong id="knowledgeHomeCount">0</strong><small>Chạm để xem ghi chú kỹ thuật</small></button>
         </div>
         <section class="home-ticket-search" aria-label="Tìm kiếm phiếu sửa chữa">
@@ -64,6 +64,8 @@
 
       <section class="view" id="diagnoseView">
         <div class="page-heading"><span class="eyebrow">TRỢ LÝ KỸ THUẬT</span><h1>Chẩn đoán sự cố</h1><p>Mô tả đúng hiện tượng và nhập số đo thực tế để xây dựng hướng kiểm tra.</p></div>
+        <div class="ticket-tabs" role="tablist" aria-label="Quản lý hồ sơ chẩn đoán"><button type="button" class="ticket-tab active" data-diagnosis-tab="create" role="tab" aria-selected="true">＋ Tạo chẩn đoán</button><button type="button" class="ticket-tab" data-diagnosis-tab="saved" role="tab" aria-selected="false">▤ Kho hồ sơ đã lưu <span id="caseTabCount">0</span></button></div>
+        <div id="diagnosisCreatePane" class="ticket-pane">
         <form id="diagnosisForm" class="panel form-stack">
           <label>Loại thiết bị<select id="deviceType" required><option value="Máy giặt">Máy giặt</option><option value="Tủ lạnh">Tủ lạnh</option><option value="Điều hòa">Điều hòa</option><option value="Máy sấy">Máy sấy</option><option value="Bếp từ">Bếp từ</option><option value="Bo mạch điện tử">Bo mạch điện tử</option><option value="Thiết bị khác">Thiết bị khác</option></select></label>
           <div class="two-col"><label>Hãng<input id="brand" placeholder="Ví dụ: Toshiba, LG"></label><label>Model<input id="model" placeholder="Mã model thiết bị"></label></div>
@@ -78,8 +80,11 @@
         </form>
         <div id="diagnosisResult" class="result-panel" hidden aria-live="polite"></div>
         <div id="aiResult" class="result-panel ai-result" hidden aria-live="polite"></div>
-        <div class="section-heading"><h2>Ca chẩn đoán đã lưu</h2><span class="muted" id="caseTotal">0 ca</span></div>
-        <div id="caseList" class="list-stack"></div>
+        </div>
+        <div id="diagnosisSavedPane" class="ticket-pane" hidden>
+          <div class="section-heading"><h2>Kho hồ sơ chẩn đoán đã lưu</h2><span class="muted" id="caseTotal">0 hồ sơ</span></div>
+          <div id="caseList" class="list-stack"></div>
+        </div>
       </section>
 
       <section class="view" id="ticketsView">

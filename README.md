@@ -94,3 +94,10 @@
 - Thêm ô Hồ sơ chẩn đoán, hiển thị số ca chẩn đoán đã lưu và mở danh sách ca đã lưu.
 - Thêm ô Hồ sơ kiến thức, hiển thị số ghi chú kỹ thuật đã lưu và mở Kho hồ sơ đã lưu.
 - Giữ nguyên dữ liệu localStorage và các chức năng hiện có.
+
+
+## v0.4.5 – Tách kho hồ sơ chẩn đoán
+- Tách màn hình Chẩn đoán thành hai tab: Tạo chẩn đoán và Kho hồ sơ đã lưu, giống bố cục quản lý phiếu sửa chữa.
+- Đưa danh sách ca đã lưu vào tab riêng; thêm bộ đếm hồ sơ.
+- Ô Hồ sơ chẩn đoán trên trang chủ mở trực tiếp Kho hồ sơ đã lưu.
+- Giữ nguyên cấu trúc lưu trữ `cases` và dữ liệu hiện có.

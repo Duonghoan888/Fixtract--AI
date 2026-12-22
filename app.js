@@ -30,7 +30,9 @@ function showTicketTab(tab){const saved=tab==='saved';document.getElementById('t
 document.querySelectorAll('[data-ticket-tab]').forEach(b=>b.addEventListener('click',()=>showTicketTab(b.dataset.ticketTab)));
 function showKnowledgeTab(tab){const saved=tab==='saved';document.getElementById('knowledgeCreatePane').hidden=saved;document.getElementById('knowledgeSavedPane').hidden=!saved;document.querySelectorAll('[data-knowledge-tab]').forEach(b=>{const active=b.dataset.knowledgeTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-knowledge-tab]').forEach(b=>b.addEventListener('click',()=>showKnowledgeTab(b.dataset.knowledgeTab)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go,b.dataset.scrollTarget||null);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');if(b.dataset.knowledgeDestination==='saved')showKnowledgeTab('saved');}));
+function showDiagnosisTab(tab){const saved=tab==='saved';document.getElementById('diagnosisCreatePane').hidden=saved;document.getElementById('diagnosisSavedPane').hidden=!saved;document.querySelectorAll('[data-diagnosis-tab]').forEach(b=>{const active=b.dataset.diagnosisTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-diagnosis-tab]').forEach(b=>b.addEventListener('click',()=>showDiagnosisTab(b.dataset.diagnosisTab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go,b.dataset.scrollTarget||null);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');if(b.dataset.knowledgeDestination==='saved')showKnowledgeTab('saved');if(b.dataset.diagnosisDestination==='saved')showDiagnosisTab('saved');}));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.view);if(b.dataset.view==='tickets')showTicketTab('create');if(b.dataset.view==='knowledge')showKnowledgeTab('create');}));
 
 function renderAll(){
@@ -47,7 +49,8 @@ function renderAll(){
  knowledgeList.innerHTML=data.notes.length?data.notes.map(n=>`<article class="list-card"><div class="list-meta">${escapeHtml(n.device)} · ${escapeHtml([n.brand,n.model].filter(Boolean).join(' / ')||'Chưa ghi hãng')} · ${escapeHtml(n.date)}</div><h3>${escapeHtml(n.title)}</h3><p>${escapeHtml(n.content)}</p><div class="note-media-list" data-note-media="${n.id}"></div><div class="list-actions"><button class="small-button danger" data-delete-note="${n.id}">Xóa ghi chú</button></div></article>`).join(''):'<div class="list-card"><p>Kho kiến thức đang trống. Hãy lưu lại một ca sửa chữa đã xác nhận.</p></div>';
  hydrateNoteMedia();
  const caseList=document.getElementById('caseList');
- document.getElementById('caseTotal').textContent=data.cases.length+' ca';
+ document.getElementById('caseTotal').textContent=data.cases.length+' hồ sơ';
+ document.getElementById('caseTabCount').textContent=data.cases.length;
  caseList.innerHTML=data.cases.length?data.cases.map(c=>`<article class="list-card"><div class="list-meta">${escapeHtml(c.date||'')} · ${escapeHtml(c.device||'')}</div><h3>${escapeHtml((c.brand||'')+' '+(c.model||''))}</h3><p><b>Triệu chứng:</b> ${escapeHtml(c.symptoms||'')}</p>${c.code?`<p><b>Mã lỗi:</b> ${escapeHtml(c.code)}</p>`:''}${c.measurements?`<p><b>Số đo:</b> ${escapeHtml(c.measurements)}</p>`:''}<p><b>Nhóm nguyên nhân:</b> ${escapeHtml((c.plan?.hypotheses||[]).map(h=>h.name).join('; '))}</p><p><b>Tiến độ checklist:</b> ${(c.checks||[]).length}/${(c.plan?.steps||[]).length} bước đã đánh dấu</p><div class="list-actions"><button class="small-button danger" data-delete-case="${c.id}">Xóa ca</button></div></article>`).join(''):'<div class="list-card"><p>Chưa có ca chẩn đoán nào được lưu. Sau khi phân tích, nhấn “Lưu ca chẩn đoán”.</p></div>';  renderHomeTicketSearch();
 }
 

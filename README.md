@@ -108,3 +108,10 @@
 - Đồng bộ số phiên bản hiển thị trong Cài đặt thành 0.4.6.
 - Tăng cache Service Worker lên 0.4.6, buộc kiểm tra worker mới và tự nhận worker mới sau khi cài đặt để tránh tiếp tục dùng giao diện cũ.
 - Giữ nguyên khóa lưu trữ `fixtrack_ai_v1` để bảo toàn dữ liệu trên thiết bị.
+
+
+## v0.4.7 – Phân màu nút thao tác Kho phiếu
+- Nút Xuất PDF màu đỏ, chữ trắng.
+- Nút Chia sẻ qua Zalo màu xanh dương, chữ trắng.
+- Nút Cập nhật phiếu màu vàng, chữ đậm dễ đọc.
+- Tăng phiên bản hiển thị và cache Service Worker lên 0.4.7 để buộc tải giao diện mới.

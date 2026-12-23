@@ -1,6 +1,6 @@
 const DB_KEY = 'fixtrack_ai_v1';
 const AI_ENDPOINT_KEY = 'fixtrack_ai_endpoint_v1';
-const defaultData = { tickets: [], notes: [], cases: [], parts: [] };
+const defaultData = { tickets: [], notes: [], cases: [], parts: [], memos: [] };
 let data = loadData();
 let deferredInstallPrompt = null;
 let editingTicketId = null;
@@ -33,7 +33,7 @@ function showKnowledgeTab(tab){const saved=tab==='saved';document.getElementById
 document.querySelectorAll('[data-knowledge-tab]').forEach(b=>b.addEventListener('click',()=>showKnowledgeTab(b.dataset.knowledgeTab)));
 function showDiagnosisTab(tab){const saved=tab==='saved';document.getElementById('diagnosisCreatePane').hidden=saved;document.getElementById('diagnosisSavedPane').hidden=!saved;document.querySelectorAll('[data-diagnosis-tab]').forEach(b=>{const active=b.dataset.diagnosisTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-diagnosis-tab]').forEach(b=>b.addEventListener('click',()=>showDiagnosisTab(b.dataset.diagnosisTab)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go,b.dataset.scrollTarget||null);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');if(b.dataset.knowledgeDestination==='saved')showKnowledgeTab('saved');if(b.dataset.diagnosisDestination==='saved')showDiagnosisTab('saved');}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go,b.dataset.scrollTarget||null);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');if(b.dataset.knowledgeDestination==='saved')showKnowledgeTab('saved');if(b.dataset.diagnosisDestination==='saved')showDiagnosisTab('saved');if(b.dataset.memoDestination==='saved')showMemoTab('saved');}));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.view);if(b.dataset.view==='tickets')showTicketTab('create');if(b.dataset.view==='knowledge')showKnowledgeTab('create');if(b.dataset.view==='parts')showPartsTab('library');}));
 
 function renderAll(){
@@ -54,7 +54,7 @@ function renderAll(){
  document.getElementById('caseTabCount').textContent=data.cases.length;
  caseList.innerHTML=data.cases.length?data.cases.map(c=>`<article class="list-card"><div class="list-meta">${escapeHtml(c.date||'')} · ${escapeHtml(c.device||'')}</div><h3>${escapeHtml((c.brand||'')+' '+(c.model||''))}</h3><p><b>Triệu chứng:</b> ${escapeHtml(c.symptoms||'')}</p>${c.code?`<p><b>Mã lỗi:</b> ${escapeHtml(c.code)}</p>`:''}${c.measurements?`<p><b>Số đo:</b> ${escapeHtml(c.measurements)}</p>`:''}<p><b>Nhóm nguyên nhân:</b> ${escapeHtml((c.plan?.hypotheses||[]).map(h=>h.name).join('; '))}</p><p><b>Tiến độ checklist:</b> ${(c.checks||[]).length}/${(c.plan?.steps||[]).length} bước đã đánh dấu</p><div class="list-actions"><button class="small-button danger" data-delete-case="${c.id}">Xóa ca</button></div></article>`).join(''):'<div class="list-card"><p>Chưa có ca chẩn đoán nào được lưu. Sau khi phân tích, nhấn “Lưu ca chẩn đoán”.</p></div>';  renderHomeTicketSearch();
   renderParts();
-  renderParts();
+  renderMemos();
 }
 
 
@@ -114,6 +114,66 @@ document.getElementById('cancelPartEdit').addEventListener('click',()=>{resetPar
 document.getElementById('myPartsList').addEventListener('click',e=>{
  const edit=e.target.closest('[data-edit-part]');if(edit){editPart(edit.dataset.editPart);return;}
  const del=e.target.closest('[data-delete-part]');if(del&&confirm('Xóa linh kiện này khỏi danh bạ của bạn?')){data.parts=(data.parts||[]).filter(p=>String(p.id)!==String(del.dataset.deletePart));saveData();toast('Đã xóa linh kiện.');}
+});
+
+
+// Ghi chú tổng hợp: lưu trữ nội dung đa lĩnh vực độc lập với hồ sơ kỹ thuật.
+let editingMemoId=null;
+function memoSearchText(m){return [m.title,m.category,m.content,m.tags].filter(Boolean).join(' ').toLocaleLowerCase('vi-VN');}
+function renderMemos(){
+ const memos=Array.isArray(data.memos)?data.memos:[];
+ const q=(document.getElementById('memoSearch')?.value||'').trim().toLocaleLowerCase('vi-VN');
+ const category=document.getElementById('memoCategoryFilter')?.value||'';
+ const list=memos.filter(m=>(!category||m.category===category)&&(!q||memoSearchText(m).includes(q))).sort((x,y)=>(y.updatedAt||y.createdAt||0)-(x.updatedAt||x.createdAt||0));
+ const count=document.getElementById('memoCount');if(count)count.textContent=memos.length;
+ const tabCount=document.getElementById('memoTabCount');if(tabCount)tabCount.textContent=memos.length;
+ const total=document.getElementById('memoTotal');if(total)total.textContent=list.length+' ghi chú';
+ const target=document.getElementById('memoList');if(!target)return;
+ target.innerHTML=list.length?list.map(m=>`<article class="list-card memo-card"><div class="memo-card-meta"><span class="memo-category">${escapeHtml(m.category||'Khác')}</span><span class="list-meta">${escapeHtml(m.date||'')}</span></div><h3>${escapeHtml(m.title)}</h3><p class="memo-content">${escapeHtml(m.content).replace(/\n/g,'<br>')}</p>${m.tags?`<p class="memo-tags"><b>Từ khóa:</b> ${escapeHtml(m.tags)}</p>`:''}<div class="list-actions"><button type="button" class="small-button" data-edit-memo="${m.id}">Sửa ghi chú</button><button type="button" class="small-button danger" data-delete-memo="${m.id}">Xóa</button></div></article>`).join(''):'<div class="list-card"><p>'+(q||category?'Không tìm thấy ghi chú phù hợp.':'Chưa có ghi chú nào. Hãy tạo ghi chú đầu tiên để lưu thông tin ở mọi lĩnh vực.')+'</p></div>';
+}
+function showMemoTab(tab){
+ const saved=tab==='saved';
+ document.getElementById('memoCreatePane').hidden=saved;
+ document.getElementById('memoSavedPane').hidden=!saved;
+ document.querySelectorAll('[data-memo-tab]').forEach(b=>{const active=b.dataset.memoTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
+ if(saved)renderMemos();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetMemoForm(){
+ editingMemoId=null;document.getElementById('memoForm').reset();
+ document.getElementById('memoFormTitle').textContent='Ghi chú mới';
+ document.getElementById('saveMemoBtn').textContent='Lưu ghi chú';
+ document.getElementById('cancelMemoEdit').hidden=true;
+}
+function editMemo(id){
+ const memo=(data.memos||[]).find(m=>String(m.id)===String(id));if(!memo)return;
+ editingMemoId=memo.id;showView('memos');showMemoTab('create');
+ document.getElementById('memoFormTitle').textContent='Cập nhật ghi chú';
+ document.getElementById('saveMemoBtn').textContent='Lưu cập nhật';
+ document.getElementById('cancelMemoEdit').hidden=false;
+ document.getElementById('memoTitle').value=memo.title||'';
+ document.getElementById('memoCategory').value=memo.category||'Khác';
+ document.getElementById('memoContent').value=memo.content||'';
+ document.getElementById('memoTags').value=memo.tags||'';
+}
+document.querySelectorAll('[data-memo-tab]').forEach(b=>b.addEventListener('click',()=>showMemoTab(b.dataset.memoTab)));
+document.getElementById('memoForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const now=Date.now();
+ const previous=editingMemoId?(data.memos||[]).find(m=>m.id===editingMemoId):null;
+ const memo={id:editingMemoId||now,title:document.getElementById('memoTitle').value.trim(),category:document.getElementById('memoCategory').value,content:document.getElementById('memoContent').value.trim(),tags:document.getElementById('memoTags').value.trim(),date:previous?.date||new Date(now).toLocaleDateString('vi-VN'),createdAt:previous?.createdAt||now,updatedAt:now};
+ if(!memo.title||!memo.content){toast('Vui lòng nhập tiêu đề và nội dung ghi chú.');return;}
+ data.memos=Array.isArray(data.memos)?data.memos:[];
+ if(editingMemoId)data.memos=data.memos.map(m=>m.id===editingMemoId?memo:m);else data.memos.unshift(memo);
+ saveData();resetMemoForm();showMemoTab('saved');toast(editingMemoId?'Đã cập nhật ghi chú.':'Đã lưu ghi chú.');
+});
+document.getElementById('cancelMemoEdit').addEventListener('click',()=>{resetMemoForm();showMemoTab('saved');});
+document.getElementById('memoSearch').addEventListener('input',renderMemos);
+document.getElementById('memoCategoryFilter').addEventListener('change',renderMemos);
+document.getElementById('memoList').addEventListener('click',e=>{
+ const edit=e.target.closest('[data-edit-memo]');if(edit){editMemo(edit.dataset.editMemo);return;}
+ const del=e.target.closest('[data-delete-memo]');
+ if(del&&confirm('Bạn có chắc muốn xóa ghi chú này?')){data.memos=(data.memos||[]).filter(m=>String(m.id)!==String(del.dataset.deleteMemo));saveData();toast('Đã xóa ghi chú.');}
 });
 
 const ticketPhotoInput=document.getElementById('ticketPhoto');
@@ -324,8 +384,8 @@ document.getElementById('calcCurrent').addEventListener('click',()=>{const v=Num
 document.getElementById('calcPower').addEventListener('click',()=>{const v=Number(document.getElementById('powerVoltage').value),i=Number(document.getElementById('powerCurrent').value);document.getElementById('powerResult').textContent=Number.isFinite(v)&&Number.isFinite(i)?'Công suất: '+(v*i).toFixed(2)+' W':'Vui lòng nhập điện áp và dòng điện.';});
 
 document.getElementById('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='FixTrackAI_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Đã tạo tệp sao lưu.');});
-document.getElementById('importData').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.tickets)||!Array.isArray(parsed.notes)||!Array.isArray(parsed.cases))throw new Error('invalid');if(confirm('Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị. Bạn đã sao lưu dữ liệu cũ chưa?')){data={tickets:parsed.tickets,notes:parsed.notes,cases:parsed.cases,parts:Array.isArray(parsed.parts)?parsed.parts:[]};saveData();toast('Đã khôi phục dữ liệu.');}}catch{toast('Tệp sao lưu không hợp lệ.');}e.target.value='';});
+document.getElementById('importData').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.tickets)||!Array.isArray(parsed.notes)||!Array.isArray(parsed.cases))throw new Error('invalid');if(confirm('Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị. Bạn đã sao lưu dữ liệu cũ chưa?')){data={tickets:parsed.tickets,notes:parsed.notes,cases:parsed.cases,parts:Array.isArray(parsed.parts)?parsed.parts:[],memos:Array.isArray(parsed.memos)?parsed.memos:[]};saveData();toast('Đã khôi phục dữ liệu.');}}catch{toast('Tệp sao lưu không hợp lệ.');}e.target.value='';});
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const btn=document.getElementById('installBtn');btn.hidden=false;btn.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;btn.hidden=true;},{once:true});});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.4.9',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.5.0',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 renderAll();

@@ -169,3 +169,20 @@ button:disabled{opacity:.65;cursor:wait}
 .parts-form-actions{display:flex;gap:9px;flex-wrap:wrap}
 .parts-form-actions button{flex:1}
 @media(max-width:390px){.parts-tabs{gap:4px}.parts-tab{font-size:10px;padding:10px 3px}.bottom-nav .nav-item{min-width:45px}.bottom-nav .nav-item small{font-size:8px}}
+
+
+/* v0.5.0 – Ghi chú tổng hợp đa lĩnh vực */
+.memo-quick-card{background:linear-gradient(135deg,#effcf7,#e7f8f1)!important;border:1.5px solid #9edfc7!important}
+.memo-quick-card .memo-icon{background:#d8f5e9;color:#168b68}
+.memo-quick-card b{color:#146b55}
+.memo-summary-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 15px}
+.memo-summary{background:#eaf7f3;border:1px solid #d3eee4;border-radius:14px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;color:#56716a;font-size:12px}
+.memo-summary strong{font-size:20px;color:#183c35}
+.memo-tabs{margin-bottom:14px}
+.memo-card h3{margin:9px 0;font-size:17px}
+.memo-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.memo-category{display:inline-flex;background:#e4f6ef;color:#17765c;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.memo-content{white-space:normal;overflow-wrap:anywhere;line-height:1.6}
+.memo-tags{color:#667780;font-size:12px}
+.memo-form-actions{display:flex;gap:9px;flex-wrap:wrap}
+.memo-form-actions button{flex:1}

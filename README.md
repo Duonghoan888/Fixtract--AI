@@ -129,3 +129,12 @@
 - Cho phép tự thêm, sửa, xóa linh kiện; lưu dữ liệu riêng trong localStorage cùng khóa dữ liệu hiện có.
 - Sao lưu/khôi phục tương thích với trường `parts` mới; dữ liệu phiếu, chẩn đoán và kiến thức cũ được giữ nguyên.
 - Tăng phiên bản CSS, JavaScript và Service Worker lên 0.4.9.
+
+
+## v0.5.0 – Ghi chú tổng hợp đa lĩnh vực
+- Thêm lối tắt Ghi chú tổng hợp tại Truy cập nhanh trên trang chủ.
+- Tạo kho ghi chú độc lập với các hồ sơ kỹ thuật.
+- Phân nhóm: Công việc, Kinh doanh, Tài chính, Kiến thức & học tập, Ý tưởng & dự án, Gia đình & đời sống, Công nghệ, Sức khỏe & thói quen, Pháp lý & thủ tục, Khác.
+- Hỗ trợ tiêu đề, nội dung nhiều dòng, từ khóa, tìm kiếm, lọc lĩnh vực, sửa và xóa.
+- Dữ liệu ghi chú được lưu trong localStorage cùng dữ liệu FixTrack hiện tại; sao lưu/khôi phục tương thích với các bản cũ.
+- Tăng phiên bản CSS, JavaScript và Service Worker lên 0.5.0.

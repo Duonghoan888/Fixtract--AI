@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.4.9">
+  <link rel="stylesheet" href="style.css?v=0.5.0">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -60,6 +60,7 @@
           <button class="quick-card" data-go="knowledge"><span class="quick-icon amber">▧</span><b>Kho kỹ thuật</b><small>Ghi chú & tra cứu</small></button>
           <button class="quick-card" data-go="tools"><span class="quick-icon violet">⌁</span><b>Công cụ đo</b><small>Điện, điện trở, công suất</small></button>
           <button class="quick-card" data-go="parts"><span class="quick-icon parts-icon">▦</span><b>Danh bạ linh kiện</b><small>Thư viện và linh kiện riêng</small></button>
+          <button class="quick-card memo-quick-card" data-go="memos"><span class="quick-icon memo-icon">▤</span><b>Ghi chú tổng hợp</b><small>Lưu kiến thức, kế hoạch và mọi lĩnh vực</small></button>
         </div>
         <div class="notice"><span>ⓘ</span><div><b>Bản khởi đầu FixTrack AI</b><p>Dữ liệu được lưu trên thiết bị. Chức năng AI trực tuyến sẽ được kết nối ở bước triển khai máy chủ.</p></div></div>
       </section>
@@ -155,6 +156,40 @@
       </section>
 
 
+
+      <section class="view" id="memosView">
+        <div class="page-heading"><span class="eyebrow">SỔ TAY CÁ NHÂN</span><h1>Ghi chú tổng hợp</h1><p>Lưu trữ thông tin thuộc mọi lĩnh vực trong một nơi riêng biệt, dễ tìm kiếm và cập nhật.</p></div>
+        <div class="memo-summary-row">
+          <div class="memo-summary"><span>Tổng ghi chú</span><strong id="memoCount">0</strong></div>
+          <div class="memo-summary"><span>Nhóm nội dung</span><strong>Không giới hạn</strong></div>
+        </div>
+        <div class="ticket-tabs memo-tabs" role="tablist" aria-label="Ghi chú tổng hợp">
+          <button type="button" class="ticket-tab active" data-memo-tab="create" role="tab" aria-selected="true">＋ Tạo ghi chú</button>
+          <button type="button" class="ticket-tab" data-memo-tab="saved" role="tab" aria-selected="false">▤ Kho ghi chú <span id="memoTabCount">0</span></button>
+        </div>
+        <div id="memoCreatePane" class="ticket-pane">
+          <form id="memoForm" class="panel form-stack">
+            <h3 id="memoFormTitle">Ghi chú mới</h3>
+            <label>Tiêu đề <input id="memoTitle" required maxlength="140" placeholder="Nhập tiêu đề để dễ tìm lại"></label>
+            <label>Lĩnh vực
+              <select id="memoCategory">
+                <option>Công việc</option><option>Kinh doanh</option><option>Tài chính</option><option>Kiến thức & học tập</option><option>Ý tưởng & dự án</option><option>Gia đình & đời sống</option><option>Công nghệ</option><option>Sức khỏe & thói quen</option><option>Pháp lý & thủ tục</option><option>Khác</option>
+              </select>
+            </label>
+            <label>Nội dung ghi chú <textarea id="memoContent" rows="7" required placeholder="Ghi lại thông tin, kế hoạch, nội dung cần nhớ..."></textarea></label>
+            <label>Từ khóa (không bắt buộc) <input id="memoTags" maxlength="180" placeholder="Ví dụ: kế hoạch, khách hàng, dự án"></label>
+            <div class="memo-form-actions"><button class="primary-button" type="submit" id="saveMemoBtn">Lưu ghi chú</button><button class="secondary-button" type="button" id="cancelMemoEdit" hidden>Hủy chỉnh sửa</button></div>
+            <p class="helper">Ghi chú được lưu trên thiết bị này. Hãy sao lưu dữ liệu trong Cài đặt để tránh mất khi đổi hoặc reset điện thoại.</p>
+          </form>
+        </div>
+        <div id="memoSavedPane" class="ticket-pane" hidden>
+          <div class="parts-search"><input id="memoSearch" type="search" placeholder="Tìm tiêu đề, nội dung, lĩnh vực hoặc từ khóa..." autocomplete="off" aria-label="Tìm ghi chú tổng hợp"></div>
+          <div class="parts-filter-row"><label>Lọc lĩnh vực<select id="memoCategoryFilter"><option value="">Tất cả lĩnh vực</option><option>Công việc</option><option>Kinh doanh</option><option>Tài chính</option><option>Kiến thức & học tập</option><option>Ý tưởng & dự án</option><option>Gia đình & đời sống</option><option>Công nghệ</option><option>Sức khỏe & thói quen</option><option>Pháp lý & thủ tục</option><option>Khác</option></select></label></div>
+          <div class="section-heading"><h2>Kho ghi chú đã lưu</h2><span class="muted" id="memoTotal">0 ghi chú</span></div>
+          <div id="memoList" class="list-stack"></div>
+        </div>
+      </section>
+
       <section class="view" id="partsView">
         <div class="page-heading"><span class="eyebrow">TRA CỨU & QUẢN LÝ</span><h1>Danh bạ linh kiện</h1><p>Tra cứu thư viện linh kiện tham khảo và lưu mã linh kiện riêng của bạn.</p></div>
         <div class="parts-tabs" role="tablist" aria-label="Danh bạ linh kiện">
@@ -222,6 +257,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.4.9"></script>
+  <script src="app.js?v=0.5.0"></script>
 </body>
 </html>

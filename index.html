@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.5.0">
+  <link rel="stylesheet" href="style.css?v=0.5.1">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -58,7 +58,7 @@
           <button class="quick-card" data-go="diagnose"><span class="quick-icon mint">⌕</span><b>AI chẩn đoán</b><small>Triệu chứng & số đo</small></button>
           <button class="quick-card" data-go="tickets"><span class="quick-icon blue">▤</span><b>Phiếu sửa chữa</b><small>Khách hàng & thiết bị</small></button>
           <button class="quick-card" data-go="knowledge"><span class="quick-icon amber">▧</span><b>Kho kỹ thuật</b><small>Ghi chú & tra cứu</small></button>
-          <button class="quick-card" data-go="tools"><span class="quick-icon violet">⌁</span><b>Công cụ đo</b><small>Điện, điện trở, công suất</small></button>
+          <button class="quick-card service-quick-card" data-go="services"><span class="quick-icon service-icon">⌂</span><b>Phiếu dịch vụ</b><small>Lắp đặt, vệ sinh & bảo dưỡng</small></button>
           <button class="quick-card" data-go="parts"><span class="quick-icon parts-icon">▦</span><b>Danh bạ linh kiện</b><small>Thư viện và linh kiện riêng</small></button>
           <button class="quick-card memo-quick-card" data-go="memos"><span class="quick-icon memo-icon">▤</span><b>Ghi chú tổng hợp</b><small>Lưu kiến thức, kế hoạch và mọi lĩnh vực</small></button>
         </div>
@@ -141,18 +141,39 @@
         </div>
       </section>
 
-      <section class="view" id="toolsView">
-        <div class="page-heading"><span class="eyebrow">CÔNG CỤ CƠ BẢN</span><h1>Công cụ kỹ thuật</h1><p>Các phép tính nhanh phục vụ công việc đo kiểm.</p></div>
-        <div class="panel form-stack">
-          <h3>Định luật Ohm</h3>
-          <div class="two-col"><label>Điện áp (V)<input id="ohmVoltage" type="number" step="any" placeholder="12"></label><label>Điện trở (Ω)<input id="ohmResistance" type="number" step="any" placeholder="1000"></label></div>
-          <button class="secondary-button" id="calcCurrent">Tính dòng điện</button><div class="calc-result" id="currentResult">Dòng điện: —</div>
-          <div class="divider"></div>
-          <h3>Tính công suất DC</h3>
-          <div class="two-col"><label>Điện áp (V)<input id="powerVoltage" type="number" step="any" placeholder="12"></label><label>Dòng điện (A)<input id="powerCurrent" type="number" step="any" placeholder="2"></label></div>
-          <button class="secondary-button" id="calcPower">Tính công suất</button><div class="calc-result" id="powerResult">Công suất: —</div>
+      <section class="view" id="servicesView">
+        <div class="page-heading"><span class="eyebrow">QUẢN LÝ DỊCH VỤ</span><h1>Phiếu lắp đặt & dịch vụ</h1><p>Ghi nhận công việc lắp đặt, vệ sinh, bảo dưỡng và các dịch vụ tại nhà. Kho phiếu tách biệt với phiếu sửa chữa.</p></div>
+        <div class="memo-summary-row">
+          <div class="memo-summary"><span>Tổng phiếu dịch vụ</span><strong id="serviceCount">0</strong></div>
+          <div class="memo-summary"><span>Đang thực hiện</span><strong id="serviceActiveCount">0</strong></div>
         </div>
-        <div class="notice warning"><span>⚠</span><div><b>Lưu ý an toàn</b><p>Các phép tính chỉ hỗ trợ tham khảo. Luôn cô lập nguồn, xả tụ đúng quy trình và sử dụng thiết bị bảo hộ phù hợp trước khi đo kiểm.</p></div></div>
+        <div class="ticket-tabs" role="tablist" aria-label="Phiếu dịch vụ">
+          <button type="button" class="ticket-tab active" data-service-tab="create" role="tab" aria-selected="true">＋ Tạo phiếu</button>
+          <button type="button" class="ticket-tab" data-service-tab="saved" role="tab" aria-selected="false">▤ Kho phiếu dịch vụ <span id="serviceTabCount">0</span></button>
+        </div>
+        <div id="serviceCreatePane" class="ticket-pane">
+          <form id="serviceForm" class="panel form-stack">
+            <h3 id="serviceFormTitle">Tạo phiếu dịch vụ mới</h3>
+            <div class="two-col"><label>Tên khách hàng<input id="serviceCustomer" required placeholder="Tên khách hàng"></label><label>Số điện thoại<input id="servicePhone" inputmode="tel" placeholder="Số điện thoại"></label></div>
+            <label>Địa chỉ thực hiện<input id="serviceAddress" placeholder="Địa chỉ khách hàng / nơi thực hiện"></label>
+            <div class="two-col"><label>Loại dịch vụ<select id="serviceType" required><option>Lắp đặt</option><option>Vệ sinh</option><option>Bảo dưỡng</option><option>Tháo dỡ / di dời</option><option>Kiểm tra tại nhà</option><option>Dịch vụ khác</option></select></label><label>Thiết bị / hạng mục<input id="serviceDevice" required placeholder="Ví dụ: Điều hòa, máy giặt, máy lọc nước"></label></div>
+            <div class="two-col"><label>Hãng sản xuất<input id="serviceBrand" placeholder="LG, Daikin, Panasonic..."></label><label>Model (nếu có)<input id="serviceModel" placeholder="Mã model"></label></div>
+            <div class="two-col"><label>Ngày thực hiện<input id="serviceDate" type="date" required></label><label>Ngày hẹn / lịch tiếp theo<input id="serviceNextDate" type="date"></label></div>
+            <label>Nội dung khách yêu cầu<textarea id="serviceRequest" rows="2" placeholder="Khách yêu cầu lắp đặt, vệ sinh hoặc dịch vụ gì..."></textarea></label>
+            <label>Công việc đã thực hiện<textarea id="serviceWork" rows="3" required placeholder="Ghi rõ các hạng mục đã làm, vật tư và kết quả bàn giao..."></textarea></label>
+            <label>Vật tư sử dụng<textarea id="serviceMaterials" rows="2" placeholder="Ống đồng, dây điện, băng cuốn, lõi lọc..."></textarea></label>
+            <label>Ghi chú / dặn dò khách hàng<textarea id="serviceNotes" rows="2" placeholder="Lưu ý sử dụng, lịch vệ sinh tiếp theo, bảo hành dịch vụ..."></textarea></label>
+            <div class="two-col"><label>Tiền công (đ)<input id="serviceLabor" type="number" min="0" value="0"></label><label>Vật tư / phụ phí (đ)<input id="serviceExtra" type="number" min="0" value="0"></label></div>
+            <div class="two-col"><label>Trạng thái<select id="serviceStatus"><option>Mới tiếp nhận</option><option>Đã lên lịch</option><option>Đang thực hiện</option><option>Hoàn thành</option><option>Đã bàn giao</option><option>Đã hủy</option></select></label><label>Thanh toán<select id="servicePayment"><option>Chưa thanh toán</option><option>Tiền mặt</option><option>Chuyển khoản</option><option>Thẻ</option><option>Khác</option></select></label></div>
+            <div class="two-col"><button class="primary-button" type="submit" id="saveServiceBtn">＋ Lưu phiếu dịch vụ</button><button class="secondary-button" type="button" id="cancelServiceEdit" hidden>Hủy chỉnh sửa</button></div>
+          </form>
+        </div>
+        <div id="serviceSavedPane" class="ticket-pane" hidden>
+          <div class="parts-search"><input id="serviceSearch" type="search" placeholder="Tìm khách hàng, số điện thoại, thiết bị, dịch vụ..." autocomplete="off" aria-label="Tìm phiếu dịch vụ"></div>
+          <div class="parts-filter-row"><label>Lọc trạng thái<select id="serviceStatusFilter"><option value="">Tất cả trạng thái</option><option>Mới tiếp nhận</option><option>Đã lên lịch</option><option>Đang thực hiện</option><option>Hoàn thành</option><option>Đã bàn giao</option><option>Đã hủy</option></select></label></div>
+          <div class="section-heading"><h2>Kho phiếu dịch vụ đã lưu</h2><span class="muted" id="serviceTotal">0 phiếu</span></div>
+          <div id="serviceList" class="list-stack"></div>
+        </div>
       </section>
 
 
@@ -257,6 +278,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.5.0"></script>
+  <script src="app.js?v=0.5.1"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 const DB_KEY = 'fixtrack_ai_v1';
 const AI_ENDPOINT_KEY = 'fixtrack_ai_endpoint_v1';
-const defaultData = { tickets: [], notes: [], cases: [], parts: [], memos: [] };
+const defaultData = { tickets: [], notes: [], cases: [], parts: [], memos: [], serviceTickets: [] };
 let data = loadData();
 let deferredInstallPrompt = null;
 let editingTicketId = null;
@@ -33,7 +33,7 @@ function showKnowledgeTab(tab){const saved=tab==='saved';document.getElementById
 document.querySelectorAll('[data-knowledge-tab]').forEach(b=>b.addEventListener('click',()=>showKnowledgeTab(b.dataset.knowledgeTab)));
 function showDiagnosisTab(tab){const saved=tab==='saved';document.getElementById('diagnosisCreatePane').hidden=saved;document.getElementById('diagnosisSavedPane').hidden=!saved;document.querySelectorAll('[data-diagnosis-tab]').forEach(b=>{const active=b.dataset.diagnosisTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-diagnosis-tab]').forEach(b=>b.addEventListener('click',()=>showDiagnosisTab(b.dataset.diagnosisTab)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go,b.dataset.scrollTarget||null);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');if(b.dataset.knowledgeDestination==='saved')showKnowledgeTab('saved');if(b.dataset.diagnosisDestination==='saved')showDiagnosisTab('saved');if(b.dataset.memoDestination==='saved')showMemoTab('saved');}));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.go,b.dataset.scrollTarget||null);if(b.dataset.ticketDestination==='saved')showTicketTab('saved');if(b.dataset.knowledgeDestination==='saved')showKnowledgeTab('saved');if(b.dataset.diagnosisDestination==='saved')showDiagnosisTab('saved');if(b.dataset.memoDestination==='saved')showMemoTab('saved');if(b.dataset.go==='services')showServiceTab('create');}));
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.view);if(b.dataset.view==='tickets')showTicketTab('create');if(b.dataset.view==='knowledge')showKnowledgeTab('create');if(b.dataset.view==='parts')showPartsTab('library');}));
 
 function renderAll(){
@@ -55,6 +55,7 @@ function renderAll(){
  caseList.innerHTML=data.cases.length?data.cases.map(c=>`<article class="list-card"><div class="list-meta">${escapeHtml(c.date||'')} · ${escapeHtml(c.device||'')}</div><h3>${escapeHtml((c.brand||'')+' '+(c.model||''))}</h3><p><b>Triệu chứng:</b> ${escapeHtml(c.symptoms||'')}</p>${c.code?`<p><b>Mã lỗi:</b> ${escapeHtml(c.code)}</p>`:''}${c.measurements?`<p><b>Số đo:</b> ${escapeHtml(c.measurements)}</p>`:''}<p><b>Nhóm nguyên nhân:</b> ${escapeHtml((c.plan?.hypotheses||[]).map(h=>h.name).join('; '))}</p><p><b>Tiến độ checklist:</b> ${(c.checks||[]).length}/${(c.plan?.steps||[]).length} bước đã đánh dấu</p><div class="list-actions"><button class="small-button danger" data-delete-case="${c.id}">Xóa ca</button></div></article>`).join(''):'<div class="list-card"><p>Chưa có ca chẩn đoán nào được lưu. Sau khi phân tích, nhấn “Lưu ca chẩn đoán”.</p></div>';  renderHomeTicketSearch();
   renderParts();
   renderMemos();
+ renderServices();
 }
 
 
@@ -118,6 +119,92 @@ document.getElementById('myPartsList').addEventListener('click',e=>{
 
 
 // Ghi chú tổng hợp: lưu trữ nội dung đa lĩnh vực độc lập với hồ sơ kỹ thuật.
+
+// Phiếu dịch vụ lắp đặt, vệ sinh và bảo dưỡng – kho dữ liệu độc lập.
+let editingServiceId=null;
+function serviceShareText(s){return `PHIẾU DỊCH VỤ FIXTRACK AI
+Mã phiếu: ${s.id||''}
+Khách hàng: ${s.customer||''}
+Điện thoại: ${s.phone||''}
+Địa chỉ: ${s.address||''}
+Loại dịch vụ: ${s.type||''}
+Thiết bị / hạng mục: ${s.device||''}
+Hãng / Model: ${[s.brand,s.model].filter(Boolean).join(' / ')}
+Ngày thực hiện: ${s.date||''}
+Ngày hẹn tiếp theo: ${s.nextDate||''}
+Yêu cầu: ${s.request||''}
+Công việc đã thực hiện: ${s.work||''}
+Vật tư: ${s.materials||''}
+Ghi chú: ${s.notes||''}
+Tiền công: ${money(s.labor||0)}
+Vật tư / phụ phí: ${money(s.extra||0)}
+TỔNG CỘNG: ${money((s.labor||0)+(s.extra||0))}
+Trạng thái: ${s.status||''}
+Thanh toán: ${s.payment||''}`;}
+function servicePrintHtml(s){
+ const rows=[['Mã phiếu',s.id],['Khách hàng',s.customer],['Số điện thoại',s.phone],['Địa chỉ thực hiện',s.address],['Loại dịch vụ',s.type],['Thiết bị / hạng mục',s.device],['Hãng sản xuất',s.brand],['Model',s.model],['Ngày thực hiện',s.date],['Ngày hẹn tiếp theo',s.nextDate],['Nội dung yêu cầu',s.request],['Công việc đã thực hiện',s.work],['Vật tư sử dụng',s.materials],['Ghi chú / dặn dò',s.notes],['Trạng thái',s.status],['Thanh toán',s.payment]];
+ const esc=v=>escapeHtml(v||'').replace(/\n/g,'<br>');
+ return `<div class="ticket-print-sheet"><h1>PHIẾU LẮP ĐẶT & DỊCH VỤ</h1><p class="print-sub">FixTrack AI · Trợ lý kỹ thuật</p><table>${rows.filter(r=>r[1]!==undefined&&r[1]!==null&&r[1]!=='').map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table><p class="print-total">Tiền công: ${money(s.labor||0)}<br>Vật tư / phụ phí: ${money(s.extra||0)}<br><strong>TỔNG CỘNG: ${money((s.labor||0)+(s.extra||0))}</strong></p><p class="print-date">Ngày xuất phiếu: ${new Date().toLocaleString('vi-VN')}</p><p class="print-date">Khách hàng xác nhận: ____________________　Kỹ thuật viên: ____________________</p></div>`;
+}
+function printService(s){
+ let area=document.getElementById('ticketPrintArea');if(area)area.remove();
+ area=document.createElement('section');area.id='ticketPrintArea';area.innerHTML=servicePrintHtml(s);document.body.appendChild(area);document.body.classList.add('printing-ticket');
+ const cleanup=()=>{document.body.classList.remove('printing-ticket');const el=document.getElementById('ticketPrintArea');if(el)el.remove();window.removeEventListener('afterprint',cleanup);};
+ window.addEventListener('afterprint',cleanup,{once:true});
+ try{window.focus();window.print();}catch(err){cleanup();toast('Không thể mở chức năng in. Hãy dùng Chrome để xuất PDF.');}
+ setTimeout(cleanup,120000);
+}
+function renderServices(){
+ const services=Array.isArray(data.serviceTickets)?data.serviceTickets:[];
+ const count=document.getElementById('serviceCount');if(count)count.textContent=services.length;
+ const tabCount=document.getElementById('serviceTabCount');if(tabCount)tabCount.textContent=services.length;
+ const active=document.getElementById('serviceActiveCount');if(active)active.textContent=services.filter(s=>!['Hoàn thành','Đã bàn giao','Đã hủy'].includes(s.status)).length;
+ const q=(document.getElementById('serviceSearch')?.value||'').trim().toLocaleLowerCase('vi-VN');
+ const status=document.getElementById('serviceStatusFilter')?.value||'';
+ const filtered=services.filter(s=>(!status||s.status===status)&&(!q||[s.customer,s.phone,s.address,s.type,s.device,s.brand,s.model,s.request,s.work,s.materials].filter(Boolean).join(' ').toLocaleLowerCase('vi-VN').includes(q))).sort((x,y)=>(y.updatedAt||y.createdAt||0)-(x.updatedAt||x.createdAt||0));
+ const total=document.getElementById('serviceTotal');if(total)total.textContent=filtered.length+' phiếu';
+ const list=document.getElementById('serviceList');if(!list)return;
+ list.innerHTML=filtered.length?filtered.map(s=>`<article class="list-card service-card"><div class="list-meta">${escapeHtml(s.date||'')} · ${escapeHtml(s.type||'')}</div><div class="ticket-status">${escapeHtml(s.status||'Mới tiếp nhận')}</div><h3>${escapeHtml(s.device||'Dịch vụ')}${s.brand?' · '+escapeHtml(s.brand):''}</h3><p><b>${escapeHtml(s.customer||'')}</b>${s.phone?' · '+escapeHtml(s.phone):''}</p>${s.address?`<p>${escapeHtml(s.address)}</p>`:''}${s.request?`<p><b>Yêu cầu:</b> ${escapeHtml(s.request)}</p>`:''}<p><b>Đã thực hiện:</b> ${escapeHtml(s.work||'')}</p>${s.materials?`<p><b>Vật tư:</b> ${escapeHtml(s.materials)}</p>`:''}${s.notes?`<p><b>Ghi chú:</b> ${escapeHtml(s.notes)}</p>`:''}<p>Chi phí: <b>${money((s.labor||0)+(s.extra||0))}</b> · Thanh toán: ${escapeHtml(s.payment||'Chưa thanh toán')}</p><div class="list-actions"><button class="small-button" data-service-pdf="${s.id}">Xuất PDF</button><button class="small-button" data-service-share="${s.id}">Chia sẻ Zalo</button><button class="small-button" data-service-edit="${s.id}">Cập nhật phiếu</button><button class="small-button danger" data-service-delete="${s.id}">Xóa</button></div></article>`).join(''):'<div class="list-card"><p>Chưa có phiếu dịch vụ phù hợp. Hãy tạo phiếu đầu tiên.</p></div>';
+}
+function showServiceTab(tab){
+ const saved=tab==='saved';document.getElementById('serviceCreatePane').hidden=saved;document.getElementById('serviceSavedPane').hidden=!saved;
+ document.querySelectorAll('[data-service-tab]').forEach(b=>{const active=b.dataset.serviceTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
+ if(saved)renderServices();window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetServiceForm(){
+ editingServiceId=null;document.getElementById('serviceForm').reset();document.getElementById('serviceFormTitle').textContent='Tạo phiếu dịch vụ mới';document.getElementById('saveServiceBtn').textContent='＋ Lưu phiếu dịch vụ';document.getElementById('cancelServiceEdit').hidden=true;document.getElementById('serviceLabor').value='0';document.getElementById('serviceExtra').value='0';document.getElementById('serviceDate').value=new Date().toISOString().slice(0,10);
+}
+function editService(id){
+ const s=(data.serviceTickets||[]).find(x=>String(x.id)===String(id));if(!s)return;editingServiceId=s.id;showView('services');showServiceTab('create');
+ document.getElementById('serviceFormTitle').textContent='Cập nhật phiếu dịch vụ';document.getElementById('saveServiceBtn').textContent='✓ Lưu cập nhật';document.getElementById('cancelServiceEdit').hidden=false;
+ const map={serviceCustomer:'customer',servicePhone:'phone',serviceAddress:'address',serviceType:'type',serviceDevice:'device',serviceBrand:'brand',serviceModel:'model',serviceDate:'date',serviceNextDate:'nextDate',serviceRequest:'request',serviceWork:'work',serviceMaterials:'materials',serviceNotes:'notes',serviceLabor:'labor',serviceExtra:'extra',serviceStatus:'status',servicePayment:'payment'};
+ Object.entries(map).forEach(([id,key])=>{document.getElementById(id).value=s[key]??'';});
+}
+document.querySelectorAll('[data-service-tab]').forEach(b=>b.addEventListener('click',()=>showServiceTab(b.dataset.serviceTab)));
+document.getElementById('serviceForm').addEventListener('submit',e=>{
+ e.preventDefault();const now=Date.now();const old=editingServiceId?(data.serviceTickets||[]).find(s=>s.id===editingServiceId):null;
+ const val=id=>document.getElementById(id).value.trim();
+ const s={...(old||{}),id:editingServiceId||now,customer:val('serviceCustomer'),phone:val('servicePhone'),address:val('serviceAddress'),type:val('serviceType'),device:val('serviceDevice'),brand:val('serviceBrand'),model:val('serviceModel'),date:val('serviceDate'),nextDate:val('serviceNextDate'),request:val('serviceRequest'),work:val('serviceWork'),materials:val('serviceMaterials'),notes:val('serviceNotes'),labor:Number(val('serviceLabor'))||0,extra:Number(val('serviceExtra'))||0,status:val('serviceStatus'),payment:val('servicePayment'),createdAt:old?.createdAt||now,updatedAt:now};
+ if(!s.customer||!s.device||!s.date){toast('Vui lòng nhập khách hàng, hạng mục và ngày thực hiện.');return;}
+ data.serviceTickets=Array.isArray(data.serviceTickets)?data.serviceTickets:[];
+ if(editingServiceId)data.serviceTickets=data.serviceTickets.map(x=>x.id===editingServiceId?s:x);else data.serviceTickets.unshift(s);
+ saveData();resetServiceForm();showServiceTab('saved');toast(editingServiceId?'Đã cập nhật phiếu dịch vụ.':'Đã lưu phiếu dịch vụ.');
+});
+document.getElementById('cancelServiceEdit').addEventListener('click',()=>{resetServiceForm();showServiceTab('saved');});
+document.getElementById('serviceSearch').addEventListener('input',renderServices);
+document.getElementById('serviceStatusFilter').addEventListener('change',renderServices);
+document.getElementById('serviceList').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const id=Number(b.dataset.servicePdf||b.dataset.serviceShare||b.dataset.serviceEdit||b.dataset.serviceDelete);if(!id)return;
+ const s=(data.serviceTickets||[]).find(x=>Number(x.id)===id);if(!s)return;
+ if(b.dataset.servicePdf){printService(s);return;}
+ if(b.dataset.serviceShare){const text=serviceShareText(s);try{if(navigator.share)await navigator.share({title:'Phiếu dịch vụ FixTrack AI',text});else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);toast('Đã sao chép nội dung phiếu. Mở Zalo và dán để gửi.');}else window.prompt('Sao chép nội dung phiếu để gửi qua Zalo:',text);}catch(err){if(err.name!=='AbortError')toast('Không thể mở bảng chia sẻ. Bạn có thể xuất PDF rồi gửi qua Zalo.');}return;}
+ if(b.dataset.serviceEdit){editService(id);return;}
+ if(b.dataset.serviceDelete&&confirm('Xóa phiếu dịch vụ này?')){data.serviceTickets=data.serviceTickets.filter(x=>Number(x.id)!==id);saveData();toast('Đã xóa phiếu dịch vụ.');}
+});
+
+resetServiceForm();
+
 let editingMemoId=null;
 function memoSearchText(m){return [m.title,m.category,m.content,m.tags].filter(Boolean).join(' ').toLocaleLowerCase('vi-VN');}
 function renderMemos(){
@@ -384,8 +471,8 @@ document.getElementById('calcCurrent').addEventListener('click',()=>{const v=Num
 document.getElementById('calcPower').addEventListener('click',()=>{const v=Number(document.getElementById('powerVoltage').value),i=Number(document.getElementById('powerCurrent').value);document.getElementById('powerResult').textContent=Number.isFinite(v)&&Number.isFinite(i)?'Công suất: '+(v*i).toFixed(2)+' W':'Vui lòng nhập điện áp và dòng điện.';});
 
 document.getElementById('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='FixTrackAI_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Đã tạo tệp sao lưu.');});
-document.getElementById('importData').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.tickets)||!Array.isArray(parsed.notes)||!Array.isArray(parsed.cases))throw new Error('invalid');if(confirm('Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị. Bạn đã sao lưu dữ liệu cũ chưa?')){data={tickets:parsed.tickets,notes:parsed.notes,cases:parsed.cases,parts:Array.isArray(parsed.parts)?parsed.parts:[],memos:Array.isArray(parsed.memos)?parsed.memos:[]};saveData();toast('Đã khôi phục dữ liệu.');}}catch{toast('Tệp sao lưu không hợp lệ.');}e.target.value='';});
+document.getElementById('importData').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.tickets)||!Array.isArray(parsed.notes)||!Array.isArray(parsed.cases))throw new Error('invalid');if(confirm('Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị. Bạn đã sao lưu dữ liệu cũ chưa?')){data={tickets:parsed.tickets,notes:parsed.notes,cases:parsed.cases,parts:Array.isArray(parsed.parts)?parsed.parts:[],memos:Array.isArray(parsed.memos)?parsed.memos:[],serviceTickets:Array.isArray(parsed.serviceTickets)?parsed.serviceTickets:[]};saveData();toast('Đã khôi phục dữ liệu.');}}catch{toast('Tệp sao lưu không hợp lệ.');}e.target.value='';});
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const btn=document.getElementById('installBtn');btn.hidden=false;btn.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;btn.hidden=true;},{once:true});});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.5.0',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.5.1',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 renderAll();

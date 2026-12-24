@@ -186,3 +186,11 @@ button:disabled{opacity:.65;cursor:wait}
 .memo-tags{color:#667780;font-size:12px}
 .memo-form-actions{display:flex;gap:9px;flex-wrap:wrap}
 .memo-form-actions button{flex:1}
+
+
+/* v0.5.1 – Phiếu lắp đặt, vệ sinh và dịch vụ độc lập */
+.service-quick-card{background:linear-gradient(135deg,#fff7e8,#fff1d7)!important;border:1.5px solid #f1d49a!important}
+.service-quick-card .service-icon{background:#ffedc7;color:#a66a0b}
+.service-quick-card b{color:#80520b}
+.service-card h3{margin:8px 0;font-size:17px}
+.service-card p{overflow-wrap:anywhere}

@@ -138,3 +138,12 @@
 - Hỗ trợ tiêu đề, nội dung nhiều dòng, từ khóa, tìm kiếm, lọc lĩnh vực, sửa và xóa.
 - Dữ liệu ghi chú được lưu trong localStorage cùng dữ liệu FixTrack hiện tại; sao lưu/khôi phục tương thích với các bản cũ.
 - Tăng phiên bản CSS, JavaScript và Service Worker lên 0.5.0.
+
+
+## v0.5.1 – Phiếu lắp đặt, vệ sinh & dịch vụ
+- Thay ô Công cụ đo trên trang chủ bằng Phiếu dịch vụ.
+- Tạo kho phiếu dịch vụ độc lập, không trộn với Phiếu sửa chữa.
+- Quản lý khách hàng, liên hệ, địa chỉ, loại dịch vụ, thiết bị, lịch hẹn, công việc, vật tư, ghi chú, chi phí, trạng thái và thanh toán.
+- Tìm kiếm, lọc trạng thái, cập nhật và xóa phiếu.
+- Xuất PDF qua chức năng in của trình duyệt và chia sẻ nội dung qua bảng chia sẻ/Zalo.
+- Dữ liệu lưu trong localStorage hiện có dưới trường `serviceTickets`; tương thích dữ liệu cũ.

@@ -164,3 +164,9 @@
 - Dữ liệu nền chỉ được thêm một lần, không ghi đè mã lỗi cá nhân; giữ nguyên phiếu sửa chữa, phiếu dịch vụ, ghi chú, hồ sơ và linh kiện.
 - Mỗi mục ghi rõ nguồn tham khảo/phạm vi; mã lỗi có thể khác theo model, series và thị trường.
 - Không phải danh mục toàn bộ mã lỗi của mọi thiết bị. Cần đối chiếu service manual đúng model trước khi thay linh kiện.
+
+## v0.5.4 – Vai trò cửa hàng bán vật tư
+- Bổ sung lựa chọn "Tôi là cửa hàng bán vật tư" tại màn hình chọn vai trò.
+- Mô tả phạm vi dự kiến: danh mục linh kiện/vật tư, giá bán, tồn kho và đơn hàng.
+- Hiện đây là màn hình ghi nhận vai trò/định hướng phát triển; chưa triển khai các nghiệp vụ quản lý cửa hàng.
+- Giữ nguyên các vai trò và dữ liệu hiện có.

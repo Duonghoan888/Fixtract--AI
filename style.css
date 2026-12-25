@@ -213,3 +213,7 @@ button:disabled{opacity:.65;cursor:wait}
 .errorcode-library-intro strong{display:block;color:#176b57;margin-bottom:5px}
 .errorcode-library-intro p{margin:0;color:#64747b;font-size:13px;line-height:1.55}
 .errorcode-code{white-space:normal;overflow-wrap:anywhere}
+
+/* v0.5.4 – Vai trò cửa hàng bán vật tư */
+.store-icon{background:#fff0dc;color:#a96716}
+.role-card:has(.store-icon){border-color:#f0d8b5}

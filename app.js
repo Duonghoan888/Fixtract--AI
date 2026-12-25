@@ -25,7 +25,13 @@ document.querySelectorAll('[data-role]').forEach(button=>button.addEventListener
  const role=button.dataset.role;
  if(role==='technician'){roleScreen.hidden=true;appShell.hidden=false;showView('home');return;}
  document.getElementById('rolePrompt').textContent='Bạn đã chọn:';
- document.getElementById('roleComingTitle').textContent=role==='citizen'?'Vai trò người dân':'Vai trò trung tâm bảo hành';
+ const roleInfo={
+    citizen:{title:'Vai trò người dân',description:'Khu vực dành cho người dân tìm thợ, đặt lịch và theo dõi dịch vụ đang được phát triển.'},
+    center:{title:'Vai trò trung tâm bảo hành',description:'Khu vực quản lý đội ngũ kỹ thuật, khách hàng và quy trình bảo hành đang được phát triển.'},
+    store:{title:'Vai trò cửa hàng bán vật tư',description:'Khu vực quản lý danh mục linh kiện, vật tư, giá bán, tồn kho và đơn hàng dành cho cửa hàng đang được phát triển.'}
+  };
+  document.getElementById('roleComingTitle').textContent=roleInfo[role]?.title||'Vai trò đang được phát triển';
+  document.getElementById('roleComingDescription').textContent=roleInfo[role]?.description||'Tính năng này đang được phát triển.';
  roleChoices.hidden=true;roleComingSoon.hidden=false;
 }));
 document.getElementById('backToRoles').addEventListener('click',()=>{document.getElementById('rolePrompt').textContent='Bạn sử dụng FixTrack với vai trò nào?';roleChoices.hidden=false;roleComingSoon.hidden=true;});

@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.5.1">
+  <link rel="stylesheet" href="style.css?v=0.5.3">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -61,6 +61,7 @@
           <button class="quick-card service-quick-card" data-go="services"><span class="quick-icon service-icon">⌂</span><b>Phiếu dịch vụ</b><small>Lắp đặt, vệ sinh & bảo dưỡng</small></button>
           <button class="quick-card" data-go="parts"><span class="quick-icon parts-icon">▦</span><b>Danh bạ linh kiện</b><small>Thư viện và linh kiện riêng</small></button>
           <button class="quick-card memo-quick-card" data-go="memos"><span class="quick-icon memo-icon">▤</span><b>Ghi chú tổng hợp</b><small>Lưu kiến thức, kế hoạch và mọi lĩnh vực</small></button>
+          <button class="quick-card errorcode-quick-card" data-go="errorcodes"><span class="quick-icon errorcode-icon">⌕</span><b>Tra cứu mã lỗi</b><small>Tra cứu theo hãng, thiết bị & mã lỗi</small></button>
         </div>
         <div class="notice"><span>ⓘ</span><div><b>Bản khởi đầu FixTrack AI</b><p>Dữ liệu được lưu trên thiết bị. Chức năng AI trực tuyến sẽ được kết nối ở bước triển khai máy chủ.</p></div></div>
       </section>
@@ -139,6 +140,39 @@
           <div class="section-heading"><h2>Kho hồ sơ kỹ thuật đã lưu</h2><span class="muted" id="knowledgeTotal">0 hồ sơ</span></div>
           <div id="knowledgeList" class="list-stack"></div>
         </div>
+      </section>
+
+      <section class="view" id="errorcodesView">
+        <div class="page-heading"><span class="eyebrow">TRA CỨU KỸ THUẬT</span><h1>Tra cứu mã lỗi</h1><p>Tìm mã lỗi theo hãng, loại thiết bị, model hoặc mã hiển thị. Có thể tự xây dựng và lưu thư viện mã lỗi riêng.</p></div>
+        <div class="memo-summary-row">
+          <div class="memo-summary"><span>Mã lỗi đã lưu</span><strong id="errorCodeCount">0</strong></div>
+          <div class="memo-summary"><span>Hãng / thiết bị</span><strong id="errorCodeDeviceCount">0</strong></div>
+        </div>
+        <div class="panel errorcode-library-intro"><strong>Thư viện mã lỗi tham khảo đa ngành</strong><p>Đã tích hợp sẵn 170 mục mã lỗi nền tảng từ tài liệu hỗ trợ và hướng dẫn kỹ thuật của hãng. Dữ liệu cá nhân của bạn vẫn được giữ nguyên. Luôn đối chiếu model, hậu tố mã và thị trường trước khi chẩn đoán.</p></div>
+        <div class="panel form-stack errorcode-search-panel">
+          <label>Tìm kiếm mã lỗi<input id="errorCodeSearch" type="search" placeholder="Nhập mã lỗi, hãng, model hoặc triệu chứng..."></label>
+          <div class="two-col">
+            <label>Hãng<select id="errorCodeBrandFilter"><option value="">Tất cả hãng</option></select></label>
+            <label>Thiết bị<select id="errorCodeDeviceFilter"><option value="">Tất cả thiết bị</option><option>Máy giặt</option><option>Tủ lạnh</option><option>Điều hòa</option><option>Máy sấy</option><option>Máy rửa bát</option><option>Bếp từ / hồng ngoại</option><option>Lò vi sóng</option><option>Bình nước nóng</option><option>Máy lọc nước</option><option>Máy lọc không khí</option><option>Máy hút ẩm</option><option>Máy bơm nước</option><option>Thiết bị khác</option></select></label>
+          </div>
+          <button type="button" class="primary-button" id="newErrorCodeBtn">＋ Thêm mã lỗi vào thư viện</button>
+        </div>
+        <div id="errorCodeCreatePane" class="ticket-pane" hidden>
+          <form id="errorCodeForm" class="panel form-stack">
+            <h3 id="errorCodeFormTitle">Thêm mã lỗi mới</h3>
+            <div class="two-col"><label>Hãng sản xuất<input id="errorCodeBrand" required placeholder="LG, Samsung, Toshiba..."></label><label>Loại thiết bị<select id="errorCodeDevice" required><option value="">Chọn thiết bị</option><option>Máy giặt</option><option>Tủ lạnh</option><option>Điều hòa</option><option>Máy sấy</option><option>Máy rửa bát</option><option>Bếp từ / hồng ngoại</option><option>Lò vi sóng</option><option>Bình nước nóng</option><option>Máy lọc nước</option><option>Máy lọc không khí</option><option>Máy hút ẩm</option><option>Máy bơm nước</option><option>Thiết bị khác</option></select></label></div>
+            <div class="two-col"><label>Model / dòng máy<input id="errorCodeModel" placeholder="Nhập model nếu biết"></label><label>Mã lỗi<input id="errorCodeCode" required placeholder="Ví dụ: tE, E1, F3"></label></div>
+            <label>Ý nghĩa mã lỗi<input id="errorCodeMeaning" required placeholder="Mô tả ngắn ý nghĩa mã lỗi"></label>
+            <label>Nguyên nhân thường gặp<textarea id="errorCodeCauses" rows="3" placeholder="Liệt kê các nguyên nhân có thể gây lỗi..."></textarea></label>
+            <label>Vị trí / phép đo cần kiểm tra<textarea id="errorCodeChecks" rows="3" placeholder="Các giắc cắm, cảm biến, dây dẫn, điện áp hoặc phép đo..."></textarea></label>
+            <label>Hướng xử lý<textarea id="errorCodeSolution" rows="3" placeholder="Trình tự kiểm tra và hướng khắc phục..."></textarea></label>
+            <label>Ghi chú / nguồn tài liệu<textarea id="errorCodeNotes" rows="2" placeholder="Ghi model áp dụng, tài liệu hãng hoặc lưu ý an toàn..."></textarea></label>
+            <div class="memo-form-actions"><button class="primary-button" type="submit" id="saveErrorCodeBtn">Lưu mã lỗi</button><button class="secondary-button" type="button" id="cancelErrorCodeEdit">Hủy</button></div>
+            <p class="helper">Mã lỗi có thể khác nhau theo model và đời máy. Hãy đối chiếu tài liệu kỹ thuật của đúng model trước khi sửa chữa.</p>
+          </form>
+        </div>
+        <div class="section-heading"><h2>Thư viện mã lỗi</h2><span class="muted" id="errorCodeResultCount">0 kết quả</span></div>
+        <div id="errorCodeList" class="list-stack"></div>
       </section>
 
       <section class="view" id="servicesView">
@@ -278,6 +312,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.5.1"></script>
+  <script src="app.js?v=0.5.3"></script>
 </body>
 </html>

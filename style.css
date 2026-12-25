@@ -194,3 +194,22 @@ button:disabled{opacity:.65;cursor:wait}
 .service-quick-card b{color:#80520b}
 .service-card h3{margin:8px 0;font-size:17px}
 .service-card p{overflow-wrap:anywhere}
+
+
+/* v0.5.2 – Tra cứu mã lỗi */
+.errorcode-quick-card{background:linear-gradient(135deg,#f5efff,#eee5ff)!important;border:1.5px solid #d9c6fa!important}
+.errorcode-quick-card .errorcode-icon{background:#e8d9ff;color:#7141a6}
+.errorcode-quick-card b{color:#58317f}
+.errorcode-search-panel{margin-bottom:18px}
+.errorcode-card{border-left:4px solid #8b65c5}
+.errorcode-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.errorcode-code{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:7px 12px;border-radius:10px;background:#eee5ff;color:#5d378e;font-size:17px;letter-spacing:.3px}
+.errorcode-card h3{margin:12px 0 8px}
+.errorcode-card p{overflow-wrap:anywhere}
+
+
+/* v0.5.3 – Thư viện mã lỗi tích hợp sẵn */
+.errorcode-library-intro{background:#eef8f5;border:1px solid #cfe8df;padding:14px 16px;margin-bottom:14px}
+.errorcode-library-intro strong{display:block;color:#176b57;margin-bottom:5px}
+.errorcode-library-intro p{margin:0;color:#64747b;font-size:13px;line-height:1.55}
+.errorcode-code{white-space:normal;overflow-wrap:anywhere}

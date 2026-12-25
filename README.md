@@ -147,3 +147,20 @@
 - Tìm kiếm, lọc trạng thái, cập nhật và xóa phiếu.
 - Xuất PDF qua chức năng in của trình duyệt và chia sẻ nội dung qua bảng chia sẻ/Zalo.
 - Dữ liệu lưu trong localStorage hiện có dưới trường `serviceTickets`; tương thích dữ liệu cũ.
+
+
+## v0.5.2 – Tra cứu mã lỗi
+- Thêm ô Tra cứu mã lỗi trên trang chủ và một màn hình thư viện riêng.
+- Tìm kiếm theo mã, hãng, loại thiết bị, model, ý nghĩa, nguyên nhân, phép đo và hướng xử lý.
+- Lọc theo hãng và thiết bị; thêm, sửa, xóa bản ghi mã lỗi.
+- Dữ liệu lưu riêng trong `errorCodes`, tương thích dữ liệu cũ và được đưa vào sao lưu/khôi phục.
+- Không cài sẵn mã lỗi chung chung vì mã có thể khác nhau theo model và đời máy; người dùng nhập dữ liệu đã đối chiếu tài liệu kỹ thuật.
+
+
+## v0.5.3 – Thư viện mã lỗi đa ngành tích hợp
+- Tích hợp sẵn 170 mục mã lỗi tham khảo thuộc máy giặt, máy sấy, điều hòa, tủ lạnh, máy rửa bát và lò vi sóng.
+- Bổ sung hãng LG, Samsung, Toshiba, Panasonic, Electrolux, Daikin và Bosch.
+- Mở rộng nhóm thiết bị có thể chọn trong bộ lọc và biểu mẫu.
+- Dữ liệu nền chỉ được thêm một lần, không ghi đè mã lỗi cá nhân; giữ nguyên phiếu sửa chữa, phiếu dịch vụ, ghi chú, hồ sơ và linh kiện.
+- Mỗi mục ghi rõ nguồn tham khảo/phạm vi; mã lỗi có thể khác theo model, series và thị trường.
+- Không phải danh mục toàn bộ mã lỗi của mọi thiết bị. Cần đối chiếu service manual đúng model trước khi thay linh kiện.

@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.5.5">
+  <link rel="stylesheet" href="style.css?v=0.5.6">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -22,6 +22,19 @@
         <button class="role-card" type="button" data-role="technician"><span class="role-icon technician-icon">🔧</span><span><strong>Tôi là thợ kỹ thuật</strong><small>Quản lý công việc và sử dụng AI hỗ trợ sửa chữa.</small></span></button>
         <button class="role-card" type="button" data-role="center"><span class="role-icon center-icon">▥</span><span><strong>Tôi là trung tâm bảo hành</strong><small>Quản lý đội ngũ, khách hàng và bảo hành.</small></span></button>
         <button class="role-card" type="button" data-role="store"><span class="role-icon store-icon">🏪</span><span><strong>Tôi là cửa hàng bán vật tư</strong><small>Quản lý linh kiện, vật tư, giá bán và đơn hàng.</small></span></button>
+      </div>
+      <div id="roleInterestScreen" class="role-interest-screen" hidden>
+        <p class="role-interest-intro">Chọn một hoặc nhiều lĩnh vực bạn quan tâm để FixTrack AI gợi ý dịch vụ phù hợp.</p>
+        <div id="industryChoices" class="industry-choices">
+          <button class="industry-card" type="button" data-industry="Điện lạnh" aria-pressed="false"><span class="industry-icon">❄️</span><span><strong>Điện lạnh</strong><small>Điều hòa, tủ lạnh, máy giặt, máy sấy…</small></span><span class="industry-check">✓</span></button>
+          <button class="industry-card" type="button" data-industry="Điện tử" aria-pressed="false"><span class="industry-icon">📟</span><span><strong>Điện tử</strong><small>TV, âm thanh, bo mạch và thiết bị điện tử…</small></span><span class="industry-check">✓</span></button>
+          <button class="industry-card" type="button" data-industry="Điện nước" aria-pressed="false"><span class="industry-icon">🚰</span><span><strong>Điện nước</strong><small>Điện dân dụng, đường ống và thiết bị nước…</small></span><span class="industry-check">✓</span></button>
+          <button class="industry-card" type="button" data-industry="Đồ gia dụng" aria-pressed="false"><span class="industry-icon">🏠</span><span><strong>Đồ gia dụng</strong><small>Bếp, máy lọc nước và thiết bị gia đình…</small></span><span class="industry-check">✓</span></button>
+          <button class="industry-card" type="button" data-industry="Điện cơ" aria-pressed="false"><span class="industry-icon">⚙️</span><span><strong>Điện cơ</strong><small>Động cơ, máy bơm và thiết bị cơ điện…</small></span><span class="industry-check">✓</span></button>
+          <button class="industry-card" type="button" data-industry="Điện công nghiệp và tự động hóa" aria-pressed="false"><span class="industry-icon">🏭</span><span><strong>Điện công nghiệp và tự động hóa</strong><small>Điều khiển, PLC, tủ điện và hệ thống tự động…</small></span><span class="industry-check">✓</span></button>
+        </div>
+        <p id="industrySelectionHint" class="industry-selection-hint" aria-live="polite">Đã chọn 0 lĩnh vực</p>
+        <div class="industry-actions"><button type="button" class="secondary-button" id="backFromIndustries">← Quay lại</button><button type="button" class="primary-button" id="continueWithIndustries">Tiếp tục →</button></div>
       </div>
       <div id="roleComingSoon" class="role-coming-soon" hidden><h3 id="roleComingTitle"></h3><p id="roleComingDescription">Tính năng đang được phát triển.</p><button type="button" class="secondary-button" id="backToRoles">← Quay lại chọn vai trò</button></div>
     </div>

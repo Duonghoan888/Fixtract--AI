@@ -177,3 +177,11 @@
 - Lưu và nạp lại các trường khi chỉnh sửa phiếu.
 - Hiển thị trong kho phiếu, tìm kiếm, nội dung chia sẻ và bản PDF.
 - Hai trường là tùy chọn; phiếu cũ vẫn tương thích.
+
+
+## v0.5.6 – Chọn lĩnh vực quan tâm cho người dân
+- Sau khi chọn vai trò Người dân, hiển thị bước chọn lĩnh vực quan tâm.
+- Cho phép chọn nhiều lĩnh vực: Điện lạnh, Điện tử, Điện nước, Đồ gia dụng, Điện cơ, Điện công nghiệp và tự động hóa.
+- Lưu lựa chọn trên thiết bị bằng localStorage; tự khôi phục khi mở lại bước chọn.
+- Cập nhật cache Service Worker và phiên bản tài nguyên lên v0.5.6.
+- Khu vực khách hàng/tìm thợ/đặt lịch vẫn là phần triển khai tiếp theo; bước chọn lĩnh vực hiện đã hoạt động.

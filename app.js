@@ -20,13 +20,45 @@ const roleScreen=document.getElementById('roleScreen');
 const appShell=document.getElementById('appShell');
 const roleChoices=document.getElementById('roleChoices');
 const roleComingSoon=document.getElementById('roleComingSoon');
-function returnToRoleSelection(){appShell.hidden=true;roleScreen.hidden=false;roleChoices.hidden=false;roleComingSoon.hidden=true;document.getElementById('rolePrompt').textContent='Bạn sử dụng FixTrack với vai trò nào?';window.scrollTo({top:0,behavior:'auto'});}
+const roleInterestScreen=document.getElementById('roleInterestScreen');
+const industryChoices=document.getElementById('industryChoices');
+const INDUSTRY_PREF_KEY='fixtrack_customer_industries_v1';
+let selectedIndustries=[];
+try{const saved=JSON.parse(localStorage.getItem(INDUSTRY_PREF_KEY)||'[]');if(Array.isArray(saved))selectedIndustries=saved.filter(x=>typeof x==='string');}catch(e){}
+let selectedRole='';
+function renderIndustryChoices(){
+ industryChoices.querySelectorAll('[data-industry]').forEach(button=>{
+  const selected=selectedIndustries.includes(button.dataset.industry);
+  button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));
+ });
+ document.getElementById('industrySelectionHint').textContent=`Đã chọn ${selectedIndustries.length} lĩnh vực`;
+}
+function openIndustrySelection(){
+ document.getElementById('rolePrompt').textContent='Bạn quan tâm đến lĩnh vực nào?';
+ roleChoices.hidden=true;roleComingSoon.hidden=true;roleInterestScreen.hidden=false;
+ renderIndustryChoices();window.scrollTo({top:0,behavior:'auto'});
+}
+function returnToRoleSelection(){appShell.hidden=true;roleScreen.hidden=false;roleChoices.hidden=false;roleComingSoon.hidden=true;roleInterestScreen.hidden=true;document.getElementById('rolePrompt').textContent='Bạn sử dụng FixTrack với vai trò nào?';window.scrollTo({top:0,behavior:'auto'});}
+industryChoices.querySelectorAll('[data-industry]').forEach(button=>button.addEventListener('click',()=>{
+ const name=button.dataset.industry;
+ selectedIndustries=selectedIndustries.includes(name)?selectedIndustries.filter(x=>x!==name):[...selectedIndustries,name];
+ renderIndustryChoices();
+}));
+document.getElementById('backFromIndustries').addEventListener('click',()=>{roleInterestScreen.hidden=true;roleChoices.hidden=false;document.getElementById('rolePrompt').textContent='Bạn sử dụng FixTrack với vai trò nào?';window.scrollTo({top:0,behavior:'auto'});});
+document.getElementById('continueWithIndustries').addEventListener('click',()=>{
+ if(!selectedIndustries.length){document.getElementById('industrySelectionHint').textContent='Vui lòng chọn ít nhất một lĩnh vực để tiếp tục.';return;}
+ try{localStorage.setItem(INDUSTRY_PREF_KEY,JSON.stringify(selectedIndustries));}catch(e){document.getElementById('industrySelectionHint').textContent='Không thể lưu lựa chọn trên thiết bị. Hãy kiểm tra dung lượng trình duyệt.';return;}
+ roleInterestScreen.hidden=true;document.getElementById('rolePrompt').textContent='Bạn đã chọn:';
+ document.getElementById('roleComingTitle').textContent='Lĩnh vực bạn quan tâm';
+ document.getElementById('roleComingDescription').textContent='Đã lưu: '+selectedIndustries.join(', ')+'. Khu vực khách hàng với chức năng tìm thợ và đặt lịch sẽ được triển khai tiếp theo.';
+ roleComingSoon.hidden=false;window.scrollTo({top:0,behavior:'auto'});
+});
 document.querySelectorAll('[data-role]').forEach(button=>button.addEventListener('click',()=>{
- const role=button.dataset.role;
+ const role=button.dataset.role;selectedRole=role;
  if(role==='technician'){roleScreen.hidden=true;appShell.hidden=false;showView('home');return;}
+ if(role==='citizen'){openIndustrySelection();return;}
  document.getElementById('rolePrompt').textContent='Bạn đã chọn:';
  const roleInfo={
-    citizen:{title:'Vai trò người dân',description:'Khu vực dành cho người dân tìm thợ, đặt lịch và theo dõi dịch vụ đang được phát triển.'},
     center:{title:'Vai trò trung tâm bảo hành',description:'Khu vực quản lý đội ngũ kỹ thuật, khách hàng và quy trình bảo hành đang được phát triển.'},
     store:{title:'Vai trò cửa hàng bán vật tư',description:'Khu vực quản lý danh mục linh kiện, vật tư, giá bán, tồn kho và đơn hàng dành cho cửa hàng đang được phát triển.'}
   };
@@ -34,7 +66,7 @@ document.querySelectorAll('[data-role]').forEach(button=>button.addEventListener
   document.getElementById('roleComingDescription').textContent=roleInfo[role]?.description||'Tính năng này đang được phát triển.';
  roleChoices.hidden=true;roleComingSoon.hidden=false;
 }));
-document.getElementById('backToRoles').addEventListener('click',()=>{document.getElementById('rolePrompt').textContent='Bạn sử dụng FixTrack với vai trò nào?';roleChoices.hidden=false;roleComingSoon.hidden=true;});
+document.getElementById('backToRoles').addEventListener('click',()=>{document.getElementById('rolePrompt').textContent='Bạn sử dụng FixTrack với vai trò nào?';roleChoices.hidden=false;roleComingSoon.hidden=true;roleInterestScreen.hidden=true;});
 document.getElementById('switchRoleBtn').addEventListener('click',returnToRoleSelection);
 
 function loadData(){ try { return {...defaultData,...JSON.parse(localStorage.getItem(DB_KEY)||'{}')}; } catch { return structuredClone(defaultData); } }
@@ -548,5 +580,5 @@ document.getElementById('exportData').addEventListener('click',()=>{const blob=n
 document.getElementById('importData').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.tickets)||!Array.isArray(parsed.notes)||!Array.isArray(parsed.cases))throw new Error('invalid');if(confirm('Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị. Bạn đã sao lưu dữ liệu cũ chưa?')){data={tickets:parsed.tickets,notes:parsed.notes,cases:parsed.cases,parts:Array.isArray(parsed.parts)?parsed.parts:[],memos:Array.isArray(parsed.memos)?parsed.memos:[],serviceTickets:Array.isArray(parsed.serviceTickets)?parsed.serviceTickets:[],errorCodes:Array.isArray(parsed.errorCodes)?parsed.errorCodes:[]};saveData();toast('Đã khôi phục dữ liệu.');}}catch{toast('Tệp sao lưu không hợp lệ.');}e.target.value='';});
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const btn=document.getElementById('installBtn');btn.hidden=false;btn.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;btn.hidden=true;},{once:true});});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.5.3',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.5.6',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 renderAll();

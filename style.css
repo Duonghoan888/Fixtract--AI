@@ -217,3 +217,21 @@ button:disabled{opacity:.65;cursor:wait}
 /* v0.5.4 – Vai trò cửa hàng bán vật tư */
 .store-icon{background:#fff0dc;color:#a96716}
 .role-card:has(.store-icon){border-color:#f0d8b5}
+
+
+/* v0.5.6 – Chọn lĩnh vực quan tâm cho người dân */
+.role-interest-screen{padding:2px 0 4px;text-align:left}
+.role-interest-intro{font-size:13px;line-height:1.55;color:#687985;margin:0 0 14px;text-align:left}
+.industry-choices{display:grid;grid-template-columns:1fr;gap:10px}
+.industry-card{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:13px 12px;border:1px solid #dce5eb;border-radius:14px;background:#fff;color:#172b3a;text-align:left;cursor:pointer;box-shadow:0 2px 9px rgba(16,43,63,.035);transition:border-color .15s,background .15s}
+.industry-card.selected{border:1.5px solid #42b995;background:#eaf8f3;box-shadow:0 0 0 2px #42b99518}
+.industry-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#edf5f8;font-size:23px}
+.industry-card>span:nth-child(2){display:block;flex:1;min-width:0}
+.industry-card strong{display:block;font-size:14px;line-height:1.35;margin-bottom:4px}
+.industry-card small{display:block;font-size:11px;line-height:1.4;color:#71808b}
+.industry-check{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border:1px solid #d2dce1;border-radius:50%;color:transparent;font-size:14px;font-weight:900}
+.industry-card.selected .industry-check{background:#35b992;border-color:#35b992;color:#fff}
+.industry-selection-hint{font-size:11px;color:#25866d;margin:12px 2px}
+.industry-actions{display:flex;gap:9px;align-items:center;margin-top:14px}
+.industry-actions button{flex:1;min-width:0}
+@media(min-width:460px){.industry-choices{grid-template-columns:1fr 1fr}.industry-card{align-items:flex-start;min-height:90px}.industry-icon{flex-basis:38px;width:38px;height:38px}}

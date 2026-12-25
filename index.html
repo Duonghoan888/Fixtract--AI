@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.5.6">
+  <link rel="stylesheet" href="style.css?v=0.5.7">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -49,7 +49,25 @@
     </header>
 
     <main id="mainContent">
-      <section class="view active" id="homeView">
+      <section class="view citizen-home" id="citizenView">
+        <div class="citizen-hero"><span class="eyebrow">FIXTRACK AI · GIA ĐÌNH</span><h1>Trợ lý kỹ thuật<br><span>cho ngôi nhà của bạn</span></h1><p>Nhận biết sự cố, tra cứu mã lỗi và lưu thông tin thiết bị gia đình.</p></div>
+        <div class="citizen-grid">
+          <button class="citizen-card" data-citizen-action="diagnose"><span>✦</span><b>Chẩn đoán sự cố bằng AI</b><small>Mô tả hiện tượng, gửi ảnh để nhận hướng dẫn ban đầu.</small></button>
+          <button class="citizen-card" data-citizen-action="errors"><span>⌕</span><b>Tra cứu mã lỗi</b><small>Tìm theo hãng, loại thiết bị và mã lỗi.</small></button>
+          <button class="citizen-card" data-citizen-action="guides"><span>▤</span><b>Hướng dẫn kỹ thuật</b><small>Sử dụng, vệ sinh và bảo dưỡng an toàn.</small></button>
+          <button class="citizen-card" data-citizen-action="devices"><span>⌂</span><b>Thiết bị gia đình</b><small>Lưu model, serial, ngày mua và bảo hành.</small></button>
+          <button class="citizen-card" data-citizen-action="history"><span>▧</span><b>Lịch sử sửa chữa</b><small>Theo dõi các phiếu được lưu trên thiết bị.</small></button>
+          <button class="citizen-card" data-citizen-action="services"><span>♧</span><b>Tra cứu dịch vụ</b><small>Lưu thông tin đơn vị sửa chữa và liên hệ.</small></button>
+        </div>
+        <p class="citizen-note">Dữ liệu cá nhân được lưu trên thiết bị này. Chức năng tìm thợ/đặt lịch trực tuyến chưa được kết nối.</p>
+        <section class="citizen-subview" id="citizenDevices" hidden><div class="section-heading"><h2>Thiết bị gia đình</h2></div>
+          <form id="citizenDeviceForm" class="form-stack"><input type="hidden" id="citizenDeviceId"><label>Tên thiết bị<input id="citizenDeviceName" required placeholder="Ví dụ: Máy giặt cửa trước"></label><label>Hãng<input id="citizenDeviceBrand" placeholder="LG, Samsung..."></label><label>Model<input id="citizenDeviceModel"></label><label>Serial<input id="citizenDeviceSerial"></label><label>Ngày mua<input id="citizenDevicePurchase" type="date"></label><label>Hạn bảo hành<input id="citizenDeviceWarranty" type="date"></label><label>Ghi chú<textarea id="citizenDeviceNotes" rows="2"></textarea></label><div class="form-actions"><button class="primary-button" type="submit">Lưu thiết bị</button><button class="secondary-button" id="citizenDeviceCancel" type="button">Làm mới</button></div></form><div id="citizenDeviceList"></div>
+        </section>
+        <section class="citizen-subview" id="citizenGuides" hidden><h2>Hướng dẫn an toàn cơ bản</h2><article class="list-card"><h3>Vệ sinh và bảo dưỡng</h3><p>Ngắt nguồn trước khi vệ sinh bên ngoài; dùng khăn mềm; không phun nước trực tiếp vào bảng điều khiển, ổ cắm hoặc khe thông gió.</p></article><article class="list-card"><h3>Khi thiết bị có mùi khét, khói hoặc rò điện</h3><p>Ngắt aptomat/cầu dao nếu có thể thao tác an toàn. Không chạm vào thiết bị ướt hoặc dây điện hở. Liên hệ thợ có chuyên môn.</p></article><article class="list-card"><h3>Tra cứu đúng model</h3><p>Ghi lại model trên tem thiết bị và đối chiếu sách hướng dẫn/service manual. Mã lỗi có thể khác giữa các đời máy.</p></article></section>
+        <section class="citizen-subview" id="citizenHistory" hidden><h2>Lịch sử sửa chữa trên thiết bị</h2><div id="citizenHistoryList"></div></section>
+        <section class="citizen-subview" id="citizenServices" hidden><h2>Thông tin đơn vị dịch vụ</h2><p class="helper">Chưa có danh bạ thợ hoặc hệ thống đặt lịch trực tuyến. Bạn có thể xem thông tin đơn vị đã ghi trên các phiếu dịch vụ được lưu tại ứng dụng.</p><div id="citizenServiceList"></div></section>
+      </section>
+      <section class="view" id="homeView">
         <div class="hero">
           <div class="eyebrow">WORK SMARTER · REPAIR BETTER</div>
           <h1>Xin chào, người thợ!<br><span>Hôm nay bạn sửa gì?</span></h1>
@@ -328,6 +346,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.5.5"></script>
+  <script src="app.js?v=0.5.7"></script>
 </body>
 </html>

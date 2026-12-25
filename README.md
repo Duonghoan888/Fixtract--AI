@@ -185,3 +185,11 @@
 - Lưu lựa chọn trên thiết bị bằng localStorage; tự khôi phục khi mở lại bước chọn.
 - Cập nhật cache Service Worker và phiên bản tài nguyên lên v0.5.6.
 - Khu vực khách hàng/tìm thợ/đặt lịch vẫn là phần triển khai tiếp theo; bước chọn lĩnh vực hiện đã hoạt động.
+
+
+## v0.5.7 – Khu vực Người dân
+- Bổ sung trang chủ riêng cho Người dân với 6 lối truy cập: chẩn đoán AI, mã lỗi, hướng dẫn an toàn, thiết bị gia đình, lịch sử sửa chữa và thông tin dịch vụ.
+- Thêm quản lý thiết bị gia đình (thêm/sửa/xóa), lưu cục bộ trên thiết bị.
+- Bổ sung trường `devices` vào sao lưu/khôi phục; giữ nguyên khóa lưu trữ và các nhóm dữ liệu cũ.
+- Worker hỗ trợ chế độ hướng dẫn an toàn dành cho người dân khi request gửi `audience: "citizen"`.
+- Tìm thợ/đặt lịch trực tuyến chưa được kết nối; không có danh bạ dịch vụ tập trung trong phiên bản này.

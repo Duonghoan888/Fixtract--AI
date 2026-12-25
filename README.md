@@ -170,3 +170,10 @@
 - Mô tả phạm vi dự kiến: danh mục linh kiện/vật tư, giá bán, tồn kho và đơn hàng.
 - Hiện đây là màn hình ghi nhận vai trò/định hướng phát triển; chưa triển khai các nghiệp vụ quản lý cửa hàng.
 - Giữ nguyên các vai trò và dữ liệu hiện có.
+
+## v0.5.5 – Thông tin đơn vị và địa điểm sửa chữa
+- Thêm trường tên trung tâm bảo hành / đơn vị sửa chữa / cơ sở vào phiếu sửa chữa.
+- Thêm trường địa chỉ nơi sửa chữa, tách biệt với địa chỉ khách hàng.
+- Lưu và nạp lại các trường khi chỉnh sửa phiếu.
+- Hiển thị trong kho phiếu, tìm kiếm, nội dung chia sẻ và bản PDF.
+- Hai trường là tùy chọn; phiếu cũ vẫn tương thích.

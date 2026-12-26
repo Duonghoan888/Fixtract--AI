@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.5.8">
+  <link rel="stylesheet" href="style.css?v=0.5.9">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -66,6 +66,27 @@
         <section class="citizen-subview" id="citizenGuides" hidden><h2>Hướng dẫn an toàn cơ bản</h2><article class="list-card"><h3>Vệ sinh và bảo dưỡng</h3><p>Ngắt nguồn trước khi vệ sinh bên ngoài; dùng khăn mềm; không phun nước trực tiếp vào bảng điều khiển, ổ cắm hoặc khe thông gió.</p></article><article class="list-card"><h3>Khi thiết bị có mùi khét, khói hoặc rò điện</h3><p>Ngắt aptomat/cầu dao nếu có thể thao tác an toàn. Không chạm vào thiết bị ướt hoặc dây điện hở. Liên hệ thợ có chuyên môn.</p></article><article class="list-card"><h3>Tra cứu đúng model</h3><p>Ghi lại model trên tem thiết bị và đối chiếu sách hướng dẫn/service manual. Mã lỗi có thể khác giữa các đời máy.</p></article></section>
         <section class="citizen-subview" id="citizenHistory" hidden><h2>Lịch sử sửa chữa trên thiết bị</h2><div id="citizenHistoryList"></div></section>
         <section class="citizen-subview" id="citizenServices" hidden><h2>Thông tin đơn vị dịch vụ</h2><p class="helper">Chưa có danh bạ thợ hoặc hệ thống đặt lịch trực tuyến. Bạn có thể xem thông tin đơn vị đã ghi trên các phiếu dịch vụ được lưu tại ứng dụng.</p><div id="citizenServiceList"></div></section>
+      </section>
+      <section class="view center-dashboard" id="centerView">
+        <div class="center-hero"><span class="eyebrow">FIXTRACK AI · QUẢN TRỊ DỊCH VỤ</span><h1>Trung tâm bảo hành</h1><p>Quản lý tiếp nhận, sửa chữa và chăm sóc khách hàng tại một nơi.</p></div>
+        <div class="center-stats">
+          <button class="center-stat" type="button" data-center-go="tickets"><small>Phiếu tiếp nhận</small><strong id="centerTicketCount">0</strong></button>
+          <button class="center-stat" type="button" data-center-go="tickets"><small>Đang xử lý</small><strong id="centerWorkingCount">0</strong></button>
+          <button class="center-stat" type="button" data-center-go="tickets"><small>Đã hoàn thành</small><strong id="centerDoneCount">0</strong></button>
+          <button class="center-stat" type="button" data-center-go="tickets"><small>Khách hàng</small><strong id="centerCustomerCount">0</strong></button>
+        </div>
+        <h2 class="center-section-title">Quản lý trung tâm</h2>
+        <div class="center-menu-grid">
+          <button class="center-menu-card" type="button" data-center-panel="profile"><span>🏢</span><b>Thông tin trung tâm</b><small>Hồ sơ, địa chỉ và liên hệ</small></button>
+          <button class="center-menu-card" type="button" data-center-go="tickets"><span>📥</span><b>Tiếp nhận bảo hành</b><small>Tạo phiếu tiếp nhận thiết bị</small></button>
+          <button class="center-menu-card" type="button" data-center-go="tickets"><span>🧾</span><b>Quản lý phiếu sửa chữa</b><small>Theo dõi trạng thái và bàn giao</small></button>
+          <button class="center-menu-card" type="button" data-center-panel="customers"><span>👥</span><b>Khách hàng</b><small>Danh sách từ phiếu đã lưu</small></button>
+          <button class="center-menu-card" type="button" data-center-panel="staff"><span>🧑‍🔧</span><b>Kỹ thuật viên</b><small>Danh sách nhân sự tại trung tâm</small></button>
+        </div>
+        <section class="center-subpanel" id="centerProfilePanel" hidden><div class="section-heading"><h2>Thông tin trung tâm</h2></div><form id="centerProfileForm" class="panel form-stack"><label>Tên trung tâm<input id="centerName" required placeholder="Tên trung tâm bảo hành"></label><div class="two-col"><label>Số điện thoại<input id="centerPhone" inputmode="tel" placeholder="Số liên hệ"></label><label>Email<input id="centerEmail" type="email" placeholder="Email trung tâm"></label></div><label>Địa chỉ<input id="centerAddress" placeholder="Địa chỉ trung tâm"></label><label>Mã số thuế / mã đơn vị<input id="centerTax" placeholder="Không bắt buộc"></label><label>Thương hiệu / hãng tiếp nhận<textarea id="centerBrands" rows="2" placeholder="Ví dụ: LG, Electrolux, Toshiba"></textarea></label><button class="primary-button" type="submit">Lưu thông tin trung tâm</button></form></section>
+        <section class="center-subpanel" id="centerCustomersPanel" hidden><div class="section-heading"><h2>Danh sách khách hàng</h2></div><p class="helper">Danh sách được tổng hợp từ khách hàng trong các phiếu sửa chữa đã lưu trên thiết bị này.</p><div id="centerCustomerList" class="list-stack"></div></section>
+        <section class="center-subpanel" id="centerStaffPanel" hidden><div class="section-heading"><h2>Quản lý kỹ thuật viên</h2></div><form id="centerStaffForm" class="panel form-stack"><label>Họ và tên<input id="centerStaffName" required placeholder="Tên kỹ thuật viên"></label><div class="two-col"><label>Số điện thoại<input id="centerStaffPhone" inputmode="tel" placeholder="Số điện thoại"></label><label>Chuyên môn<input id="centerStaffSkill" placeholder="Điện lạnh, điện tử..."></label></div><button class="primary-button" type="submit">＋ Thêm kỹ thuật viên</button></form><div id="centerStaffList" class="list-stack"></div></section>
+        <p class="citizen-note">Bản hiện tại lưu hồ sơ trung tâm và danh sách kỹ thuật viên trên thiết bị này. Chưa có đăng nhập nhiều nhân viên hoặc đồng bộ dữ liệu qua máy chủ.</p>
       </section>
       <section class="view" id="homeView">
         <div class="hero">
@@ -330,7 +351,7 @@
           <button class="primary-button" id="exportData">⇩　Xuất bản sao lưu</button>
           <label class="upload-box">＋　Khôi phục từ tệp sao lưu<input type="file" id="importData" accept="application/json,.json"></label>
           <div class="divider"></div>
-          <h3>Thông tin ứng dụng</h3><div class="settings-row"><span>Phiên bản</span><b>0.4.7</b></div><div class="settings-row"><span>Lưu trữ</span><b>Trên thiết bị</b></div><div class="settings-row"><span>AI trực tuyến</span><b class="status-pending">Chờ cấu hình máy chủ</b></div>
+          <h3>Thông tin ứng dụng</h3><div class="settings-row"><span>Phiên bản</span><b>0.5.9</b></div><div class="settings-row"><span>Lưu trữ</span><b>Trên thiết bị</b></div><div class="settings-row"><span>AI trực tuyến</span><b class="status-pending">Chờ cấu hình máy chủ</b></div>
           <p class="helper">Không nhập khóa API bí mật trực tiếp vào ứng dụng chạy trên trình duyệt. Khi triển khai AI thật, khóa phải được bảo vệ ở máy chủ.</p>
         </div>
       </section>
@@ -346,6 +367,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.5.8"></script>
+  <script src="app.js?v=0.5.9"></script>
 </body>
 </html>

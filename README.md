@@ -200,3 +200,10 @@
 - Đưa địa chỉ nơi sửa chữa lên ngay sau tên đơn vị, trước thông tin khách hàng.
 - Giữ nguyên ID các trường và cấu trúc dữ liệu để bảo toàn lưu, sửa, tìm kiếm, chia sẻ và xuất PDF.
 - Cập nhật phiên bản tài nguyên và cache Service Worker lên v0.5.8.
+
+
+## v0.5.9 – Khu vực Trung tâm bảo hành
+- Thêm trang tổng quan riêng cho vai trò Trung tâm bảo hành.
+- Bổ sung hồ sơ trung tâm lưu trên thiết bị, danh sách kỹ thuật viên và danh sách khách hàng tổng hợp từ phiếu sửa chữa.
+- Liên kết tiếp nhận và quản lý phiếu với quy trình phiếu sửa chữa hiện có.
+- Lưu ý: chưa có tài khoản nhiều nhân viên, phân quyền hoặc đồng bộ máy chủ.

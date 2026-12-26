@@ -56,6 +56,7 @@ document.getElementById('continueWithIndustries').addEventListener('click',()=>{
 document.querySelectorAll('[data-role]').forEach(button=>button.addEventListener('click',()=>{
  const role=button.dataset.role;selectedRole=role;
  if(role==='technician'){roleScreen.hidden=true;appShell.hidden=false;showView('home');return;}
+ if(role==='center'){roleScreen.hidden=true;appShell.hidden=false;showView('center');renderCenterDashboard();return;}
  if(role==='citizen'){openIndustrySelection();return;}
  document.getElementById('rolePrompt').textContent='Bạn đã chọn:';
  const roleInfo={
@@ -75,6 +76,26 @@ function toast(message){ const el=document.getElementById('toast'); el.textConte
 function money(value){ return new Intl.NumberFormat('vi-VN').format(Number(value)||0)+'đ'; }
 function escapeHtml(value=''){ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function showView(name,scrollTarget){ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name+'View')); document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name)); window.scrollTo({top:0,behavior:'smooth'}); if(scrollTarget){setTimeout(()=>{const target=document.getElementById(scrollTarget);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});},180);} }
+const CENTER_PROFILE_KEY='fixtrack_center_profile_v1',CENTER_STAFF_KEY='fixtrack_center_staff_v1';
+function readCenter(key,fallback){try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));}catch{return fallback;}}
+function renderCenterDashboard(){
+ const tickets=Array.isArray(data.tickets)?data.tickets:[];
+ document.getElementById('centerTicketCount').textContent=tickets.length;
+ document.getElementById('centerWorkingCount').textContent=tickets.filter(t=>!['Hoàn thành','Đã bàn giao'].includes(t.status)).length;
+ document.getElementById('centerDoneCount').textContent=tickets.filter(t=>['Hoàn thành','Đã bàn giao'].includes(t.status)).length;
+ document.getElementById('centerCustomerCount').textContent=new Set(tickets.map(t=>(t.phone||t.customer||'').trim()).filter(Boolean)).size;
+ const profile=readCenter(CENTER_PROFILE_KEY,{});['Name','Phone','Email','Address','Tax','Brands'].forEach(k=>{const el=document.getElementById('center'+k);if(el)el.value=profile[k.toLowerCase()]||'';});
+ renderCenterCustomers();renderCenterStaff();
+}
+function openCenterPanel(name){document.querySelectorAll('.center-subpanel').forEach(x=>x.hidden=true);const panel=document.getElementById('center'+name[0].toUpperCase()+name.slice(1)+'Panel');if(panel){panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});}}
+function renderCenterCustomers(){const host=document.getElementById('centerCustomerList');if(!host)return;const map=new Map();(data.tickets||[]).forEach(t=>{const key=(t.phone||t.customer||'').trim();if(key&&!map.has(key))map.set(key,t);});host.innerHTML=map.size?[...map.values()].map(t=>`<article class="list-card"><b>${escapeHtml(t.customer||'Khách hàng')}</b><p class="helper">${escapeHtml(t.phone||'Chưa có số điện thoại')} · ${escapeHtml(t.address||'Chưa có địa chỉ')}</p><small>Thiết bị gần nhất: ${escapeHtml([t.brand,t.device,t.model].filter(Boolean).join(' '))}</small></article>`).join(''):'<p class="empty-state">Chưa có khách hàng. Khách hàng sẽ xuất hiện sau khi lưu phiếu sửa chữa.</p>';}
+function renderCenterStaff(){const host=document.getElementById('centerStaffList');if(!host)return;const staff=readCenter(CENTER_STAFF_KEY,[]);host.innerHTML=staff.length?staff.map((x,i)=>`<article class="list-card"><b>${escapeHtml(x.name)}</b><p class="helper">${escapeHtml(x.phone||'Chưa có số điện thoại')} · ${escapeHtml(x.skill||'Chưa cập nhật chuyên môn')}</p><div class="list-actions"><button type="button" data-center-staff-delete="${i}" class="secondary-button">Xóa</button></div></article>`).join(''):'<p class="empty-state">Chưa có kỹ thuật viên được thêm.</p>';}
+document.querySelectorAll('[data-center-go]').forEach(b=>b.addEventListener('click',()=>{showView(b.dataset.centerGo);if(b.dataset.centerGo==='tickets')showTicketTab('create');}));
+document.querySelectorAll('[data-center-panel]').forEach(b=>b.addEventListener('click',()=>openCenterPanel(b.dataset.centerPanel)));
+document.getElementById('centerProfileForm').addEventListener('submit',e=>{e.preventDefault();const p={name:centerName.value.trim(),phone:centerPhone.value.trim(),email:centerEmail.value.trim(),address:centerAddress.value.trim(),tax:centerTax.value.trim(),brands:centerBrands.value.trim()};localStorage.setItem(CENTER_PROFILE_KEY,JSON.stringify(p));toast('Đã lưu thông tin trung tâm trên thiết bị.');});
+document.getElementById('centerStaffForm').addEventListener('submit',e=>{e.preventDefault();const list=readCenter(CENTER_STAFF_KEY,[]);list.push({name:centerStaffName.value.trim(),phone:centerStaffPhone.value.trim(),skill:centerStaffSkill.value.trim()});localStorage.setItem(CENTER_STAFF_KEY,JSON.stringify(list));e.target.reset();renderCenterStaff();toast('Đã thêm kỹ thuật viên.');});
+document.getElementById('centerStaffList').addEventListener('click',e=>{const b=e.target.closest('[data-center-staff-delete]');if(!b)return;const list=readCenter(CENTER_STAFF_KEY,[]);list.splice(Number(b.dataset.centerStaffDelete),1);localStorage.setItem(CENTER_STAFF_KEY,JSON.stringify(list));renderCenterStaff();toast('Đã xóa kỹ thuật viên.');});
+
 function showTicketTab(tab){const saved=tab==='saved';document.getElementById('ticketCreatePane').hidden=saved;document.getElementById('ticketSavedPane').hidden=!saved;document.querySelectorAll('[data-ticket-tab]').forEach(b=>{const active=b.dataset.ticketTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-ticket-tab]').forEach(b=>b.addEventListener('click',()=>showTicketTab(b.dataset.ticketTab)));
 function showKnowledgeTab(tab){const saved=tab==='saved';document.getElementById('knowledgeCreatePane').hidden=saved;document.getElementById('knowledgeSavedPane').hidden=!saved;document.querySelectorAll('[data-knowledge-tab]').forEach(b=>{const active=b.dataset.knowledgeTab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});window.scrollTo({top:0,behavior:'smooth'});}
@@ -580,5 +601,5 @@ document.getElementById('exportData').addEventListener('click',()=>{const blob=n
 document.getElementById('importData').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.tickets)||!Array.isArray(parsed.notes)||!Array.isArray(parsed.cases))throw new Error('invalid');if(confirm('Khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị. Bạn đã sao lưu dữ liệu cũ chưa?')){data={tickets:parsed.tickets,notes:parsed.notes,cases:parsed.cases,parts:Array.isArray(parsed.parts)?parsed.parts:[],memos:Array.isArray(parsed.memos)?parsed.memos:[],serviceTickets:Array.isArray(parsed.serviceTickets)?parsed.serviceTickets:[],errorCodes:Array.isArray(parsed.errorCodes)?parsed.errorCodes:[]};saveData();toast('Đã khôi phục dữ liệu.');}}catch{toast('Tệp sao lưu không hợp lệ.');}e.target.value='';});
 
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;const btn=document.getElementById('installBtn');btn.hidden=false;btn.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;btn.hidden=true;},{once:true});});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.5.6',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=0.5.9',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
 renderAll();

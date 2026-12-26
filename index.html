@@ -7,7 +7,7 @@
   <meta name="description" content="FixTrack AI – trợ lý kỹ thuật và quản lý công việc sửa chữa điện lạnh, điện tử.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=0.5.7">
+  <link rel="stylesheet" href="style.css?v=0.5.8">
   <title>FixTrack AI</title>
 </head>
 <body>
@@ -129,10 +129,10 @@
         <div id="ticketCreatePane" class="ticket-pane">
         <form id="ticketForm" class="panel form-stack">
           <h3>Tạo phiếu mới</h3>
-          <div class="two-col"><label>Tên khách hàng<input id="customerName" required placeholder="Tên khách hàng"></label><label>Số điện thoại<input id="customerPhone" inputmode="tel" placeholder="Số điện thoại"></label></div>
-          <label>Địa chỉ khách hàng<input id="customerAddress" placeholder="Địa chỉ khách hàng"></label>
           <label>Trung tâm bảo hành / Đơn vị sửa chữa / Cơ sở<input id="serviceUnitName" placeholder="Tên trung tâm, cửa hàng hoặc cơ sở sửa chữa"></label>
           <label>Địa chỉ nơi sửa chữa<input id="serviceLocationAddress" placeholder="Địa chỉ trung tâm hoặc nơi thực hiện sửa chữa"></label>
+          <div class="two-col"><label>Tên khách hàng<input id="customerName" required placeholder="Tên khách hàng"></label><label>Số điện thoại<input id="customerPhone" inputmode="tel" placeholder="Số điện thoại"></label></div>
+          <label>Địa chỉ khách hàng<input id="customerAddress" placeholder="Địa chỉ khách hàng"></label>
           <div class="two-col"><label>Thiết bị<select id="ticketDevice" required><option value="">-- Chọn thiết bị --</option><option>Máy giặt</option><option>Tủ lạnh</option><option>Điều hòa</option><option>Máy sấy</option><option>Bếp từ</option><option>Máy nước nóng</option><option>Máy lọc nước</option><option>Quạt điện</option><option>Lò vi sóng</option><option>Thiết bị điện tử</option><option value="Khác">Khác</option></select></label><label>Hãng sản xuất<select id="ticketBrand"><option value="">-- Chọn hãng --</option><option>LG</option><option>Samsung</option><option>Toshiba</option><option>Panasonic</option><option>Electrolux</option><option>Daikin</option><option>Aqua</option><option>Sharp</option><option>Hitachi</option><option>Mitsubishi</option><option>Casper</option><option>Midea</option><option>Funiki</option><option>Bosch</option><option>Sunhouse</option><option>Kangaroo</option><option>Karofi</option><option value="Khác">Khác</option></select></label></div>
           <div class="two-col" id="customDeviceFields" hidden><label>Nhập thiết bị khác<input id="ticketDeviceOther" placeholder="Tên thiết bị"></label><label>Nhập hãng khác<input id="ticketBrandOther" placeholder="Tên hãng"></label></div>
           <div class="two-col"><label>Model<input id="ticketModel" placeholder="Mã model"></label><label>Số serial<input id="ticketSerial" placeholder="Số serial trên tem máy"></label></div>
@@ -346,6 +346,6 @@
     </nav>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=0.5.7"></script>
+  <script src="app.js?v=0.5.8"></script>
 </body>
 </html>

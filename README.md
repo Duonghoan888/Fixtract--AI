@@ -193,3 +193,10 @@
 - Bổ sung trường `devices` vào sao lưu/khôi phục; giữ nguyên khóa lưu trữ và các nhóm dữ liệu cũ.
 - Worker hỗ trợ chế độ hướng dẫn an toàn dành cho người dân khi request gửi `audience: "citizen"`.
 - Tìm thợ/đặt lịch trực tuyến chưa được kết nối; không có danh bạ dịch vụ tập trung trong phiên bản này.
+
+
+## v0.5.8 – Ưu tiên thông tin trung tâm sửa chữa trong phiếu
+- Đưa trường tên trung tâm bảo hành / đơn vị sửa chữa / cơ sở lên đầu biểu mẫu tạo phiếu sửa chữa.
+- Đưa địa chỉ nơi sửa chữa lên ngay sau tên đơn vị, trước thông tin khách hàng.
+- Giữ nguyên ID các trường và cấu trúc dữ liệu để bảo toàn lưu, sửa, tìm kiếm, chia sẻ và xuất PDF.
+- Cập nhật phiên bản tài nguyên và cache Service Worker lên v0.5.8.
